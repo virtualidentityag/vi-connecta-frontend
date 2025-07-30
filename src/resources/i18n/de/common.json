@@ -898,6 +898,7 @@
 			},
 			"banner": {
 				"content": "Bitte verwenden Sie einen anderen Browser, um Video-Calls zu ermöglichen.",
+				"contentiOS": "Der Video-Call wird auf iOS-Geräten nicht unterstützt.",
 				"more": "Mehr erfahren"
 			},
 			"consultant": {
@@ -1413,6 +1414,8 @@
 				}
 			},
 			"displayName": "Anzeigename",
+			"displayNameInfo": "Der Anzeigename wurde erfolgreich geändert. Es kann bis zu einer Stunde dauern, bis dieser angezeigt wird.",
+			"displayNameInfoClose": "Schließen",
 			"edit": {
 				"button": {
 					"cancel": "Abbrechen",

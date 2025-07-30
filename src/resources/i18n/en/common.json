@@ -886,6 +886,7 @@
 			},
 			"banner": {
 				"content": "Please use a different browser for video calls to work.",
+				"contentiOS": "The video call is not supported on iOS devices.",
 				"more": "Learn more"
 			},
 			"consultant": {
@@ -1398,6 +1399,8 @@
 				}
 			},
 			"displayName": "Display name",
+			"displayNameInfo": "The display name has been successfully changed. It may take up to an hour for this to be displayed.",
+			"displayNameInfoClose": "Close",
 			"edit": {
 				"button": {
 					"cancel": "Cancel",

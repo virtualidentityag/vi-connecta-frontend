@@ -14,7 +14,7 @@ module.exports = () => [
 			changeOrigin: true,
 			secure: true,
 			ws: true,
-			logLevel: 'debug'
+			logLevel: process.env.NODE_ENV === 'production' ? 'warn' : 'debug'
 		})
 	}
 ];

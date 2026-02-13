@@ -42,9 +42,13 @@ module.exports = (storagePath) =>
 		...settingsProxy(),
 		...weblateProxy(storagePath)
 	]
-		.map(({ path: route, skipProxyPath, ...routeConfig }) =>
-			route && !skipProxyPath
-				? { ...routeConfig, path: path.join(proxyPath, route) }
-				: { ...routeConfig, path: route }
-		)
+		.map(({ path: route, skipProxyPath, ...routeConfig }) => {
+			if (!route) {
+				return routeConfig;
+			}
+			if (skipProxyPath) {
+				return { ...routeConfig, path: route };
+			}
+			return { ...routeConfig, path: path.join(proxyPath, route) };
+		})
 		.filter(({ name, middleware }) => name && middleware);

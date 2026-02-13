@@ -32,14 +32,19 @@
 
 const settingsProxy = require('./settings');
 const weblateProxy = require('./weblate');
+const serviceProxy = require('./serviceProxy');
 const path = require('path');
 const { proxyPath } = require('../config');
 
 module.exports = (storagePath) =>
-	[...settingsProxy(), ...weblateProxy(storagePath)]
-		.map(({ path: route, ...routeConfig }) =>
-			route
+	[
+		...serviceProxy(),
+		...settingsProxy(),
+		...weblateProxy(storagePath)
+	]
+		.map(({ path: route, skipProxyPath, ...routeConfig }) =>
+			route && !skipProxyPath
 				? { ...routeConfig, path: path.join(proxyPath, route) }
-				: routeConfig
+				: { ...routeConfig, path: route }
 		)
 		.filter(({ name, middleware }) => name && middleware);

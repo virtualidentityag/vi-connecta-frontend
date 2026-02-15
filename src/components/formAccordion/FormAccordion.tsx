@@ -106,12 +106,8 @@ export const FormAccordion = ({
 		if (formAccordionData.agency?.tenantId) {
 			setValueInCookie(
 				'tenantId',
-				formAccordionData.agency?.tenantId
-					? formAccordionData.agency?.tenantId?.toString()
-					: '0'
+				formAccordionData.agency.tenantId.toString()
 			);
-		}
-		if (formAccordionData.agency?.tenantId) {
 			setIsDataProtectionSelected(false);
 		}
 		setSpecificAgency(formAccordionData.agency);

@@ -8,7 +8,7 @@ export const getBudibaseAccessToken = async (
 	tenantSettings: TenantDataSettingsInterface,
 	tryCount = 0
 ): Promise<any> => {
-	//Budibase doesn't work on localhost so we don't do the sso for budibase
+	// Budibase doesn't work on localhost so we don't do the sso for budibase
 	if (window.location.href.indexOf('localhost') !== -1) {
 		return undefined;
 	}

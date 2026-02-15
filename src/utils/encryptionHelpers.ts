@@ -212,7 +212,6 @@ export async function importAESKey(
 	keyUsages: KeyUsage[] = ['encrypt', 'decrypt']
 ) {
 	return crypto.subtle.importKey(
-		// @ts-expect-error: No overload matches this call.
 		'jwk',
 		keyData,
 		{ name: 'AES-CBC' },

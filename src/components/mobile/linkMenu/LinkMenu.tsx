@@ -68,9 +68,9 @@ const LinkMenuGroup = ({ item }: { item: LinkMenuGroupType }) => {
 	return (
 		<div className="link_menu__group">
 			<div className="title">{item.title}</div>
-			{item.items.map((i) =>
+			{item.items.map((i, index) =>
 				isLinkMenuComponent(i) ? (
-					<LinkMenuComponent key={item.title + i.title} item={i} />
+					<LinkMenuComponent key={`${item.title}-${index}`} item={i} />
 				) : (
 					<LinkMenuItem item={i} key={item.title + i.title} />
 				)

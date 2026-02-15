@@ -15,7 +15,7 @@ export const getBudibaseAccessToken = async (
 	const userName = decodeURIComponent(username)?.toLowerCase();
 	const budibaseUrl = appConfig.budibaseUrl;
 	let count = 0;
-	
+
 	return new Promise((resolve) => {
 		const login = () => {
 			count += 1;

@@ -1,4 +1,10 @@
-import React, { useCallback, useContext, useMemo , useEffect, useState } from 'react';
+import React, {
+	useCallback,
+	useContext,
+	useMemo,
+	useEffect,
+	useState
+} from 'react';
 import './MainTopicSelection.styles.scss';
 import { apiGetTopicsData } from '../../api/apiGetTopicsData';
 import { RadioButton } from '../radioButton/RadioButton';

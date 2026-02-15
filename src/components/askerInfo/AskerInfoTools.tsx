@@ -32,7 +32,7 @@ export const AskerInfoTools = () => {
 		apiGetUserDataBySessionId(activeSession.item.id).then((resp) => {
 			setAskerId(resp.askerId);
 		});
-	}, [activeSession?.item?.id, setAskerId]);  
+	}, [activeSession?.item?.id, setAskerId]);
 
 	return (
 		<>

@@ -208,7 +208,6 @@ export const SessionItemComponent = (props: SessionItemProps) => {
 		return translate('enquiry.write.input.placeholder.asker');
 	};
 
-	 
 	const handleScroll = useDebouncedCallback((e) => {
 		const scrollPosition = Math.round(
 			e.target.scrollHeight - e.target.scrollTop
@@ -220,7 +219,6 @@ export const SessionItemComponent = (props: SessionItemProps) => {
 
 		setIsScrolledToBottom(isBottom);
 	}, 100);
-	 
 
 	const handleScrollToBottomButtonClick = () => {
 		if (newMessages > 0) {

@@ -1,4 +1,4 @@
-import React, { useContext , useMemo } from 'react';
+import React, { useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListInfo } from '../listInfo/ListInfo';
 import ChatWaitingIllustration from '../../resources/img/illustrations/chat-waiting.svg?react';

@@ -130,12 +130,10 @@ export const getSessionsDataKeyForSessionType = (sessionType) => {
 
 export const getUnreadMyMessages: Function = (sessionsData): number => {
 	if (sessionsData.mySessions) {
-		 
 		const unreadCount = sessionsData.mySessions.filter((session) => {
 			const chatType = getChatTypeForListItem(session);
 			return !session[chatType].messagesRead;
 		});
-		 
 		return unreadCount.length;
 	} else {
 		return 0;

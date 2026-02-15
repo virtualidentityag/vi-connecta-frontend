@@ -157,7 +157,7 @@ export async function importRSAKey(
 	keyUsages: KeyUsage[] = ['encrypt', 'decrypt']
 ): Promise<CryptoKey> {
 	return crypto.subtle.importKey(
-		// @ts-ignore: No overload matches this call.
+		// @ts-expect-error: No overload matches this call.
 		'jwk',
 		keyData,
 		{
@@ -212,7 +212,7 @@ export async function importAESKey(
 	keyUsages: KeyUsage[] = ['encrypt', 'decrypt']
 ) {
 	return crypto.subtle.importKey(
-		// @ts-ignore: No overload matches this call.
+		// @ts-expect-error: No overload matches this call.
 		'jwk',
 		keyData,
 		{ name: 'AES-CBC' },

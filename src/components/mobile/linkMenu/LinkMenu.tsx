@@ -30,19 +30,22 @@ type LinkMenuProps = {
 export const isLinkMenuGroup = (
 	item: LinkMenuGroupType | LinkMenuItemType | LinkMenuComponentType
 ): item is LinkMenuGroupType => {
-	return item.hasOwnProperty('items');
+	return Object.prototype.hasOwnProperty.call(item, 'items');
 };
 
 export const isLinkMenuComponent = (
 	item: LinkMenuGroupType | LinkMenuItemType | LinkMenuComponentType
 ): item is LinkMenuComponentType => {
-	return item.hasOwnProperty('component');
+	return Object.prototype.hasOwnProperty.call(item, 'component');
 };
 
 export const isLinkMenuItem = (
 	item: LinkMenuGroupType | LinkMenuItemType | LinkMenuComponentType
 ): item is LinkMenuItemType => {
-	return !item.hasOwnProperty('component') && !item.hasOwnProperty('items');
+	return (
+		!Object.prototype.hasOwnProperty.call(item, 'component') &&
+		!Object.prototype.hasOwnProperty.call(item, 'items')
+	);
 };
 
 export const LinkMenu = ({ items, className }: LinkMenuProps) => {

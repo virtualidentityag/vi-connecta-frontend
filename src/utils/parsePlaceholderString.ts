@@ -8,7 +8,7 @@ export const parsePlaceholderString = (
 ) => {
 	let target = origin;
 	for (const key in placeholders) {
-		if (!placeholders.hasOwnProperty(key)) {
+		if (!Object.prototype.hasOwnProperty.call(placeholders, key)) {
 			return;
 		}
 		target = target.replace(

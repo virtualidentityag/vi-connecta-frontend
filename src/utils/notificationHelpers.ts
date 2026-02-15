@@ -11,9 +11,9 @@ const audio =
 
 type ExtraNotificationOptions = {
 	showAlways?: boolean;
-	onclick?: Function;
-	onclose?: Function;
-	onshow?: Function;
+	onclick?: () => void;
+	onclose?: () => void;
+	onshow?: () => void;
 };
 
 export const PERMISSION_GRANTED = 'granted';

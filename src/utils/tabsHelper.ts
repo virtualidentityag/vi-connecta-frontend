@@ -32,7 +32,7 @@ export type TabsType = TabType[];
 export const isTabGroup = (
 	item: TabGroups | SingleComponentType
 ): item is TabGroups => {
-	return item.hasOwnProperty('elements');
+	return Object.prototype.hasOwnProperty.call(item, 'elements');
 };
 
 export const solveCondition = (condition, ...params) => {

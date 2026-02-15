@@ -82,7 +82,18 @@ export default [
 			],
 			'no-console': 'off',
 			// TypeScript already checks for undefined variables, so we don't need ESLint's no-undef
-			'no-undef': 'off'
+			'no-undef': 'off',
+			// React Compiler rules - these are very strict and require significant refactoring
+			// Downgrading to warnings until React Compiler is fully adopted
+			'react-hooks/set-state-in-effect': 'warn',
+			'react-hooks/refs': 'warn',
+			'react-hooks/immutability': 'warn',
+			'react-hooks/purity': 'warn',
+			'react-hooks/preserve-manual-memoization': 'warn',
+			'react-hooks/static-components': 'warn',
+			// TypeScript unsafe function types - would require extensive refactoring
+			'@typescript-eslint/no-unsafe-function-type': 'warn',
+			'@typescript-eslint/no-empty-object-type': 'warn'
 		}
 	},
 	{

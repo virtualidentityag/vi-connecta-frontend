@@ -173,7 +173,7 @@ const VideoConference = () => {
 			// Set the externalApi to window object so we could emit from cypress
 			(window as any).externalApi = externalApi;
 
-			// @ts-ignore
+			// @ts-expect-error _transport is not in the public API
 			externalApi._transport.on('event', ({ name, ...data }) => {
 				switch (name) {
 					case 'custom-e2ee-toggled':

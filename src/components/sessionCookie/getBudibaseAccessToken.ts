@@ -2,21 +2,21 @@ import { TenantDataSettingsInterface } from '../../globalState/interfaces/Tenant
 import { appConfig } from '../../utils/appConfig';
 
 (window as any).defaultTimeout = 10000;
-export const getBudibaseAccessToken = (
+export const getBudibaseAccessToken = async (
 	username: string,
 	password: string,
 	tenantSettings: TenantDataSettingsInterface,
 	tryCount = 0
 ): Promise<any> => {
-	return new Promise(async (resolve) => {
-		//Budibase doesn't work on localhost so we don't do the sso for budibase
-		if (window.location.href.indexOf('localhost') !== -1) {
-			resolve(undefined);
-			return;
-		}
-		const userName = decodeURIComponent(username)?.toLowerCase();
-		const budibaseUrl = appConfig.budibaseUrl;
-		let count = 0;
+	//Budibase doesn't work on localhost so we don't do the sso for budibase
+	if (window.location.href.indexOf('localhost') !== -1) {
+		return undefined;
+	}
+	const userName = decodeURIComponent(username)?.toLowerCase();
+	const budibaseUrl = appConfig.budibaseUrl;
+	let count = 0;
+	
+	return new Promise((resolve) => {
 		const login = () => {
 			count += 1;
 

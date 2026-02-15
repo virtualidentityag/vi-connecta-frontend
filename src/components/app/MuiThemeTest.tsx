@@ -89,7 +89,7 @@ export const MuiThemeTest = () => {
 			
 			<p style={{ fontSize: '12px', color: '#666' }}>
 				This component demonstrates that MUI theme is integrated with tenant theming.
-				The primary and secondary colors should match the tenant's configured colors.
+				The primary and secondary colors should match the tenant&apos;s configured colors.
 			</p>
 		</div>
 	);

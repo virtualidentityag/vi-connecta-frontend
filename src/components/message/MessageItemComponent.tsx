@@ -47,12 +47,11 @@ import {
 	apiSendAliasMessage,
 	ConsultantReassignment,
 	ReassignStatus
-} from '../../api/apiSendAliasMessage';
+, ALIAS_MESSAGE_TYPES } from '../../api/apiSendAliasMessage';
 import { apiPatchMessage } from '../../api/apiPatchMessage';
 import { apiSessionAssign } from '../../api';
 
 import { MasterKeyLostMessage } from './MasterKeyLostMessage';
-import { ALIAS_MESSAGE_TYPES } from '../../api/apiSendAliasMessage';
 import { useTranslation } from 'react-i18next';
 import { ERROR_LEVEL_WARN, TError } from '../../api/apiPostError';
 import TrashIcon from '../../resources/img/icons/trash.svg?react';

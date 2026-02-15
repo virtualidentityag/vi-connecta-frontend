@@ -208,7 +208,7 @@ export const SessionItemComponent = (props: SessionItemProps) => {
 		return translate('enquiry.write.input.placeholder.asker');
 	};
 
-	/* eslint-disable */
+	 
 	const handleScroll = useDebouncedCallback((e) => {
 		const scrollPosition = Math.round(
 			e.target.scrollHeight - e.target.scrollTop
@@ -220,7 +220,7 @@ export const SessionItemComponent = (props: SessionItemProps) => {
 
 		setIsScrolledToBottom(isBottom);
 	}, 100);
-	/* eslint-enable */
+	 
 
 	const handleScrollToBottomButtonClick = () => {
 		if (newMessages > 0) {

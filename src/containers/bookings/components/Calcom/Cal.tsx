@@ -1,4 +1,4 @@
-/* eslint-disable prefer-const */
+ 
 import React, { useEffect, useRef } from 'react';
 import { useHistory } from 'react-router-dom';
 import useEmbed from './useEmbed';

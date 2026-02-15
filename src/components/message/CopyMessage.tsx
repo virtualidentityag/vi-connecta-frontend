@@ -6,7 +6,7 @@ import { copyTextToClipboard } from '../../utils/clipboardHelpers';
 import { useTranslation } from 'react-i18next';
 
 interface CopyMessageProps {
-	right: Boolean;
+	right: boolean;
 	message: string;
 }
 

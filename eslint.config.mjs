@@ -19,7 +19,8 @@ export default [
 			'**/cypress/videos/**',
 			'**/cypress/screenshots/**',
 			'**/test-results/**',
-			'**/*.min.js'
+			'**/*.min.js',
+			'**/generated/**/*.d.ts'
 		]
 	},
 	js.configs.recommended,
@@ -79,7 +80,9 @@ export default [
 					varsIgnorePattern: '^_'
 				}
 			],
-			'no-console': 'off'
+			'no-console': 'off',
+			// TypeScript already checks for undefined variables, so we don't need ESLint's no-undef
+			'no-undef': 'off'
 		}
 	},
 	{

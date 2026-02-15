@@ -61,7 +61,7 @@ export interface AgencyDataInterface {
 export interface ConsultingTypeDataInterface {
 	agency: AgencyDataInterface;
 	isRegistered: boolean;
-	sessionData: Object;
+	sessionData: object;
 }
 
 export interface TwoFactorAuthInterface {

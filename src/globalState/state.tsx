@@ -29,19 +29,19 @@ function ContextProvider({ children }) {
 	return (
 		<ProviderComposer
 			contexts={[
-				<AnonymousEnquiryAcceptedProvider />,
-				<AnonymousConversationStartedProvider />,
-				<ConsultantListProvider />,
-				<ConsultingTypesProvider />,
-				<NotificationsProvider />,
-				<UpdateSessionListProvider />,
-				<UserDataProvider />,
-				<AgencySpecificProvider />,
-				<AnonymousConversationFinishedProvider />,
-				<WebsocketConnectionDeactivatedProvider />,
-				<SessionsDataProvider />,
-				<RocketChatGlobalSettingsProvider />,
-				<ModalProvider />
+				<AnonymousEnquiryAcceptedProvider key="anonymousEnquiryAccepted" />,
+				<AnonymousConversationStartedProvider key="anonymousConversationStarted" />,
+				<ConsultantListProvider key="consultantList" />,
+				<ConsultingTypesProvider key="consultingTypes" />,
+				<NotificationsProvider key="notifications" />,
+				<UpdateSessionListProvider key="updateSessionList" />,
+				<UserDataProvider key="userData" />,
+				<AgencySpecificProvider key="agencySpecific" />,
+				<AnonymousConversationFinishedProvider key="anonymousConversationFinished" />,
+				<WebsocketConnectionDeactivatedProvider key="websocketConnectionDeactivated" />,
+				<SessionsDataProvider key="sessionsData" />,
+				<RocketChatGlobalSettingsProvider key="rocketChatGlobalSettings" />,
+				<ModalProvider key="modal" />
 			]}
 		>
 			{children}

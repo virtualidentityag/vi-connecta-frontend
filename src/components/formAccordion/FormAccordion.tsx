@@ -103,15 +103,17 @@ export const FormAccordion = ({
 
 	useEffect(() => {
 		// different data protection between agencies
-		formAccordionData.agency?.tenantId &&
+		if (formAccordionData.agency?.tenantId) {
 			setValueInCookie(
 				'tenantId',
 				formAccordionData.agency?.tenantId
 					? formAccordionData.agency?.tenantId?.toString()
 					: '0'
 			);
-		formAccordionData.agency?.tenantId &&
+		}
+		if (formAccordionData.agency?.tenantId) {
 			setIsDataProtectionSelected(false);
+		}
 		setSpecificAgency(formAccordionData.agency);
 	}, [
 		formAccordionData.agency,

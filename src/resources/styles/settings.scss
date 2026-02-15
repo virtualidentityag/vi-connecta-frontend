@@ -293,5 +293,7 @@ $waiting-room-illustration-display-after: block;
 $welcome-screen-icon-background: $primary;
 
 // Import extension overrides
+// stylelint-disable-next-line no-invalid-position-at-import-rule
 @import './variables';
+// stylelint-disable-next-line no-invalid-position-at-import-rule
 @import './overwrites';

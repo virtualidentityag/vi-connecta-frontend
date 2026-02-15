@@ -20,6 +20,7 @@
 		box-sizing: border-box;
 		background: white;
 		min-width: 230px;
+
 		@include rounded-drop-shadow;
 		overflow: hidden;
 

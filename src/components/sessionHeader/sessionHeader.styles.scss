@@ -169,7 +169,7 @@ $iconSize: 24px;
 			line-height: 16px;
 			display: inline-block;
 			white-space: normal;
-			word-break: break-word;
+			overflow-wrap: break-word;
 
 			@include from-small {
 				position: relative;

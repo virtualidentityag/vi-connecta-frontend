@@ -57,7 +57,7 @@ sup {
 /* Screen reader only */
 .sr-only {
 	border: 0 none;
-	clip: rect(0px, 0px, 0px, 0px);
+	clip-path: inset(50%);
 	height: 1px;
 	margin: -1px;
 	overflow: hidden;

@@ -197,18 +197,6 @@ class ErrorDeduplicator {
 	}
 
 	/**
-	 * Generate a key for error deduplication
-	 */
-	static getErrorKey(error: Error | string): string {
-		if (typeof error === 'string') {
-			return error;
-		}
-		// Use first line of stack trace or message as key
-		const stackLine = error.stack?.split('\n')[1]?.trim() || '';
-		return `${error.name}:${error.message}:${stackLine}`;
-	}
-
-	/**
 	 * Clear old entries
 	 */
 	cleanup(): void {

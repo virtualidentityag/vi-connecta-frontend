@@ -66,8 +66,7 @@ export const ErrorDetails: React.FC<ErrorDetailsProps> = ({
 						type: BUTTON_TYPES.SECONDARY,
 						label: copySuccess
 							? translate('errorDetails.copied')
-							: translate('errorDetails.copyDetails'),
-						smallButton: true
+							: translate('errorDetails.copyDetails')
 					}}
 					buttonHandle={handleCopyToClipboard}
 					disabled={copySuccess}
@@ -77,8 +76,7 @@ export const ErrorDetails: React.FC<ErrorDetailsProps> = ({
 						type: BUTTON_TYPES.TERTIARY,
 						label: isExpanded
 							? translate('errorDetails.hideDetails')
-							: translate('errorDetails.showDetails'),
-						smallButton: true
+							: translate('errorDetails.showDetails')
 					}}
 					buttonHandle={toggleDetails}
 				/>

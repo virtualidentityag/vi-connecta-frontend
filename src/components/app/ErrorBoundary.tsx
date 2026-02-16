@@ -10,8 +10,7 @@ import { removeAllCookies } from '../sessionCookie/accessSessionCookie';
 import { STORAGE_KEY_ERROR_BOUNDARY } from '../devToolbar/DevToolbar';
 import {
 	getSystemInfo,
-	errorDeduplicator,
-	ErrorDeduplicator
+	errorDeduplicator
 } from '../../utils/errorContext';
 
 type ErrorBoundaryProps = {
@@ -50,7 +49,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 		}
 
 		// Check for error deduplication to prevent spam
-		const errorKey = ErrorDeduplicator.getErrorKey(error);
+		const errorKey = `${error.name}:${error.message}:${error.stack?.split('\n')[1]?.trim() || ''}`;
 		if (!errorDeduplicator.shouldProcess(errorKey)) {
 			console.warn('Error throttled:', errorKey);
 			return;

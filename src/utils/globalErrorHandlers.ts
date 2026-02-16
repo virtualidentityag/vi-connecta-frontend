@@ -8,7 +8,7 @@ import {
 	ERROR_LEVEL_ERROR,
 	ERROR_LEVEL_FATAL
 } from '../api/apiPostError';
-import { errorDeduplicator, ErrorDeduplicator } from './errorContext';
+import { errorDeduplicator } from './errorContext';
 
 let isInitialized = false;
 
@@ -25,17 +25,14 @@ export const initializeGlobalErrorHandlers = (): void => {
 		// Prevent default browser error handling
 		event.preventDefault();
 
-		const errorKey = ErrorDeduplicator.getErrorKey(
-			event.error || event.message
-		);
+		const error = event.error || new Error(event.message);
+		const errorKey = `${error.name}:${error.message}:${error.stack?.split('\n')[1]?.trim() || ''}`;
 
 		// Check deduplication
 		if (!errorDeduplicator.shouldProcess(errorKey)) {
 			console.warn('Global error throttled:', errorKey);
 			return;
 		}
-
-		const error = event.error || new Error(event.message);
 
 		// Log to backend
 		void apiPostError(
@@ -65,8 +62,7 @@ export const initializeGlobalErrorHandlers = (): void => {
 
 		const reason = event.reason;
 		const error = reason instanceof Error ? reason : new Error(String(reason));
-
-		const errorKey = ErrorDeduplicator.getErrorKey(error);
+		const errorKey = `${error.name}:${error.message}:${error.stack?.split('\n')[1]?.trim() || ''}`;
 
 		// Check deduplication
 		if (!errorDeduplicator.shouldProcess(errorKey)) {

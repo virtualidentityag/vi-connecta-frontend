@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { Button, BUTTON_TYPES } from '../button/Button';
-import { formatErrorContextForSupport, ErrorContextInfo } from '../../utils/errorContext';
+import { formatErrorContextForSupport, ErrorContextInfo, bytesToMB } from '../../utils/errorContext';
 import './errorDetails.styles.scss';
 
 export interface ErrorDetailsProps {
@@ -116,18 +116,8 @@ export const ErrorDetails: React.FC<ErrorDetailsProps> = ({
 								<>
 									<dt>{translate('errorDetails.memory')}:</dt>
 									<dd>
-										{(
-											errorContext.systemInfo.memory.used! /
-											1024 /
-											1024
-										).toFixed(2)}
-										MB /{' '}
-										{(
-											errorContext.systemInfo.memory.limit! /
-											1024 /
-											1024
-										).toFixed(2)}
-										MB
+										{bytesToMB(errorContext.systemInfo.memory.used!)}MB /{' '}
+										{bytesToMB(errorContext.systemInfo.memory.limit!)}MB
 									</dd>
 								</>
 							)}

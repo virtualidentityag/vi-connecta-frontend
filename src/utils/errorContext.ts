@@ -112,11 +112,18 @@ export const getSystemInfo = (): SystemInfo => {
 };
 
 /**
+ * Converts bytes to megabytes with 2 decimal places
+ */
+export const bytesToMB = (bytes: number): string => {
+	return (bytes / 1024 / 1024).toFixed(2);
+};
+
+/**
  * Formats system info as a human-readable string for copy-paste
  */
 export const formatSystemInfoForSupport = (systemInfo: SystemInfo): string => {
 	const memoryInfo = systemInfo.memory
-		? `\nMemory: ${(systemInfo.memory.used! / 1024 / 1024).toFixed(2)}MB / ${(systemInfo.memory.limit! / 1024 / 1024).toFixed(2)}MB`
+		? `\nMemory: ${bytesToMB(systemInfo.memory.used!)}MB / ${bytesToMB(systemInfo.memory.limit!)}MB`
 		: '';
 
 	return `Browser: ${systemInfo.browser} ${systemInfo.browserVersion}
@@ -183,12 +190,12 @@ class ErrorDeduplicator {
 			return true;
 		}
 
-		// Within throttle window, count occurrences
-		const count = Array.from(this.recentErrors.values()).filter(
-			(time) => now - time < this.THROTTLE_WINDOW
+		// Within throttle window, count occurrences of THIS specific error
+		const sameErrorCount = Array.from(this.recentErrors.entries()).filter(
+			([key, time]) => key === errorKey && now - time < this.THROTTLE_WINDOW
 		).length;
 
-		if (count >= this.MAX_SAME_ERROR) {
+		if (sameErrorCount >= this.MAX_SAME_ERROR) {
 			return false; // Throttle this error
 		}
 

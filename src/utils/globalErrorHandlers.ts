@@ -10,6 +10,12 @@ import {
 } from '../api/apiPostError';
 import { errorDeduplicator } from './errorContext';
 
+// Extended ErrorInfo type to include additional context
+interface ExtendedErrorInfo {
+	componentStack?: string;
+	digest?: string;
+}
+
 let isInitialized = false;
 
 /**
@@ -48,7 +54,7 @@ export const initializeGlobalErrorHandlers = (): void => {
 			},
 			{
 				componentStack: `Line: ${event.lineno}, Column: ${event.colno}`
-			} as any
+			} as ExtendedErrorInfo
 		);
 
 		// Log to console for development
@@ -83,7 +89,7 @@ export const initializeGlobalErrorHandlers = (): void => {
 			},
 			{
 				componentStack: 'Unhandled Promise Rejection'
-			} as any
+			} as ExtendedErrorInfo
 		);
 
 		// Log to console for development

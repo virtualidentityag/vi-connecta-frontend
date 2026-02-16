@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import clsx from 'clsx';
+import { v4 as uuidv4 } from 'uuid';
 import Icon400 from '../../resources/img/illustrations/bad-request.svg?react';
 import Icon401 from '../../resources/img/illustrations/unauthorized.svg?react';
 import Icon404 from '../../resources/img/illustrations/not-found.svg?react';
@@ -43,7 +44,7 @@ export const ErrorContent = () => {
 	const statusCode = getStatusCode();
 	const { fromL } = useResponsive();
 	const correlationId = useMemo(
-		() => new URLSearchParams(window.location.search).get('correlationId') || 'N/A',
+		() => new URLSearchParams(window.location.search).get('correlationId') || uuidv4(),
 		[]
 	);
 

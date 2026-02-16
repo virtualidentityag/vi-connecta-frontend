@@ -1,53 +1,52 @@
-@use '../../resources/styles/mixins';
-@use '../../resources/styles/variables';
+@import '../../resources/styles/settings';
 
 .errorDetails {
-	@include mixins.box;
-	margin-top: var(--space-unit-xl);
-	padding: var(--space-unit-l);
-	background-color: var(--skin-color-background-tertiary);
-	border-radius: var(--space-unit-s);
+	background: rgba($white, 0.7);
+	border: 1px solid rgba($white, 0.7);
+	margin-top: $grid-base-four;
+	padding: $grid-base-three;
+	border-radius: $grid-base;
 
 	&__header {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-unit-xs);
-		margin-bottom: var(--space-unit-m);
+		gap: $grid-base;
+		margin-bottom: $grid-base-two;
 	}
 
 	&__referenceLabel {
 		margin: 0;
-		font-size: var(--font-size-primary);
-		font-weight: var(--font-weight-medium);
-		color: var(--skin-color-text-secondary);
+		font-size: $font-size-tertiary;
+		font-weight: 500;
+		color: $tertiary;
 	}
 
 	&__correlationId {
 		display: inline-block;
-		padding: var(--space-unit-xs) var(--space-unit-s);
-		background-color: var(--skin-color-background-secondary);
-		border-radius: var(--space-unit-xs);
+		padding: $grid-base;
+		background-color: rgba($white, 0.5);
+		border-radius: $grid-base;
 		font-family: monospace;
-		font-size: var(--font-size-primary);
-		color: var(--skin-color-text-primary);
+		font-size: $font-size-tertiary;
+		color: $secondary;
 		word-break: break-all;
 	}
 
 	&__actions {
 		display: flex;
-		gap: var(--space-unit-s);
+		gap: $grid-base;
 		flex-wrap: wrap;
-		margin-bottom: var(--space-unit-m);
+		margin-bottom: $grid-base-two;
 	}
 
 	&__expandedContent {
-		margin-top: var(--space-unit-m);
-		padding-top: var(--space-unit-m);
-		border-top: 1px solid var(--skin-color-divider);
+		margin-top: $grid-base-two;
+		padding-top: $grid-base-two;
+		border-top: 1px solid $black-10-opacity;
 	}
 
 	&__section {
-		margin-bottom: var(--space-unit-l);
+		margin-bottom: $grid-base-three;
 
 		&:last-child {
 			margin-bottom: 0;
@@ -55,39 +54,39 @@
 	}
 
 	&__sectionTitle {
-		margin: 0 0 var(--space-unit-m) 0;
-		font-size: var(--font-size-primary);
-		font-weight: var(--font-weight-medium);
-		color: var(--skin-color-text-primary);
+		margin: 0 0 $grid-base-two 0;
+		font-size: $font-size-tertiary;
+		font-weight: 500;
+		color: $secondary;
 	}
 
 	&__list {
 		display: grid;
 		grid-template-columns: auto 1fr;
-		gap: var(--space-unit-xs) var(--space-unit-m);
+		gap: $grid-base $grid-base-two;
 		margin: 0;
-		font-size: var(--font-size-secondary);
+		font-size: $font-size-secondary;
 
 		dt {
-			font-weight: var(--font-weight-medium);
-			color: var(--skin-color-text-secondary);
+			font-weight: 500;
+			color: $tertiary;
 		}
 
 		dd {
 			margin: 0;
-			color: var(--skin-color-text-primary);
+			color: $secondary;
 			word-break: break-word;
 		}
 	}
 
 	&__stackTrace {
 		margin: 0;
-		padding: var(--space-unit-m);
-		background-color: var(--skin-color-background-secondary);
-		border-radius: var(--space-unit-xs);
+		padding: $grid-base-two;
+		background-color: rgba($white, 0.5);
+		border-radius: $grid-base;
 		font-family: monospace;
-		font-size: var(--font-size-tertiary);
-		color: var(--skin-color-text-primary);
+		font-size: $font-size-secondary;
+		color: $secondary;
 		overflow-x: auto;
 		white-space: pre-wrap;
 		word-wrap: break-word;
@@ -95,19 +94,19 @@
 
 	&__requestList {
 		margin: 0;
-		padding-left: var(--space-unit-m);
+		padding-left: $grid-base-two;
 		list-style: none;
 
 		li {
-			margin-bottom: var(--space-unit-xs);
-			padding: var(--space-unit-xs) var(--space-unit-s);
-			background-color: var(--skin-color-background-secondary);
-			border-radius: var(--space-unit-xs);
-			font-size: var(--font-size-tertiary);
+			margin-bottom: $grid-base;
+			padding: $grid-base;
+			background-color: rgba($white, 0.5);
+			border-radius: $grid-base;
+			font-size: $font-size-secondary;
 
 			code {
 				font-family: monospace;
-				color: var(--skin-color-text-primary);
+				color: $secondary;
 			}
 
 			&:last-child {
@@ -117,11 +116,11 @@
 	}
 
 	&__supportText {
-		margin: var(--space-unit-m) 0 0 0;
-		padding-top: var(--space-unit-m);
-		border-top: 1px solid var(--skin-color-divider);
-		font-size: var(--font-size-secondary);
-		color: var(--skin-color-text-secondary);
+		margin: $grid-base-two 0 0 0;
+		padding-top: $grid-base-two;
+		border-top: 1px solid $black-10-opacity;
+		font-size: $font-size-tertiary;
+		color: $tertiary;
 		line-height: 1.5;
 	}
 }

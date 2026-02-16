@@ -66,7 +66,7 @@ export const StageLayout = ({
 								href={`${settings.urls.toLogin}${
 									loginParams ? `?${loginParams}` : ''
 								}`}
-								tabIndex={2}
+								tabIndex={0}
 							>
 								<Button
 									item={{
@@ -101,7 +101,7 @@ export const StageLayout = ({
 									),
 									type: 'TERTIARY'
 								}}
-								tabIndex={2}
+								tabIndex={0}
 								isLink
 							/>
 						</a>

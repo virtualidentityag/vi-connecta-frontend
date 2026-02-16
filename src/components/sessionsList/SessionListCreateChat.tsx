@@ -10,7 +10,7 @@ export const SessionListCreateChat = () => {
 		<div className="sessionsListItem sessionsListItem--active createChatItem">
 			<div
 				className="sessionsListItem__content sessionsListItem__content--active"
-				tabIndex={2}
+				tabIndex={0}
 			>
 				<div className="sessionsListItem__row">
 					<div className="sessionsListItem__consultingType"></div>

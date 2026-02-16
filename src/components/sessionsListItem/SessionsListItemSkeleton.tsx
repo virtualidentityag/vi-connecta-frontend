@@ -4,7 +4,7 @@ import './sessionsListItem.styles.scss';
 export const SessionsListSkeleton = () => {
 	return (
 		<div className="sessionsListItem skeleton">
-			<div className="sessionsListItem__content" tabIndex={2}>
+			<div className="sessionsListItem__content" tabIndex={0}>
 				<div className="sessionsListItem__row">
 					<div className="sessionsListItem__consultingType skeleton__item"></div>
 				</div>

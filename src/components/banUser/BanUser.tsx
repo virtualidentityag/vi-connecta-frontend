@@ -35,13 +35,21 @@ export const BanUser: React.VFC<BanUserProps> = ({
 	};
 
 	return (
-		<button
-			type="button"
+		// eslint-disable-next-line jsx-a11y/anchor-is-valid -- Required to be an anchor for menu functionality
+		<a
 			className="banUser"
 			onClick={banUser}
+			onKeyDown={(e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					banUser();
+				}
+			}}
+			role="button"
+			tabIndex={0}
 		>
 			{translate('banUser.ban.trigger')}
-		</button>
+		</a>
 	);
 };
 

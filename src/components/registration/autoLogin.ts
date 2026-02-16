@@ -147,116 +147,113 @@ export const redirectToApp = (gcid?: string) => {
 	window.location.href = appConfig.urls.redirectToApp + params;
 };
 
-export const handleE2EESetup = (
+export const handleE2EESetup = async (
 	password: string,
 	rcUserId: string,
 	reloginCallback?: () => Promise<any>,
 	skipUpdateSubscriptions?: boolean
 ): Promise<any> => {
-	return new Promise(async (resolve, reject) => {
-		let masterKey = await deriveMasterKeyFromPassword(rcUserId, password);
+	let masterKey = await deriveMasterKeyFromPassword(rcUserId, password);
 
-		let privateKey;
-		let publicKey;
+	let privateKey;
+	let publicKey;
 
-		// get key pair from rc
-		const {
-			private_key: encryptedPrivateKey,
-			public_key: storedPublicKey
-		} = await apiRocketChatFetchMyKeys();
+	// get key pair from rc
+	const {
+		private_key: encryptedPrivateKey,
+		public_key: storedPublicKey
+	} = await apiRocketChatFetchMyKeys();
 
-		// use stored public key if available
-		if (storedPublicKey) publicKey = storedPublicKey;
+	// use stored public key if available
+	if (storedPublicKey) publicKey = storedPublicKey;
 
-		// try to decrypt the private key
-		if (encryptedPrivateKey) {
-			try {
+	// try to decrypt the private key
+	if (encryptedPrivateKey) {
+		try {
+			privateKey = await decryptPrivateKey(
+				encryptedPrivateKey,
+				masterKey
+			);
+			storeKeys(privateKey, publicKey);
+			await writeMasterKeyToLocalStorage(masterKey, rcUserId);
+		} catch (error) {
+			const persistedArrayBuffer =
+				readMasterKeyFromLocalStorage(rcUserId);
+
+			if (!persistedArrayBuffer) {
+				console.error('master key not persisted - reset e2e key');
+				await apiRocketChatResetE2EKey();
+				if (!reloginCallback) {
+					console.error('could not re-login after e2e key reset');
+				} else {
+					await writeMasterKeyToLocalStorage(masterKey, rcUserId);
+					return await reloginCallback();
+				}
+			} else {
+				const persistedMasterKey =
+					await importRawEncryptionKey(persistedArrayBuffer);
+
 				privateKey = await decryptPrivateKey(
 					encryptedPrivateKey,
-					masterKey
-				);
+					persistedMasterKey
+				).catch(() => {
+					// if decryption fails, remove master key from local storage and try again
+					removeRocketChatMasterKeyFromLocalStorage();
+					return handleE2EESetup(
+						password,
+						rcUserId,
+						reloginCallback,
+						skipUpdateSubscriptions
+					);
+				});
 				storeKeys(privateKey, publicKey);
-				await writeMasterKeyToLocalStorage(masterKey, rcUserId);
-			} catch (error) {
-				const persistedArrayBuffer =
-					readMasterKeyFromLocalStorage(rcUserId);
 
-				if (!persistedArrayBuffer) {
-					console.error('master key not persisted - reset e2e key');
-					await apiRocketChatResetE2EKey();
-					if (!reloginCallback) {
-						console.error('could not re-login after e2e key reset');
-					} else {
-						await writeMasterKeyToLocalStorage(masterKey, rcUserId);
-						await reloginCallback().then(resolve).catch(reject);
-						return;
-					}
-				} else {
-					const persistedMasterKey =
-						await importRawEncryptionKey(persistedArrayBuffer);
+				try {
+					await apiRocketChatSetUserKeys(
+						publicKey,
+						await encryptPrivateKey(privateKey, masterKey)
+					);
 
-					privateKey = await decryptPrivateKey(
-						encryptedPrivateKey,
-						persistedMasterKey
-					).catch(() => {
-						// if decryption fails, remove master key from local storage and try again
-						removeRocketChatMasterKeyFromLocalStorage();
-						return handleE2EESetup(
-							password,
-							rcUserId,
-							reloginCallback,
-							skipUpdateSubscriptions
-						);
-					});
-					storeKeys(privateKey, publicKey);
-
-					try {
-						await apiRocketChatSetUserKeys(
-							publicKey,
-							await encryptPrivateKey(privateKey, masterKey)
-						);
-
-						await writeMasterKeyToLocalStorage(masterKey, rcUserId);
-					} catch {
-						console.error('Error saving keys in rocket chat.');
-					}
+					await writeMasterKeyToLocalStorage(masterKey, rcUserId);
+				} catch {
+					console.error('Error saving keys in rocket chat.');
 				}
 			}
 		}
+	}
 
-		// no key pair
-		if (!encryptedPrivateKey) {
-			// create a new key pair
-			const { publicKey: pub, privateKey: priv } =
-				await createAndStoreKeys();
-			publicKey = pub;
-			privateKey = priv;
-			// store with rocket chat and in session
-			try {
-				await apiRocketChatSetUserKeys(
-					publicKey,
-					await encryptPrivateKey(privateKey, masterKey)
-				);
-			} catch {
-				console.error('Error saving keys in rocket chat.');
-			}
+	// no key pair
+	if (!encryptedPrivateKey) {
+		// create a new key pair
+		const { publicKey: pub, privateKey: priv } =
+			await createAndStoreKeys();
+		publicKey = pub;
+		privateKey = priv;
+		// store with rocket chat and in session
+		try {
+			await apiRocketChatSetUserKeys(
+				publicKey,
+				await encryptPrivateKey(privateKey, masterKey)
+			);
+		} catch {
+			console.error('Error saving keys in rocket chat.');
 		}
+	}
 
-		// update all existing subscriptions via backend logic
-		if (!skipUpdateSubscriptions) {
-			try {
-				// BE call
-				const keyString = JSON.parse(publicKey).n;
-				await apiUpdateUserE2EKeys(keyString);
-			} catch (e) {
-				console.log('Update E2E Keys in BE failed, trying FE');
-				// FE Fallback
-				await updateUserE2EKeysFallback(rcUserId);
-			}
+	// update all existing subscriptions via backend logic
+	if (!skipUpdateSubscriptions) {
+		try {
+			// BE call
+			const keyString = JSON.parse(publicKey).n;
+			await apiUpdateUserE2EKeys(keyString);
+		} catch (e) {
+			console.log('Update E2E Keys in BE failed, trying FE');
+			// FE Fallback
+			await updateUserE2EKeysFallback(rcUserId);
 		}
+	}
 
-		resolve(undefined);
-	});
+	return undefined;
 };
 
 const updateUserE2EKeysFallback = async (rcUserId) => {

@@ -485,35 +485,32 @@ export const deriveMasterKeyFromPassword = async (rcUserId, password) => {
 	}
 };
 
-export const encryptForParticipant = (
+export const encryptForParticipant = async (
 	public_key,
 	keyID,
 	sessionKeyExportedString
-): Promise<string> =>
-	new Promise(async (resolve, reject) => {
-		let userKey;
-		try {
-			userKey = await importRSAKey(JSON.parse(public_key), ['encrypt']);
-		} catch (error) {
-			console.error('Error importing user key: ', error);
-			return reject(error);
-		}
+): Promise<string> => {
+	let userKey;
+	try {
+		userKey = await importRSAKey(JSON.parse(public_key), ['encrypt']);
+	} catch (error) {
+		console.error('Error importing user key: ', error);
+		throw error;
+	}
 
-		// Encrypt session key for this user with his/her public key
-		try {
-			const encryptedUserKey = await encryptRSA(
-				userKey,
-				toArrayBuffer(sessionKeyExportedString)
-			);
-			// Key has been encrypted. Publish to that user's subscription model for this room.
-			resolve(
-				keyID + btoa(JSON.stringify(new Uint8Array(encryptedUserKey)))
-			);
-		} catch (error) {
-			console.error('Error encrypting user key: ', error);
-			return reject(error);
-		}
-	});
+	// Encrypt session key for this user with his/her public key
+	try {
+		const encryptedUserKey = await encryptRSA(
+			userKey,
+			toArrayBuffer(sessionKeyExportedString)
+		);
+		// Key has been encrypted. Publish to that user's subscription model for this room.
+		return keyID + btoa(JSON.stringify(new Uint8Array(encryptedUserKey)));
+	} catch (error) {
+		console.error('Error encrypting user key: ', error);
+		throw error;
+	}
+};
 
 export type GroupKeyType = {
 	key: CryptoKey;
@@ -521,63 +518,59 @@ export type GroupKeyType = {
 	sessionKeyExportedString: string;
 };
 
-export const createGroupKey = (): Promise<GroupKeyType> =>
-	new Promise(async (resolve) => {
-		// Create group key
-		let key;
-		try {
-			key = await generateAESKey();
-		} catch (error) {
-			console.error('Error generating group key: ', error);
-			throw error;
-		}
+export const createGroupKey = async (): Promise<GroupKeyType> => {
+	// Create group key
+	let key;
+	try {
+		key = await generateAESKey();
+	} catch (error) {
+		console.error('Error generating group key: ', error);
+		throw error;
+	}
 
-		try {
-			const sessionKeyExported = await exportJWKKey(key);
-			const sessionKeyExportedString = JSON.stringify(sessionKeyExported);
-			const keyID = btoa(sessionKeyExported.k).slice(0, KEY_ID_LENGTH);
+	try {
+		const sessionKeyExported = await exportJWKKey(key);
+		const sessionKeyExportedString = JSON.stringify(sessionKeyExported);
+		const keyID = btoa(sessionKeyExported.k).slice(0, KEY_ID_LENGTH);
 
-			resolve({ key, keyID, sessionKeyExportedString });
-		} catch (error) {
-			console.error('Error exporting group key: ', error);
-			throw error;
-		}
-	});
+		return { key, keyID, sessionKeyExportedString };
+	} catch (error) {
+		console.error('Error exporting group key: ', error);
+		throw error;
+	}
+};
 
-export const importGroupKey = (
+export const importGroupKey = async (
 	groupKey,
 	e2eePrivateKey
-): Promise<GroupKeyType> =>
-	new Promise(async (resolve, reject) => {
-		// Decrypt obtained encrypted session key
-		let sessionKeyExportedString;
-		try {
-			groupKey = groupKey.slice(KEY_ID_LENGTH);
-			groupKey = atob(groupKey);
-			groupKey = Uint8Array.from(Object.values(JSON.parse(groupKey)));
+): Promise<GroupKeyType> => {
+	// Decrypt obtained encrypted session key
+	let sessionKeyExportedString;
+	try {
+		groupKey = groupKey.slice(KEY_ID_LENGTH);
+		groupKey = atob(groupKey);
+		groupKey = Uint8Array.from(Object.values(JSON.parse(groupKey)));
 
-			const decryptedKey = await decryptRSA(e2eePrivateKey, groupKey);
-			sessionKeyExportedString = toString(decryptedKey);
-		} catch (error) {
-			console.error('Error decrypting group key: ', error);
-			reject(error);
-			return;
-		}
+		const decryptedKey = await decryptRSA(e2eePrivateKey, groupKey);
+		sessionKeyExportedString = toString(decryptedKey);
+	} catch (error) {
+		console.error('Error decrypting group key: ', error);
+		throw error;
+	}
 
-		// Import session key for use.
-		try {
-			const sessionKeyExported = JSON.parse(sessionKeyExportedString);
-			const keyID = btoa(sessionKeyExported.k).slice(0, KEY_ID_LENGTH);
-			const key = await importAESKey(sessionKeyExported);
+	// Import session key for use.
+	try {
+		const sessionKeyExported = JSON.parse(sessionKeyExportedString);
+		const keyID = btoa(sessionKeyExported.k).slice(0, KEY_ID_LENGTH);
+		const key = await importAESKey(sessionKeyExported);
 
-			// Key has been obtained. E2E is now in session.
-			resolve({ key, keyID, sessionKeyExportedString });
-		} catch (error) {
-			console.error('Error decrypting group key: ', error);
-			reject(error);
-			return;
-		}
-	});
+		// Key has been obtained. E2E is now in session.
+		return { key, keyID, sessionKeyExportedString };
+	} catch (error) {
+		console.error('Error decrypting group key: ', error);
+		throw error;
+	}
+};
 
 export const encryptPrivateKey = async (privateKey, masterKey) => {
 	const vector = crypto.getRandomValues(new Uint8Array(VECTOR_LENGTH));

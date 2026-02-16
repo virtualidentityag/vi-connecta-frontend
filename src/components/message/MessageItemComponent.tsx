@@ -706,9 +706,17 @@ const DeleteMessage = ({
 
 	return (
 		<>
-			<button
-				type="button"
+			{/* eslint-disable-next-line jsx-a11y/anchor-is-valid -- Required to be an anchor for menu functionality */}
+			<a
 				onClick={() => setDeleteOverlay(true)}
+				onKeyDown={(e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						setDeleteOverlay(true);
+					}
+				}}
+				role="button"
+				tabIndex={0}
 				className={`flex ${className}`}
 			>
 				<div className="mr--1">
@@ -721,7 +729,7 @@ const DeleteMessage = ({
 					/>
 				</div>
 				<div>{translate('message.delete.delete')}</div>
-			</button>
+			</a>
 			{deleteOverlay && (
 				<Overlay
 					item={deleteOverlayItem}

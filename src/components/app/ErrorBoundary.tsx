@@ -8,6 +8,11 @@ import { redirectToErrorPage } from '../error/errorHandling';
 import { Loading } from './Loading';
 import { removeAllCookies } from '../sessionCookie/accessSessionCookie';
 import { STORAGE_KEY_ERROR_BOUNDARY } from '../devToolbar/DevToolbar';
+import {
+	getSystemInfo,
+	errorDeduplicator,
+	ErrorDeduplicator
+} from '../../utils/errorContext';
 
 type ErrorBoundaryProps = {
 	children: ReactNode;
@@ -44,6 +49,13 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 			return;
 		}
 
+		// Check for error deduplication to prevent spam
+		const errorKey = ErrorDeduplicator.getErrorKey(error);
+		if (!errorDeduplicator.shouldProcess(errorKey)) {
+			console.warn('Error throttled:', errorKey);
+			return;
+		}
+
 		const { window } = this.state;
 
 		const isNewError =
@@ -52,6 +64,9 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 		if (!isNewError) return;
 
 		this.prevError = error;
+
+		// Collect system information
+		const systemInfo = getSystemInfo();
 
 		const errorBoundaryError: ErrorBoundaryError = {
 			name: error.name,
@@ -74,7 +89,13 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 			};
 		}
 
-		apiPostError(errorBoundaryError, info).finally(() => {
+		// Add system info to error context
+		const enhancedInfo = {
+			...info,
+			systemInfo
+		};
+
+		apiPostError(errorBoundaryError, enhancedInfo).finally(() => {
 			removeAllCookies();
 			redirectToErrorPage(500);
 		});

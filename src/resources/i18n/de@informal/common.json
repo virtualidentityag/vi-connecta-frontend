@@ -199,7 +199,30 @@
 			"500": {
 				"description": "Wie es aussieht, haben wir momentan ein Serverproblem.<br>Versuche es später noch einmal."
 			}
-		}
+		},
+		"retry": "Erneut versuchen"
+	},
+	"errorDetails": {
+		"referenceId": "Referenz-ID",
+		"copyDetails": "Fehlerdetails kopieren",
+		"copied": "Kopiert!",
+		"showDetails": "Technische Details anzeigen",
+		"hideDetails": "Technische Details ausblenden",
+		"systemInfo": "Systeminformationen",
+		"browser": "Browser",
+		"os": "Betriebssystem",
+		"device": "Gerätetyp",
+		"screen": "Bildschirmauflösung",
+		"viewport": "Ansichtsgröße",
+		"language": "Sprache",
+		"timezone": "Zeitzone",
+		"online": "Online-Status",
+		"memory": "Speichernutzung",
+		"yes": "Ja",
+		"no": "Nein",
+		"stackTrace": "Stack Trace",
+		"recentRequests": "Letzte Anfragen",
+		"supportMessage": "Wenn Du Hilfe benötigst, kopiere bitte die obigen Fehlerdetails und sende sie an unser Support-Team. Diese Informationen helfen uns, das Problem schneller zu identifizieren und zu beheben."
 	},
 	"furtherSteps": {
 		"email": {

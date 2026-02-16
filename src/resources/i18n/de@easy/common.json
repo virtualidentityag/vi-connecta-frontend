@@ -609,6 +609,7 @@
 	},
 	"error": {
 		"login": "Einloggen",
+		"retry": "Erneut versuchen",
 		"statusCodes": {
 			"400": {
 				"description": "Die von Ihnen eingegebene URL ist ungültig.",
@@ -627,6 +628,28 @@
 				"headline": "Ups!"
 			}
 		}
+	},
+	"errorDetails": {
+		"referenceId": "Referenz-ID",
+		"copyDetails": "Fehlerdetails kopieren",
+		"copied": "Kopiert!",
+		"showDetails": "Technische Details anzeigen",
+		"hideDetails": "Technische Details ausblenden",
+		"systemInfo": "Systeminformationen",
+		"browser": "Browser",
+		"os": "Betriebssystem",
+		"device": "Gerätetyp",
+		"screen": "Bildschirmauflösung",
+		"viewport": "Ansichtsgröße",
+		"language": "Sprache",
+		"timezone": "Zeitzone",
+		"online": "Online-Status",
+		"memory": "Speichernutzung",
+		"yes": "Ja",
+		"no": "Nein",
+		"stackTrace": "Stack Trace",
+		"recentRequests": "Letzte Anfragen",
+		"supportMessage": "Wenn Sie Hilfe benötigen, kopieren Sie bitte die obigen Fehlerdetails und senden Sie diese an unser Support-Team. Diese Informationen helfen uns, das Problem schneller zu identifizieren und zu beheben."
 	},
 	"furtherSteps": {
 		"arrowTitle": "Weiter",

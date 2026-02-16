@@ -599,6 +599,7 @@
 	},
 	"error": {
 		"login": "Login",
+		"retry": "Try again",
 		"statusCodes": {
 			"400": {
 				"description": "The URL you entered is invalid.",
@@ -617,6 +618,28 @@
 				"headline": "Ups!"
 			}
 		}
+	},
+	"errorDetails": {
+		"referenceId": "Reference ID",
+		"copyDetails": "Copy error details",
+		"copied": "Copied!",
+		"showDetails": "Show technical details",
+		"hideDetails": "Hide technical details",
+		"systemInfo": "System Information",
+		"browser": "Browser",
+		"os": "Operating System",
+		"device": "Device Type",
+		"screen": "Screen Resolution",
+		"viewport": "Viewport Size",
+		"language": "Language",
+		"timezone": "Timezone",
+		"online": "Online Status",
+		"memory": "Memory Usage",
+		"yes": "Yes",
+		"no": "No",
+		"stackTrace": "Stack Trace",
+		"recentRequests": "Recent Requests",
+		"supportMessage": "If you need help, please copy the error details above and send them to our support team. This information will help us identify and fix the issue faster."
 	},
 	"furtherSteps": {
 		"arrowTitle": "Next",

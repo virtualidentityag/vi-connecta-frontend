@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ComponentType, useState, lazy, Suspense, useContext } from 'react';
+import { ComponentType, useState, lazy, Suspense, useContext, useEffect } from 'react';
 import {
 	BrowserRouter as Router,
 	Switch,
@@ -34,6 +34,7 @@ import { Loading } from './Loading';
 import { GlobalComponentContext } from '../../globalState/provider/GlobalComponentContext';
 import { UrlParamsProvider } from '../../globalState/provider/UrlParamsProvider';
 import { Notifications } from '../notifications/Notifications';
+import { initializeGlobalErrorHandlers } from '../../utils/globalErrorHandlers';
 
 const Login = lazy(() =>
 	import('../login/Login').then((m) => ({ default: m.Login }))
@@ -124,6 +125,11 @@ const RouterWrapper = ({ extraRoutes }: RouterWrapperProps) => {
 		useState<boolean>(false);
 	const [failedPreCondition, setFailedPreCondition] =
 		useState(preConditionsMet());
+
+	// Initialize global error handlers once
+	useEffect(() => {
+		initializeGlobalErrorHandlers();
+	}, []);
 
 	if (failedPreCondition) {
 		return <PreConditions onPreConditionsMet={setFailedPreCondition} />;

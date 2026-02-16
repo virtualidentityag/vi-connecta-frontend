@@ -15,6 +15,9 @@ import { LocaleProvider, AppConfigProvider } from '../../globalState';
 import { AppConfigInterface } from '../../globalState/interfaces';
 import { useResponsive } from '../../hooks/useResponsive';
 import { MENUPLACEMENT_BOTTOM_LEFT } from '../select/SelectDropdown';
+import { ErrorDetails } from '../errorDetails/ErrorDetails';
+import { getSystemInfo, ErrorContextInfo } from '../../utils/errorContext';
+import { requestCollector } from '../../utils/requestCollector';
 
 const getStatusCode = () => {
 	const errorRoot = document.getElementById('errorRoot');
@@ -40,12 +43,29 @@ export const ErrorContent = () => {
 	const statusCode = getStatusCode();
 	const { fromL } = useResponsive();
 	const correlationId = useMemo(
-		() => new URLSearchParams(window.location.search).get('correlationId'),
+		() => new URLSearchParams(window.location.search).get('correlationId') || 'N/A',
 		[]
 	);
 
+	const errorContext = useMemo<ErrorContextInfo>(() => {
+		const systemInfo = getSystemInfo();
+		const requestHistory = requestCollector.get();
+
+		return {
+			systemInfo,
+			correlationId,
+			errorType: `HTTP ${statusCode}`,
+			errorMessage: translate(`error.statusCodes.${statusCode}.description`),
+			requestHistory
+		};
+	}, [correlationId, statusCode, translate]);
+
 	const buttonHandle = () => {
 		document.location.href = settings.urls.toLogin;
+	};
+
+	const handleRetry = () => {
+		window.location.reload();
 	};
 
 	let Icon;
@@ -93,21 +113,29 @@ export const ErrorContent = () => {
 							)
 						}}
 					/>
-					{correlationId && (
-						<div className="text--tertiary">
-							Ref: {correlationId}
-						</div>
-					)}
-					{statusCode !== '400' && (
-						<Button
-							className="errorPage__button"
-							buttonHandle={buttonHandle}
-							item={{
-								type: BUTTON_TYPES.PRIMARY,
-								label: translate('error.login')
-							}}
-						/>
-					)}
+					<div className="errorPage__actions">
+						{(statusCode === '400' || statusCode === '500') && (
+							<Button
+								className="errorPage__button"
+								buttonHandle={handleRetry}
+								item={{
+									type: BUTTON_TYPES.PRIMARY,
+									label: translate('error.retry')
+								}}
+							/>
+						)}
+						{statusCode !== '400' && (
+							<Button
+								className="errorPage__button"
+								buttonHandle={buttonHandle}
+								item={{
+									type: statusCode === '500' ? BUTTON_TYPES.SECONDARY : BUTTON_TYPES.PRIMARY,
+									label: translate('error.login')
+								}}
+							/>
+						)}
+					</div>
+					<ErrorDetails errorContext={errorContext} />
 				</div>
 			</div>
 		</div>

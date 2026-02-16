@@ -3,6 +3,7 @@ import { endpoints } from '../resources/scripts/endpoints';
 import { fetchData, FETCH_METHODS, FETCH_ERRORS } from './fetchData';
 import { ErrorInfo } from 'react';
 import StackTrace from 'stacktrace-js';
+import { getSystemInfo, SystemInfo } from '../utils/errorContext';
 
 export interface ErrorResponse {}
 
@@ -38,7 +39,7 @@ export type ErrorRequestBody = {
 	};
 	serviceName: string;
 	error: TError;
-	info?: ErrorInfo;
+	info?: ErrorInfo & { systemInfo?: SystemInfo };
 };
 
 export const apiPostError = async (
@@ -80,6 +81,21 @@ export const apiPostError = async (
 		);
 	}
 
+	// Collect system information if not already provided
+	let enhancedInfo = info;
+	if (info && !(info as any).systemInfo) {
+		try {
+			const systemInfo = getSystemInfo();
+			enhancedInfo = {
+				...info,
+				systemInfo
+			} as ErrorInfo & { systemInfo: SystemInfo };
+		} catch (e) {
+			// If collecting system info fails, continue without it
+			console.warn('Failed to collect system info:', e);
+		}
+	}
+
 	const bodyData: ErrorRequestBody = {
 		request: {
 			correlationId: correlationId || uuidv4(),
@@ -87,7 +103,7 @@ export const apiPostError = async (
 		},
 		serviceName: 'frontend',
 		error,
-		...(info ? { info: info } : {})
+		...(enhancedInfo ? { info: enhancedInfo } : {})
 	};
 
 	return fetchData({

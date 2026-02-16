@@ -122,9 +122,12 @@ export const bytesToMB = (bytes: number): string => {
  * Formats system info as a human-readable string for copy-paste
  */
 export const formatSystemInfoForSupport = (systemInfo: SystemInfo): string => {
-	const memoryInfo = systemInfo.memory
-		? `\nMemory: ${bytesToMB(systemInfo.memory.used)}MB / ${bytesToMB(systemInfo.memory.limit)}MB`
-		: '';
+	const memoryInfo = 
+		systemInfo.memory && 
+		systemInfo.memory.used !== undefined && 
+		systemInfo.memory.limit !== undefined
+			? `\nMemory: ${bytesToMB(systemInfo.memory.used)}MB / ${bytesToMB(systemInfo.memory.limit)}MB`
+			: '';
 
 	return `Browser: ${systemInfo.browser} ${systemInfo.browserVersion}
 Operating System: ${systemInfo.os}

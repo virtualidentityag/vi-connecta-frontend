@@ -112,7 +112,9 @@ export const ErrorDetails: React.FC<ErrorDetailsProps> = ({
 									? translate('errorDetails.yes')
 									: translate('errorDetails.no')}
 							</dd>
-							{errorContext.systemInfo.memory && (
+							{errorContext.systemInfo.memory && 
+							errorContext.systemInfo.memory.used !== undefined &&
+							errorContext.systemInfo.memory.limit !== undefined && (
 								<>
 									<dt>{translate('errorDetails.memory')}:</dt>
 									<dd>

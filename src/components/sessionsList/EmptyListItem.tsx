@@ -29,7 +29,7 @@ export const EmptyListItem = ({ type, sessionListTab }: EmptyListItemProps) => {
 		}
 
 		switch (type) {
-			case SESSION_LIST_TYPES.TEAMSESSION:
+			case SESSION_LIST_TYPES.TEAMSESSION: {
 				const emptyKey = hasUserAuthority(
 					AUTHORITIES.VIEW_ALL_PEER_SESSIONS,
 					userData
@@ -37,6 +37,7 @@ export const EmptyListItem = ({ type, sessionListTab }: EmptyListItemProps) => {
 					? 'peerSessions'
 					: 'teamSessions';
 				return t(`sessionList.empty.${emptyKey}`);
+			}
 			case SESSION_LIST_TYPES.ENQUIRY:
 				return t('sessionList.empty.known');
 			case SESSION_LIST_TYPES.MY_SESSION:

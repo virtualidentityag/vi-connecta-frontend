@@ -713,13 +713,14 @@ export const SessionsList = ({
 						? -1
 						: 1;
 				case SESSION_LIST_TYPES.MY_SESSION:
-				case SESSION_LIST_TYPES.TEAMSESSION:
+				case SESSION_LIST_TYPES.TEAMSESSION: {
 					const latestMessageA = new Date(sessionA.latestMessage);
 					const latestMessageB = new Date(sessionB.latestMessage);
 					if (latestMessageA === latestMessageB) {
 						return 0;
 					}
 					return latestMessageA > latestMessageB ? -1 : 1;
+				}
 			}
 			return 0;
 		},

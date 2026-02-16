@@ -223,7 +223,7 @@ export const AskerAboutMeData = () => {
 
 	const handleOverlayAction = (buttonFunction: string) => {
 		switch (buttonFunction) {
-			case OVERLAY_FUNCTIONS.CONFIRM_EDIT:
+			case OVERLAY_FUNCTIONS.CONFIRM_EDIT: {
 				const handleConfirm = () => {
 					setIsEmailDisabled(false);
 					setOverlay(null);
@@ -237,6 +237,7 @@ export const AskerAboutMeData = () => {
 					handleConfirm();
 				}
 				break;
+			}
 			case OVERLAY_FUNCTIONS.CLOSE:
 			case OVERLAY_FUNCTIONS.CLOSE_SUCCESS:
 				setOverlay(null);

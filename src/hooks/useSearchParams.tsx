@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
-export const useSearchParam = <T extends any>(paramKey: string): T => {
+export const useSearchParam = <T>(paramKey: string): T => {
 	const location = useLocation();
 
 	const [param, setParam] = useState(

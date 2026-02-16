@@ -407,7 +407,7 @@ export const MessageItemComponent = ({
 						)}
 					</span>
 				);
-			case isVideoCallMessage && !videoCallMessage?.eventType:
+			case isVideoCallMessage && !videoCallMessage?.eventType: {
 				const parsedMessage = JSON.parse(
 					alias.content
 				) as VideoChatDetailsAlias;
@@ -417,6 +417,7 @@ export const MessageItemComponent = ({
 						isVideoActive={isVideoActive}
 					/>
 				);
+			}
 			case isVideoCallMessage &&
 				videoCallMessage?.eventType === 'IGNORED_CALL':
 				return (
@@ -705,16 +706,9 @@ const DeleteMessage = ({
 
 	return (
 		<>
-			<a
+			<button
+				type="button"
 				onClick={() => setDeleteOverlay(true)}
-				onKeyDown={(e) => {
-					if (e.key === 'Enter' || e.key === ' ') {
-						e.preventDefault();
-						setDeleteOverlay(true);
-					}
-				}}
-				role="button"
-				tabIndex={0}
 				className={`flex ${className}`}
 			>
 				<div className="mr--1">
@@ -727,7 +721,7 @@ const DeleteMessage = ({
 					/>
 				</div>
 				<div>{translate('message.delete.delete')}</div>
-			</a>
+			</button>
 			{deleteOverlay && (
 				<Overlay
 					item={deleteOverlayItem}

@@ -116,8 +116,8 @@ export const ErrorDetails: React.FC<ErrorDetailsProps> = ({
 								<>
 									<dt>{translate('errorDetails.memory')}:</dt>
 									<dd>
-										{bytesToMB(errorContext.systemInfo.memory.used!)}MB /{' '}
-										{bytesToMB(errorContext.systemInfo.memory.limit!)}MB
+										{bytesToMB(errorContext.systemInfo.memory.used)}MB /{' '}
+										{bytesToMB(errorContext.systemInfo.memory.limit)}MB
 									</dd>
 								</>
 							)}

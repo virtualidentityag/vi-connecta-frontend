@@ -82,17 +82,21 @@ export const apiPostError = async (
 	}
 
 	// Collect system information if not already provided
-	let enhancedInfo = info;
-	if (info && !(info as any).systemInfo) {
-		try {
-			const systemInfo = getSystemInfo();
-			enhancedInfo = {
-				...info,
-				systemInfo
-			} as ErrorInfo & { systemInfo: SystemInfo };
-		} catch (e) {
-			// If collecting system info fails, continue without it
-			console.warn('Failed to collect system info:', e);
+	type ExtendedErrorInfo = ErrorInfo & { systemInfo?: SystemInfo };
+	let enhancedInfo: ExtendedErrorInfo | undefined = info;
+	if (info) {
+		const hasSystemInfo = 'systemInfo' in info;
+		if (!hasSystemInfo) {
+			try {
+				const systemInfo = getSystemInfo();
+				enhancedInfo = {
+					...info,
+					systemInfo
+				};
+			} catch (e) {
+				// If collecting system info fails, continue without it
+				console.warn('Failed to collect system info:', e);
+			}
 		}
 	}
 

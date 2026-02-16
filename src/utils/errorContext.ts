@@ -85,13 +85,13 @@ export const getSystemInfo = (): SystemInfo => {
 	const browser = detectBrowser(userAgent);
 
 	// Get memory info if available (Chrome/Edge)
-	const memory =
-		(performance as any).memory
-			? {
-					limit: (performance as any).memory?.jsHeapSizeLimit,
-					used: (performance as any).memory?.usedJSHeapSize
-			  }
-			: undefined;
+	const performance = window.performance as any;
+	const memory = performance?.memory
+		? {
+				limit: performance.memory.jsHeapSizeLimit,
+				used: performance.memory.usedJSHeapSize
+		  }
+		: undefined;
 
 	return {
 		browser: browser.name,
@@ -123,7 +123,7 @@ export const bytesToMB = (bytes: number): string => {
  */
 export const formatSystemInfoForSupport = (systemInfo: SystemInfo): string => {
 	const memoryInfo = systemInfo.memory
-		? `\nMemory: ${bytesToMB(systemInfo.memory.used!)}MB / ${bytesToMB(systemInfo.memory.limit!)}MB`
+		? `\nMemory: ${bytesToMB(systemInfo.memory.used)}MB / ${bytesToMB(systemInfo.memory.limit)}MB`
 		: '';
 
 	return `Browser: ${systemInfo.browser} ${systemInfo.browserVersion}
@@ -173,7 +173,7 @@ ${context.requestHistory.map((req, idx) => `${idx + 1}. ${req.method || 'GET'} $
  * Error deduplication manager to prevent spam
  */
 class ErrorDeduplicator {
-	private recentErrors: Map<string, number> = new Map();
+	private recentErrors: Map<string, number[]> = new Map();
 	private readonly THROTTLE_WINDOW = 5000; // 5 seconds
 	private readonly MAX_SAME_ERROR = 3; // Max same error in throttle window
 
@@ -182,24 +182,22 @@ class ErrorDeduplicator {
 	 */
 	shouldProcess(errorKey: string): boolean {
 		const now = Date.now();
-		const lastSeen = this.recentErrors.get(errorKey);
+		const timestamps = this.recentErrors.get(errorKey) || [];
+		
+		// Filter out old timestamps outside the throttle window
+		const recentTimestamps = timestamps.filter(
+			(time) => now - time < this.THROTTLE_WINDOW
+		);
 
-		if (!lastSeen || now - lastSeen > this.THROTTLE_WINDOW) {
-			// First occurrence or outside throttle window
-			this.recentErrors.set(errorKey, now);
-			return true;
-		}
-
-		// Within throttle window, count occurrences of THIS specific error
-		const sameErrorCount = Array.from(this.recentErrors.entries()).filter(
-			([key, time]) => key === errorKey && now - time < this.THROTTLE_WINDOW
-		).length;
-
-		if (sameErrorCount >= this.MAX_SAME_ERROR) {
+		// Check if we've exceeded the limit
+		if (recentTimestamps.length >= this.MAX_SAME_ERROR) {
 			return false; // Throttle this error
 		}
 
-		this.recentErrors.set(errorKey, now);
+		// Add current timestamp
+		recentTimestamps.push(now);
+		this.recentErrors.set(errorKey, recentTimestamps);
+		
 		return true;
 	}
 
@@ -208,9 +206,14 @@ class ErrorDeduplicator {
 	 */
 	cleanup(): void {
 		const now = Date.now();
-		for (const [key, time] of this.recentErrors.entries()) {
-			if (now - time > this.THROTTLE_WINDOW * 2) {
+		for (const [key, timestamps] of this.recentErrors.entries()) {
+			const recentTimestamps = timestamps.filter(
+				(time) => now - time < this.THROTTLE_WINDOW * 2
+			);
+			if (recentTimestamps.length === 0) {
 				this.recentErrors.delete(key);
+			} else {
+				this.recentErrors.set(key, recentTimestamps);
 			}
 		}
 	}

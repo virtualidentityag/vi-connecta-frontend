@@ -1,0 +1,219 @@
+/**
+ * EXAMPLE: Using Simplified Variable System
+ * 
+ * This file demonstrates how the new simplified variable system works
+ * in a real component. Compare the OLD vs NEW approaches side-by-side.
+ */
+
+// Import the base styles that include the simplified variables
+@import 'src/resources/styles/settings.scss';
+
+// ==============================================================================
+// EXAMPLE 1: Textarea Styling
+// ==============================================================================
+
+.example-textarea {
+	// NEW: Using simplified variable names ✨
+	background-color: $textarea-bg;
+	padding: space(2) space(3); // 16px 24px - clear and readable!
+	
+	&::placeholder {
+		color: $textarea-placeholder;
+	}
+	
+	&.yellow-theme {
+		background-color: $textarea-bg-yellow;
+	}
+	
+	// OLD approach (still works, but verbose):
+	// background-color: $message-submit-interface-textarea-background-color;
+	// padding: $grid-base-two $grid-base-three;
+}
+
+// ==============================================================================
+// EXAMPLE 2: Button Icon Styling
+// ==============================================================================
+
+.example-button {
+	// NEW: Short, intuitive names
+	background-color: $btn-icon-bg;
+	border-radius: space(0.5); // 4px - fractional multipliers work!
+	padding: space(1); // 8px
+	margin: space(2) 0; // 16px 0
+	
+	&:hover {
+		background-color: $btn-icon-alt-bg;
+	}
+	
+	// OLD approach (still works):
+	// background-color: $button-small-icon-background-color-default;
+	// border-radius: $grid-base * 0.5;
+	// padding: $grid-base;
+	// margin: $grid-base-two 0;
+}
+
+// ==============================================================================
+// EXAMPLE 3: Session List Styling
+// ==============================================================================
+
+.example-session-list {
+	// NEW: Clear semantic names
+	background-color: $session-list-bg-secondary;
+	padding: space(3); // 24px
+	gap: space(2); // 16px
+	
+	&__header {
+		background-color: $session-list-bg-primary;
+		padding: space(2) space(4); // 16px 32px
+	}
+	
+	&__item {
+		margin-bottom: space(1.5); // 12px - fractional values!
+		padding: space(2); // 16px
+	}
+	
+	// OLD approach (still works):
+	// background-color: $sessions-list-background-color-secondary;
+	// padding: $grid-base-three;
+	// gap: $grid-base-two;
+}
+
+// ==============================================================================
+// EXAMPLE 4: Background Colors
+// ==============================================================================
+
+.example-panel {
+	// NEW: Short background abbreviations
+	background: $bg-lighter;
+	border: 1px solid $bg-accent;
+	padding: space(4); // 32px
+	
+	&:hover {
+		background: $bg-light;
+	}
+	
+	&__content {
+		background: $bg-accent;
+		padding: space(3); // 24px
+		margin-top: space(2); // 16px
+	}
+	
+	// OLD approach (still works):
+	// background: $background-lighter;
+	// border: 1px solid $background-accent;
+	// padding: $grid-base-four;
+}
+
+// ==============================================================================
+// EXAMPLE 5: Responsive Spacing with space() Function
+// ==============================================================================
+
+.example-responsive {
+	// Base spacing
+	padding: space(2); // 16px
+	margin-bottom: space(3); // 24px
+	
+	// Responsive scaling is easy
+	@media (min-width: $fromMedium) {
+		padding: space(3); // 24px
+		margin-bottom: space(4); // 32px
+	}
+	
+	@media (min-width: $fromLarge) {
+		padding: space(4); // 32px
+		margin-bottom: space(5); // 40px
+		gap: space(3); // 24px
+	}
+	
+	// Even fractional values work!
+	border-radius: space(0.5); // 4px
+	
+	// OLD approach (still works, but less flexible):
+	// padding: $grid-base-two;
+	// margin-bottom: $grid-base-three;
+	// @media (min-width: $fromMedium) {
+	//   padding: $grid-base-three;
+	//   margin-bottom: $grid-base-four;
+	// }
+}
+
+// ==============================================================================
+// EXAMPLE 6: Complex Layout with Mixed Variables
+// ==============================================================================
+
+.example-complex-layout {
+	// You can mix old and new variables - 100% compatible!
+	background: $bg-light; // NEW
+	padding: space(3); // NEW
+	border: 1px solid $border-default; // OLD (no simplified alias yet)
+	color: $text-high-emphasis; // OLD (no simplified alias yet)
+	
+	.header {
+		background: $session-list-bg-primary; // NEW
+		padding: space(2) space(4); // NEW: 16px 32px
+		margin-bottom: space(3); // NEW: 24px
+		border-bottom: 1px solid $border-hover; // OLD
+	}
+	
+	.content {
+		padding: space(4); // NEW: 32px
+		
+		.textarea {
+			background: $textarea-bg; // NEW
+			padding: space(2); // NEW: 16px
+			border-radius: space(1); // NEW: 8px
+			
+			&::placeholder {
+				color: $textarea-placeholder; // NEW
+			}
+		}
+		
+		.button {
+			background: $btn-icon-bg; // NEW
+			padding: space(1.5) space(3); // NEW: 12px 24px
+			border-radius: space(0.5); // NEW: 4px
+			
+			&:hover {
+				background: $btn-icon-alt-bg; // NEW
+			}
+		}
+	}
+	
+	.footer {
+		background: $bg-accent; // NEW
+		padding: space(2); // NEW: 16px
+		margin-top: space(4); // NEW: 32px
+	}
+}
+
+// ==============================================================================
+// KEY BENEFITS DEMONSTRATED
+// ==============================================================================
+
+/*
+✅ SHORTER NAMES
+   - $textarea-bg vs $message-submit-interface-textarea-background-color
+   - $btn-icon-bg vs $button-small-icon-background-color-default
+   - 60%+ shorter in many cases
+
+✅ CLEARER INTENT
+   - space(3) immediately tells you "3 units of spacing"
+   - $grid-base-three requires you to remember it's a spacing variable
+
+✅ MORE FLEXIBLE
+   - space(1.5) for 12px (fractional values)
+   - space(0.5) for 4px (half units)
+   - $grid-base-* only supports whole number multiples
+
+✅ FULLY COMPATIBLE
+   - Old variable names still work everywhere
+   - Mix and match as needed
+   - Zero breaking changes
+   - Gradual migration possible
+
+✅ BETTER DEVELOPER EXPERIENCE
+   - Faster to type
+   - Easier to read
+   - More intuitive
+   - Better IDE autocomplete
+*/

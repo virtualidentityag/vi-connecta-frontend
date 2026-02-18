@@ -407,6 +407,38 @@ $waiting-room-illustration-display-after: block;
 $welcome-screen-icon-background: $primary;
 
 // ------------------------------------------------------------------------------
+// SIMPLIFIED VARIABLE ALIASES (Intuitive Naming)
+// ------------------------------------------------------------------------------
+// Modern, intuitive short names following SCSS best practices.
+// These are aliases to existing variables for better developer experience.
+// Original long names are kept for 100% backward compatibility.
+// Use these simplified names in new code; old names still work.
+// ------------------------------------------------------------------------------
+
+// Spacing Helper Function (replaces $grid-base-two through $grid-base-twelve)
+@function space($multiplier) {
+	@return $grid-base * $multiplier;
+}
+
+// Textarea/Input Variables (simplified from $message-submit-interface-textarea-*)
+$textarea-bg: $message-submit-interface-textarea-background-color;
+$textarea-bg-yellow: $message-submit-interface-textarea-background-color-yellow;
+$textarea-placeholder: $message-submit-interface-textarea-placeholder-color;
+
+// Button Variables (simplified from $button-small-icon-*)
+$btn-icon-bg: $button-small-icon-background-color-default;
+$btn-icon-alt-bg: $button-small-icon-alternate-background-color;
+
+// Session List Variables (simplified from $sessions-list-background-color-*)
+$session-list-bg-primary: $sessions-list-background-color-primary;
+$session-list-bg-secondary: $sessions-list-background-color-secondary;
+
+// Common abbreviations for frequently used patterns
+$bg-light: $background-light;
+$bg-lighter: $background-lighter;
+$bg-accent: $background-accent;
+
+// ------------------------------------------------------------------------------
 // TENANT OVERRIDE IMPORTS
 // ------------------------------------------------------------------------------
 // Import tenant-specific overrides last so they can override base values.

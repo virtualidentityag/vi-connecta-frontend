@@ -4,10 +4,55 @@
 
 This document describes the comprehensive error handling improvements implemented in the frontend application. The new error handling system provides:
 
-1. **Clear and robust error handling** - Multiple layers of error capture
-2. **User-friendly error messages** - Localized, readable error descriptions
+1. **Clear and robust error handling** - Multiple layers of error capture (frontend & backend)
+2. **User-friendly error messages** - Localized, readable error descriptions with MUI components
 3. **Detailed debug information** - System information and stack traces for support teams
 4. **Backward compatibility** - 100% API and backward compatible
+
+## Error Catching Coverage
+
+### Frontend Errors (Console Errors) ✅
+
+The system **DOES** catch frontend errors properly:
+
+1. **Uncaught JavaScript Errors** - `window.onerror` handler
+   - Syntax errors, reference errors, type errors
+   - Errors thrown in event handlers
+   - Errors thrown in setTimeout/setInterval callbacks
+   - Example: `throw new Error('Something went wrong')`
+
+2. **Unhandled Promise Rejections** - `window.unhandledrejection` handler
+   - Promises rejected without `.catch()` handler
+   - Async function errors not caught
+   - Example: `Promise.reject(new Error('Failed'))`
+
+3. **React Component Errors** - `ErrorBoundary` component
+   - Errors in render methods
+   - Errors in lifecycle methods
+   - Errors in component event handlers
+   - Example: Component throws during render
+
+### Backend Errors ✅
+
+Backend errors are also caught and handled:
+
+1. **HTTP Errors** - Intercepted in fetchData
+   - 400, 401, 404, 500 responses
+   - Network failures
+   - Timeout errors
+
+2. **API Response Errors**
+   - Invalid JSON responses
+   - Unexpected response formats
+
+### What is NOT Caught
+
+Note: The following are NOT caught as "errors":
+- `console.error()` messages (these are just log messages, not actual errors)
+- `console.warn()` messages
+- `console.log()` messages
+
+These are informational logging only and don't represent actual JavaScript errors.
 
 ## Components
 
@@ -62,18 +107,26 @@ Improved error pages (400, 401, 404, 500) with:
 - **Integrated Error Details**: ErrorDetails component embedded
 - **Localization**: Support for EN, DE, DE@informal, DE@easy
 
-### 4. Global Error Handlers (`src/utils/globalErrorHandlers.ts`)
+### 5. Global Error Handlers (`src/utils/globalErrorHandlers.ts`)
 
 Catches unhandled errors application-wide:
 
-- **window.onerror**: Uncaught JavaScript errors
-- **unhandledrejection**: Unhandled promise rejections
+- **window.onerror**: Uncaught JavaScript errors (syntax errors, reference errors, etc.)
+- **unhandledrejection**: Unhandled promise rejections (async errors)
 - **Online/Offline Detection**: Network status monitoring
-- **Error Deduplication**: Prevents error spam
+- **Error Deduplication**: Prevents error spam (5s throttle window, max 3 per error)
 
 Automatically initialized in the App component.
 
-### 5. Enhanced Error Boundary (`src/components/app/ErrorBoundary.tsx`)
+**Frontend Error Coverage:**
+- ✅ Uncaught exceptions
+- ✅ Unhandled promise rejections
+- ✅ setTimeout/setInterval errors
+- ✅ Event handler errors
+- ✅ Async function errors
+- ❌ console.error() (these are logs, not errors)
+
+### 6. Enhanced Error Boundary (`src/components/app/ErrorBoundary.tsx`)
 
 React Error Boundary with improvements:
 
@@ -81,7 +134,7 @@ React Error Boundary with improvements:
 - **Error Deduplication**: Prevents duplicate error reports
 - **Graceful Degradation**: Shows loading state while redirecting
 
-### 6. Enhanced API Error Posting (`src/api/apiPostError.ts`)
+### 7. Enhanced API Error Posting (`src/api/apiPostError.ts`)
 
 Backend error logging with:
 

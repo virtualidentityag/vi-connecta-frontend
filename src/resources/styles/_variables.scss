@@ -25,7 +25,7 @@ $primary: #00008c;
 $secondary: #3f373f;
 $hover-primary: color.scale($primary, $lightness: -10%);
 $background-accent: #eaeaea;
-$background-light: #f9f6f2;
+$bg-light: #f9f6f2;
 $hover-select: $background-accent;
 
 // Session list backgrounds (used throughout session components)
@@ -60,7 +60,7 @@ $enquiry-image-size-large: 100% !default;
 // Error Pages
 $error-illustration-background-neutral: transparent;
 $error-illustration-width: 100%;
-$error-page-background: $background-light;
+$error-page-background: $bg-light;
 
 // Form Accordion
 // Note: Using layered gradients to create a light variant of primary color
@@ -133,7 +133,7 @@ $textarea-bg: #ece7df;
 $textarea-bg-yellow: $dark-grey;
 $message-submit-interface-textarea-box-shadow: none;
 $message-submit-interface-textarea-placeholder-color: $line-grey;
-$message-submit-interface-textarea-shadow-color: transparent;
+$textarea-shadow-color: transparent;
 
 // Profile
 $profile-content-wrapper-detail-button-text-align: center;

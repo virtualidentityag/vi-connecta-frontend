@@ -1,9 +1,9 @@
-$navWidth: $grid-base-twelve;
-$navHeight: $grid-base-nine;
+$navWidth: space(12);
+$navHeight: space(9);
 $maxWidth: 100vw;
 $listWidth: calc((100vw - #{$navWidth}) / 12 * 4);
 $contentWidth: calc((100vw - #{$navWidth}) / 12 * 8);
-$headerHeight: $grid-base-twelve;
+$headerHeight: space(12);
 
 a {
 	color: var(--skin-color-primary-contrast-safe, $primary);
@@ -87,7 +87,7 @@ a {
 		flex-direction: column;
 		position: relative;
 		overflow: hidden;
-		background-color: $background-light;
+		background-color: $bg-light;
 
 		@include from-large {
 			padding-bottom: 0;
@@ -183,7 +183,7 @@ a {
 			width: 100vw;
 			transition: all 0.3s ease;
 			flex: 1;
-			background-color: $background-lighter;
+			background-color: $bg-lighter;
 
 			@include from-large {
 				width: $contentWidth;

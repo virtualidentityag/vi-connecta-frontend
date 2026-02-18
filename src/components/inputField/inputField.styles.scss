@@ -9,7 +9,7 @@
 		-moz-appearance: textfield;
 		height: $input-field-height;
 		min-width: 0;
-		padding: 12px $grid-base-three 0 $grid-base-six;
+		padding: 12px space(3) 0 space(6);
 		flex: 1;
 		color: $text-high-emphasis;
 		border: 1px solid $border-default;
@@ -99,7 +99,7 @@
 	&__label {
 		position: absolute;
 		top: 15px;
-		left: $grid-base-three;
+		left: space(3);
 		transition:
 			font-size 0.5s,
 			top 0.5s;
@@ -109,7 +109,7 @@
 
 	&__infoText {
 		width: 100%;
-		margin: $grid-base $grid-base-three 0;
+		margin: $grid-base space(3) 0;
 	}
 
 	&__passwordToggle {
@@ -117,7 +117,7 @@
 		position: absolute;
 		top: 0;
 		right: 0;
-		margin: 14px $grid-base-two 0 0;
+		margin: 14px space(2) 0 0;
 		cursor: pointer;
 	}
 
@@ -129,11 +129,11 @@
 		}
 
 		&__infoText {
-			margin-left: $grid-base-seven;
+			margin-left: space(7);
 		}
 
 		&__label {
-			left: $grid-base-six;
+			left: space(6);
 		}
 	}
 }

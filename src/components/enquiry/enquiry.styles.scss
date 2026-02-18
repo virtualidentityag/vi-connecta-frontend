@@ -54,7 +54,7 @@ $background-circle-size: 1800px !default;
 	&__contentWrapper {
 		min-height: 0;
 		flex: 1;
-		padding: $grid-base-six $grid-base-two $grid-base-twelve;
+		padding: space(6) space(2) space(12);
 		flex-direction: column;
 		overflow: auto;
 		position: relative;
@@ -62,7 +62,7 @@ $background-circle-size: 1800px !default;
 		z-index: 2;
 
 		@include from-medium {
-			padding: $grid-base-six $grid-base-three $grid-base-six;
+			padding: space(6) space(3) space(6);
 		}
 
 		@include from-large {
@@ -97,7 +97,7 @@ $background-circle-size: 1800px !default;
 			max-width: 300px;
 			order: 2;
 			margin-bottom: 0;
-			margin-left: $grid-base-seven;
+			margin-left: space(7);
 
 			animation: bounceIn ease-out 1.4s;
 
@@ -150,7 +150,7 @@ $background-circle-size: 1800px !default;
 	}
 
 	&__facts {
-		margin-top: $grid-base-two;
+		margin-top: space(2);
 	}
 
 	&__footer {
@@ -188,7 +188,7 @@ $background-circle-size: 1800px !default;
 		max-width: 26px;
 		max-height: 26px;
 		position: absolute;
-		top: $grid-base-two;
+		top: space(2);
 		right: 5px;
 		bottom: 1px;
 		border-radius: 13px;

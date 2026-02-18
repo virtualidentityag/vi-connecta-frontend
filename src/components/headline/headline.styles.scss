@@ -7,14 +7,14 @@
 	&--1 {
 		font-size: 40px;
 		line-height: 50px;
-		margin-bottom: $grid-base-five;
+		margin-bottom: space(5);
 		font-weight: $headline-1-font-weight;
 	}
 
 	&--2 {
 		font-size: 30px;
 		line-height: 38px;
-		margin-bottom: $grid-base-three;
+		margin-bottom: space(3);
 		font-weight: $headline-2-font-weight;
 	}
 

@@ -1,5 +1,5 @@
 .appointments {
-	background-color: $background-lighter;
+	background-color: $bg-lighter;
 	display: flex;
 	flex-direction: column;
 	justify-content: stretch;
@@ -18,14 +18,14 @@
 		}
 
 		&__body .listInfo {
-			padding-bottom: $grid-base-eight;
+			padding-bottom: space(8);
 		}
 
 		&__footer {
 			background-color: $dark-grey;
 
 			@include from-large {
-				background-color: $background-light;
+				background-color: $bg-light;
 			}
 
 			& > div {

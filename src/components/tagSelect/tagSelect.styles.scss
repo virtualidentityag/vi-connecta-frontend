@@ -13,7 +13,7 @@
 
 		&:hover + .tagSelect__label {
 			color: var(--skin-color-primary-contrast-safe, $primary);
-			background-color: $background-accent;
+			background-color: $bg-accent;
 		}
 
 		@media (hover: none) {
@@ -31,13 +31,13 @@
 
 	&__label {
 		background: $dark-grey;
-		border-radius: $grid-base-four / 2;
+		border-radius: space(4) / 2;
 		text-align: center;
 		cursor: pointer;
 		padding: 0 $grid-base-two;
 		color: var(--skin-color-secondary, $secondary);
-		height: $grid-base-four;
-		line-height: $grid-base-four;
+		height: space(4);
+		line-height: space(4);
 		font-size: $font-size-tertiary;
 		transition: all ease 0.5s;
 

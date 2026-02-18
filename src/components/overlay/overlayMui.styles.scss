@@ -41,7 +41,7 @@ margin: 0;
 border-radius: 4px;
 
 @include from-large {
-margin: $grid-base-four 0;
+margin: space(4) 0;
 }
 }
 
@@ -58,14 +58,14 @@ position: relative;
 flex-direction: column;
 background-color: $white;
 text-align: $overlay-text-align;
-padding: $grid-base-ten $grid-base-three $grid-base-six;
+padding: space(10) space(3) space(6);
 
 @include from-medium {
-padding: $grid-base-six $grid-base-three;
+padding: space(6) space(3);
 }
 
 @include from-large {
-padding: $grid-base-six;
+padding: space(6);
 }
 
 animation: fadeIn linear 0.8s;
@@ -83,7 +83,7 @@ opacity: 1;
 }
 
 h1 {
-margin-bottom: $grid-base-two;
+margin-bottom: space(2);
 }
 
 &:focus {
@@ -212,7 +212,7 @@ $size: $overlay-illustration-size-from-large + $grid-base * 2;
 
 display: inline-block;
 background-color: $white;
-margin-top: calc($size * -1 / 2 - $grid-base-six);
+margin-top: calc($size * -1 / 2 - space(6));
 width: $size;
 height: $size;
 padding: $grid-base;
@@ -230,7 +230,7 @@ justify-content: center;
 align-self: center;
 height: $overlay-illustration-size;
 width: $overlay-illustration-size;
-margin-bottom: $grid-base-four;
+margin-bottom: space(4);
 margin-left: auto;
 margin-right: auto;
 background-color: $illustration-background-info;
@@ -290,21 +290,21 @@ height: $overlay-illustration-size-from-large;
 &__illustrationWrapper--large {
 height: 250px;
 background-color: #faf6f3;
-margin: #{-$grid-base-six};
-margin-top: #{-$grid-base-nine};
-margin-bottom: $grid-base-four;
+margin: #{-space(6)};
+margin-top: #{-space(9)};
+margin-bottom: space(4);
 display: flex;
 justify-content: center;
 align-items: center;
 
 @include from-large {
-margin: #{-$grid-base-six};
-margin-bottom: $grid-base-four;
+margin: #{-space(6)};
+margin-bottom: space(4);
 }
 
 .overlay-mui__illustration {
 background-color: transparent;
-margin-top: $grid-base-six;
+margin-top: space(6);
 height: $overlay-illustration-size-large;
 width: $overlay-illustration-size-large;
 
@@ -321,7 +321,7 @@ margin-bottom: 0;
 }
 
 .text {
-margin-top: $grid-base-two;
+margin-top: space(2);
 text-align: $overlay-text-align;
 
 &.inputField__infoText {
@@ -345,7 +345,7 @@ text-align: $overlay-list-align;
 .overlay-mui__paper {
 @include from-large {
 padding-top: calc(
-$overlay-illustration-size-from-large / 2 + $grid-base-four
+$overlay-illustration-size-from-large / 2 + space(4)
 );
 }
 }
@@ -391,7 +391,7 @@ margin-left: $grid-base;
 
 .button {
 &__wrapper {
-margin-top: $grid-base-two;
+margin-top: space(2);
 width: 100%;
 
 @include from-small {
@@ -399,7 +399,7 @@ width: auto;
 }
 
 &:last-child {
-padding-bottom: $grid-base-three;
+padding-bottom: space(3);
 
 @include from-large {
 padding-bottom: 0;

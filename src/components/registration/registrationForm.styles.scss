@@ -61,7 +61,7 @@ $registration-form-headline-margin-bottom: 24px;
 	}
 
 	&__submit {
-		margin-top: $grid-base-four;
+		margin-top: space(4);
 
 		.button__item {
 			width: 100%;
@@ -99,11 +99,11 @@ $registration-form-headline-margin-bottom: 24px;
 	}
 
 	&__passwordNote {
-		margin: -20px $grid-base-five $grid-base-five 52px;
+		margin: -20px space(5) space(5) 52px;
 	}
 
 	&__contentRow {
-		margin: 0 auto $grid-base-five;
+		margin: 0 auto space(5);
 		max-width: 690px;
 	}
 

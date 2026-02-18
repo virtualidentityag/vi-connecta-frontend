@@ -14,7 +14,7 @@ $tabBarHeightDesktop: 53px;
 		justify-content: stretch;
 		align-items: stretch;
 		flex: 1;
-		background-color: $sessions-list-background-color-secondary;
+		background-color: $session-list-bg-secondary;
 		position: relative;
 		min-height: 0;
 		display: flex;
@@ -30,16 +30,16 @@ $tabBarHeightDesktop: 53px;
 		flex: 0;
 		display: flex;
 		flex-direction: row;
-		padding: $grid-base-three $grid-base-two;
-		background-color: $sessions-list-background-color-secondary;
+		padding: space(3) space(2);
+		background-color: $session-list-bg-secondary;
 		z-index: 15;
 
 		@include from-medium {
-			padding-left: $grid-base-three;
+			padding-left: space(3);
 		}
 
 		@include from-large {
-			padding: $grid-base-three;
+			padding: space(3);
 		}
 	}
 
@@ -49,14 +49,14 @@ $tabBarHeightDesktop: 53px;
 		top: 14px;
 
 		@include from-medium {
-			right: $grid-base-three;
+			right: space(3);
 		}
 	}
 
 	&__createChatButton {
 		width: $iconWrapperSize;
 		height: $iconWrapperSize;
-		border-radius: $grid-base-three;
+		border-radius: space(3);
 		cursor: pointer;
 		background-color: $white;
 		transition: background-color 0.6s ease;
@@ -96,11 +96,11 @@ $tabBarHeightDesktop: 53px;
 
 	&__selectWrapper {
 		width: 100%;
-		background-color: $sessions-list-background-color-secondary;
+		background-color: $session-list-bg-secondary;
 		z-index: 5;
 
 		@include from-large {
-			top: $grid-base-ten;
+			top: space(10);
 		}
 
 		.select__wrapper {
@@ -109,7 +109,7 @@ $tabBarHeightDesktop: 53px;
 	}
 
 	&__scrollContainer {
-		padding-top: $grid-base-three;
+		padding-top: space(3);
 		overflow: auto;
 		flex: 1;
 
@@ -140,20 +140,20 @@ $tabBarHeightDesktop: 53px;
 	&__tabs {
 		display: flex;
 		width: 100%;
-		padding: $grid-base-three;
-		background-color: $sessions-list-background-color-secondary;
+		padding: space(3);
+		background-color: $session-list-bg-secondary;
 		z-index: 5;
 
 		@include from-large {
-			padding: 0 $grid-base-three $grid-base-three;
-			background-color: $sessions-list-background-color-secondary;
+			padding: 0 space(3) space(3);
+			background-color: $session-list-bg-secondary;
 		}
 
 		a {
 			color: $tertiary;
 
 			&:last-of-type {
-				margin-left: $grid-base-three;
+				margin-left: space(3);
 			}
 
 			@media (hover: hover) {
@@ -181,10 +181,10 @@ $tabBarHeightDesktop: 53px;
 
 	&__illustration {
 		&__wrapper {
-			padding: $grid-base-three;
+			padding: space(3);
 
 			@include from-large {
-				padding: 0 $grid-base-three $grid-base-three;
+				padding: 0 space(3) space(3);
 			}
 		}
 
@@ -258,13 +258,13 @@ $tabBarHeightDesktop: 53px;
 	}
 
 	&__reloadWrapper {
-		margin: $grid-base-three auto;
+		margin: space(3) auto;
 
 		.button__item {
 			margin: 0 auto;
 			width: 100%;
 			max-width: unset;
-			line-height: $grid-base-three;
+			line-height: space(3);
 		}
 	}
 }
@@ -276,7 +276,7 @@ $tabBarHeightDesktop: 53px;
 		font-weight: $font-weight-medium;
 		line-height: $line-height-tertiary;
 		margin-bottom: 0;
-		margin-right: $grid-base-seven;
+		margin-right: space(7);
 
 		@include from-large {
 			margin-left: 0;

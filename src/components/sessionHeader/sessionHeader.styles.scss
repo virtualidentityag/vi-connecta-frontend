@@ -6,7 +6,7 @@ $iconSize: 24px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: $grid-base-two $grid-base-two;
+	padding: space(2) space(2);
 	background-color: $session-header-background-color;
 
 	@include from-medium {
@@ -153,7 +153,7 @@ $iconSize: 24px;
 	&__metaInfo {
 		width: 100%;
 		max-width: $xlarge;
-		padding: 0 $grid-base-two;
+		padding: 0 space(2);
 		text-align: center;
 		white-space: nowrap;
 		text-overflow: ellipsis;
@@ -205,8 +205,8 @@ $iconSize: 24px;
 			display: flex;
 			position: absolute;
 			top: 84px;
-			left: $grid-base-two;
-			width: calc(100vw - #{$grid-base-four});
+			left: space(2);
+			width: calc(100vw - #{space(4)});
 			max-height: 40vh;
 			z-index: 1;
 			border: 1px solid $line-grey;
@@ -234,7 +234,7 @@ $iconSize: 24px;
 			}
 
 			li {
-				padding: 14px $grid-base-two;
+				padding: 14px space(2);
 				font-size: $font-size-primary;
 				line-height: $line-height-primary;
 				color: var(--skin-color-secondary, $secondary);
@@ -259,7 +259,7 @@ $iconSize: 24px;
 					}
 
 					span {
-						margin-right: $grid-base-two;
+						margin-right: space(2);
 					}
 				}
 			}

@@ -16,7 +16,7 @@ $buttonMaxWidth: 400px;
 	&--primary {
 		min-width: $buttonMinWidth;
 		max-width: $buttonMaxWidth;
-		height: $grid-base-six;
+		height: space(6);
 		font-weight: $font-weight-bold;
 		border-radius: $button-border-radius;
 		
@@ -33,7 +33,7 @@ $buttonMaxWidth: 400px;
 	&--secondary {
 		min-width: $buttonMinWidth;
 		max-width: $buttonMaxWidth;
-		height: $grid-base-six;
+		height: space(6);
 		font-weight: $font-weight-bold;
 		border-radius: $button-border-radius;
 		
@@ -52,7 +52,7 @@ $buttonMaxWidth: 400px;
 	&--danger {
 		min-width: $buttonMinWidth;
 		max-width: $buttonMaxWidth;
-		height: $grid-base-six;
+		height: space(6);
 		font-weight: $font-weight-bold;
 		border-radius: $button-border-radius;
 		
@@ -71,10 +71,10 @@ $buttonMaxWidth: 400px;
 
 	// TERTIARY button - MUI outlined variant
 	&--tertiary {
-		height: $grid-base-four;
+		height: space(4);
 		width: auto;
 		min-width: 0;
-		padding: 0 $grid-base-two !important;
+		padding: 0 space(2) !important;
 		font-weight: $font-weight-bold;
 		border-radius: $button-border-radius;
 		font-size: $font-size-tertiary;
@@ -116,7 +116,7 @@ $buttonMaxWidth: 400px;
 	&--auto-close {
 		min-width: $buttonMinWidth;
 		max-width: $buttonMaxWidth;
-		height: $grid-base-six;
+		height: space(6);
 		font-weight: $font-weight-bold;
 		border-radius: $button-border-radius;
 		position: relative;
@@ -233,7 +233,7 @@ $buttonMaxWidth: 400px;
 		// With label
 		&-with-label {
 			width: auto;
-			padding: $grid-base $grid-base-two !important;
+			padding: $grid-base space(2) !important;
 		}
 	}
 	

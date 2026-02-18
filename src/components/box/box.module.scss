@@ -1,13 +1,13 @@
 .box {
 	background: rgba(255, 255, 255, 0.7);
 	border: 1px solid rgba(255, 255, 255, 0.7);
-	padding: $grid-base-two;
+	padding: space(2);
 	margin-bottom: $grid-base;
 	border-radius: $box-border-radius;
 
 	@include from-medium {
-		padding: $grid-base-three;
-		margin-bottom: $grid-base-two;
+		padding: space(3);
+		margin-bottom: space(2);
 	}
 
 	&--info {

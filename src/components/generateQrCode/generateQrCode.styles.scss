@@ -24,7 +24,7 @@
 		text-align: center;
 
 		&Content {
-			padding: $grid-base-two 0;
+			padding: space(2) 0;
 
 			img {
 				width: 100%;
@@ -46,7 +46,7 @@
 
 			a {
 				display: inline-block;
-				margin-top: $grid-base-two;
+				margin-top: space(2);
 
 				svg {
 					margin-right: $grid-base;

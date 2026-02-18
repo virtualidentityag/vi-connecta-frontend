@@ -34,18 +34,18 @@ $two-factor-auth-overlay-buttons-margin-right: auto !default;
 
 		@include from-medium {
 			.overlay__buttons .button__wrapper {
-				width: calc(50% - #{$grid-base-two});
+				width: calc(50% - #{space(2)});
 			}
 		}
 
 		.button__wrapper {
-			margin-top: $grid-base-three;
+			margin-top: space(3);
 			margin-left: auto;
 			margin-right: $two-factor-auth-overlay-buttons-margin-right;
 		}
 		.button__wrapper + .button__wrapper {
 			@include from-small {
-				margin-left: $grid-base-two;
+				margin-left: space(2);
 			}
 		}
 
@@ -56,7 +56,7 @@ $two-factor-auth-overlay-buttons-margin-right: auto !default;
 			}
 
 			&__input {
-				padding: 12px $grid-base-five 0 $grid-base-three;
+				padding: 12px space(5) 0 space(3);
 			}
 		}
 	}
@@ -72,7 +72,7 @@ $two-factor-auth-overlay-buttons-margin-right: auto !default;
 
 	&__tool {
 		display: grid;
-		margin-top: $grid-base-two;
+		margin-top: space(2);
 
 		@include from-medium {
 			margin-top: 0;
@@ -87,7 +87,7 @@ $two-factor-auth-overlay-buttons-margin-right: auto !default;
 			display: flex;
 			justify-items: start;
 			cursor: pointer;
-			margin-top: $grid-base-two;
+			margin-top: space(2);
 			color: var(--skin-color-primary-contrast-safe, $primary);
 			text-decoration: $link-text-decoration;
 
@@ -149,7 +149,7 @@ $two-factor-auth-overlay-buttons-margin-right: auto !default;
 	}
 
 	&__selectType {
-		margin-top: $grid-base-three;
+		margin-top: space(3);
 		width: 100%;
 
 		@include from-small {
@@ -158,7 +158,7 @@ $two-factor-auth-overlay-buttons-margin-right: auto !default;
 	}
 
 	&__radioWrapper {
-		margin-top: $grid-base-two;
+		margin-top: space(2);
 		display: flex;
 		align-items: center;
 

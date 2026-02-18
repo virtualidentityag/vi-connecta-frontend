@@ -1,6 +1,6 @@
 $waiting-room-illustration-width: 65% !default;
 $waiting-room-illustration-background: $illustration-background-neutral !default;
-$waiting-room-page-background: $background-lighter !default;
+$waiting-room-page-background: $bg-lighter !default;
 $waiting-room-subline-opacity: 1 !default;
 
 .waitingRoom {
@@ -45,7 +45,7 @@ $waiting-room-subline-opacity: 1 !default;
 		}
 
 		@include from-large {
-			margin: 0 $grid-base-five 0;
+			margin: 0 space(5) 0;
 			flex: 0 0 320px;
 			height: 320px;
 		}
@@ -64,14 +64,14 @@ $waiting-room-subline-opacity: 1 !default;
 			}
 
 			svg {
-				margin-left: #{-$grid-base-six};
+				margin-left: #{-space(6)};
 			}
 		}
 	}
 
 	&__button {
 		text-align: left;
-		margin-top: $grid-base-four;
+		margin-top: space(4);
 	}
 
 	&__user {
@@ -94,15 +94,15 @@ $waiting-room-subline-opacity: 1 !default;
 		}
 
 		@include from-large {
-			margin-left: $grid-base-five;
+			margin-left: space(5);
 		}
 	}
 
 	&__action {
 		border: $notice-border;
 		border-radius: 4px;
-		padding: $grid-base-two $grid-base-five;
-		margin-top: $grid-base-five;
+		padding: space(2) space(5);
+		margin-top: space(5);
 		display: flex;
 		flex-wrap: wrap-reverse;
 		align-items: center;
@@ -138,7 +138,7 @@ $waiting-room-subline-opacity: 1 !default;
 
 	&__redirect {
 		&-title {
-			margin: $grid-base-five 0 14px;
+			margin: space(5) 0 14px;
 			color: $text-high-emphasis;
 		}
 

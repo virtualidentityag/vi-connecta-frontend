@@ -1,6 +1,6 @@
 .e2eeActivatedMessage {
 	background-color: $background-color-e2ee-hint;
-	padding: $grid-base-two;
+	padding: space(2);
 	border: 1px solid $border-color-e2ee-hint;
 	border-radius: $border-radius-e2ee-hint;
 	display: flex;
@@ -10,9 +10,9 @@
 
 	svg {
 		flex-shrink: 0;
-		margin-right: $grid-base-two;
+		margin-right: space(2);
 		height: auto;
-		width: $grid-base-four;
+		width: space(4);
 		fill: $border-color-e2ee-hint;
 	}
 

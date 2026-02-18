@@ -3,18 +3,18 @@ $loginOverlayDelayMobile: 2.5s;
 $transitionDuration: 1.4s;
 $transitionCurve: ease;
 $iconSize: 55px;
-$gridSpacing: $grid-base-four;
+$gridSpacing: space(4);
 
 .stage {
 	background-color: var(--skin-color-primary, $primary);
 	color: var(--text-color-contrast-switch, $white);
 	flex-direction: column;
-	padding: $grid-base-four $grid-base-four $grid-base-eight;
+	padding: space(4) space(4) space(8);
 	display: none;
 
 	@include from-x-large {
 		display: flex;
-		padding: 60px $grid-base-ten $grid-base-ten;
+		padding: 60px space(10) space(10);
 		justify-content: space-between;
 	}
 
@@ -29,7 +29,7 @@ $gridSpacing: $grid-base-four;
 			font-weight: $font-weight-bold;
 
 			@include from-x-large {
-				margin-bottom: $grid-base-three;
+				margin-bottom: space(3);
 				font-size: 40px;
 				line-height: 50px;
 			}

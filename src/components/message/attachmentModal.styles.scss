@@ -19,7 +19,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: $grid-base-two;
+		padding: space(2);
 		border-bottom: 1px solid $line-grey;
 	}
 	
@@ -46,7 +46,7 @@
 	&__body {
 		flex: 1;
 		overflow: auto;
-		padding: $grid-base-two;
+		padding: space(2);
 		display: flex;
 		align-items: center;
 		justify-content: center;

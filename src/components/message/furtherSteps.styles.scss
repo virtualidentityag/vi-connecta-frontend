@@ -2,23 +2,23 @@ $further-steps-illustration-height-large: 75px !default;
 
 .furtherSteps {
 	text-align: left;
-	padding: $grid-base-two $grid-base-two $grid-base-four;
+	padding: space(2) space(2) space(4);
 	margin-bottom: 12px;
 	border: 2px dashed $form-input-border;
 	border-radius: 0 12px 12px;
 
 	&__consultantHint {
-		margin-bottom: $grid-base-two;
+		margin-bottom: space(2);
 	}
 
 	* + .headline--5 {
-		margin-top: $grid-base-four;
+		margin-top: space(4);
 	}
 
 	button {
 		height: auto;
 		padding: 0;
-		margin-top: $grid-base-two;
+		margin-top: space(2);
 		text-align: left;
 	}
 
@@ -65,11 +65,11 @@ $further-steps-illustration-height-large: 75px !default;
 
 @media (min-width: 1024px) {
 	.furtherSteps {
-		padding: $grid-base-three $grid-base-three $grid-base-four;
+		padding: space(3) space(3) space(4);
 
 		&__steps {
 			display: flex;
-			margin-top: $grid-base-four;
+			margin-top: space(4);
 		}
 
 		&__step {
@@ -104,9 +104,9 @@ $further-steps-illustration-height-large: 75px !default;
 
 		&__arrow {
 			display: block;
-			height: $grid-base-five;
+			height: space(5);
 			width: 60px;
-			margin: $grid-base-five $grid-base-two;
+			margin: space(5) space(2);
 
 			svg {
 				height: 100%;

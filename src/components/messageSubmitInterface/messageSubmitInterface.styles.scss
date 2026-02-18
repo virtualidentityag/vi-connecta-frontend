@@ -3,7 +3,7 @@ $sendIconSize: 24px;
 $message-submit-interface-textarea-shadow-color: rgba(0, 0, 0, 0.1) !default;
 $message-submit-interface-textarea-box-shadow: inset 0 2px 0 0
 	$message-submit-interface-textarea-shadow-color !default;
-$navWidth: $grid-base-twelve;
+$navWidth: space(12);
 $contentWidthSmall: 100vw;
 $contentWidth: calc((100vw - #{$navWidth}) / 12 * 8);
 $inputBorder: 1px solid $form-input-border;
@@ -13,12 +13,12 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 .enquiry__wrapper {
 	.textarea {
 		z-index: 100;
-		background-color: $message-submit-interface-textarea-background-color;
-		padding: 12px $grid-base-two;
+		background-color: $textarea-bg;
+		padding: 12px space(2);
 		width: $contentWidthSmall;
 
 		@include from-medium {
-			padding: 12px $grid-base-three;
+			padding: 12px space(3);
 		}
 
 		@include from-large {
@@ -102,8 +102,8 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			width: $grid-base-three;
-			height: $grid-base-three;
+			width: space(3);
+			height: space(3);
 			margin-bottom: $grid-base;
 			cursor: pointer;
 
@@ -130,8 +130,8 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			width: $grid-base-three;
-			height: $grid-base-three;
+			width: space(3);
+			height: space(3);
 			margin-bottom: $grid-base;
 			cursor: pointer;
 
@@ -185,9 +185,9 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 		}
 
 		&__iconWrapper {
-			width: $grid-base-six;
-			height: $grid-base-six;
-			border-radius: $grid-base-three;
+			width: space(6);
+			height: space(6);
+			border-radius: space(3);
 			cursor: pointer;
 			background-color: var(--skin-color-primary, $primary);
 			margin: 0 0 4px 14px;
@@ -294,8 +294,8 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			width: $grid-base-three;
-			height: $grid-base-three;
+			width: space(3);
+			height: space(3);
 			margin-bottom: $grid-base;
 			cursor: pointer;
 
@@ -358,8 +358,8 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 			}
 
 			&__button {
-				height: $grid-base-three;
-				width: $grid-base-three;
+				height: space(3);
+				width: space(3);
 				padding: 0;
 				margin-right: 12px;
 				cursor: pointer;
@@ -381,7 +381,7 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 		&__attachmentSelect {
 			display: flex;
 			position: absolute;
-			right: $grid-base-two;
+			right: space(2);
 			bottom: 0;
 			z-index: 2;
 
@@ -390,7 +390,7 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 				height: $attachmentIconSize;
 				cursor: pointer;
 				align-self: flex-end;
-				margin-bottom: $grid-base-two;
+				margin-bottom: space(2);
 
 				* {
 					fill: $tertiary;
@@ -426,8 +426,8 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 		&__attachmentSelected {
 			position: absolute;
 			background: $dark-grey;
-			border-radius: $grid-base-two;
-			padding: $grid-base $grid-base-two;
+			border-radius: space(2);
+			padding: $grid-base space(2);
 			top: 4px;
 			left: $grid-base;
 
@@ -448,7 +448,7 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 				top: 0;
 				left: 0;
 				background-color: $upload-progress;
-				border-radius: $grid-base-two;
+				border-radius: space(2);
 				transition: width 0.6s linear;
 			}
 
@@ -460,14 +460,14 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 			}
 
 			&__label {
-				margin: 0 0 0 $grid-base-two;
+				margin: 0 0 0 space(2);
 			}
 
 			&__remove svg {
 				cursor: pointer;
 				width: 12px;
 				height: 12px;
-				margin-left: $grid-base-two;
+				margin-left: space(2);
 			}
 
 			&--active {
@@ -477,9 +477,9 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 		}
 
 		&__iconBooking {
-			width: $grid-base-six;
-			height: $grid-base-six;
-			border-radius: $grid-base-three;
+			width: space(6);
+			height: space(6);
+			border-radius: space(3);
 			cursor: pointer;
 			border: 1px solid var(--skin-color-primary, $primary);
 			margin: 0 0 4px 14px;
@@ -488,7 +488,7 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 			transition: background-color 0.6s ease;
 			overflow: hidden;
 			&:hover {
-				background-color: $background-light;
+				background-color: $bg-light;
 			}
 
 			svg {
@@ -528,13 +528,13 @@ $inputBoxShadow: inset 0 2px 0 0 $message-submit-interface-textarea-shadow-color
 		}
 		.public-DraftEditorPlaceholder-root {
 			position: absolute;
-			color: $message-submit-interface-textarea-placeholder-color;
-			max-width: calc(100% - #{$grid-base-six});
+			color: $textarea-placeholder;
+			max-width: calc(100% - #{space(6)});
 			z-index: 1;
 		}
 		.public-DraftEditor-content,
 		.public-DraftEditorPlaceholder-root {
-			padding: 14px $grid-base-five 14px $grid-base;
+			padding: 14px space(5) 14px $grid-base;
 		}
 	}
 }

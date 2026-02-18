@@ -6,7 +6,7 @@
 	.browser-list {
 		max-width: unset;
 		width: 100%;
-		margin-top: $grid-base-two;
+		margin-top: space(2);
 
 		@include from-x-large {
 			display: flex;
@@ -16,17 +16,17 @@
 
 		& > div {
 			display: block;
-			margin-top: $grid-base-two;
+			margin-top: space(2);
 
 			@include from-x-large {
 				display: inline-flex;
 				align-items: center;
-				margin: $grid-base $grid-base-two 0;
+				margin: $grid-base space(2) 0;
 			}
 
 			img {
-				width: $grid-base-four;
-				margin-right: $grid-base-two;
+				width: space(4);
+				margin-right: space(2);
 			}
 
 			a {
@@ -40,13 +40,13 @@
 		}
 
 		&--asker {
-			margin: $grid-base 0 $grid-base-two;
+			margin: $grid-base 0 space(2);
 		}
 	}
 
 	&__mid,
 	&__bottom {
-		margin-top: $grid-base-six;
+		margin-top: space(6);
 	}
 
 	ol {
@@ -56,7 +56,7 @@
 		list-style-position: outside;
 
 		li {
-			margin-left: $grid-base-two;
+			margin-left: space(2);
 			padding-left: $grid-base;
 		}
 

@@ -2,23 +2,23 @@
 	display: flex;
 	justify-content: center;
 	width: 100%;
-	margin-top: $grid-base-six;
+	margin-top: space(6);
 
 	@include from-large {
-		margin-top: $grid-base-four;
+		margin-top: space(4);
 	}
 
 	&__overlay {
 		&__content .text {
-			margin-top: $grid-base-three;
+			margin-top: space(3);
 		}
 
 		.button__wrapper {
-			margin-top: $grid-base-four;
+			margin-top: space(4);
 		}
 
 		&__nestedComponent {
-			margin-top: $grid-base-three;
+			margin-top: space(3);
 
 			.inputField__wrapper {
 				margin: 0 auto;
@@ -46,7 +46,7 @@
 		}
 
 		.inputField__input {
-			padding: 12px $grid-base-five 0 $grid-base-three;
+			padding: 12px space(5) 0 space(3);
 		}
 	}
 

@@ -4,11 +4,11 @@
 	width: 100%;
 
 	@include from-medium {
-		margin-top: $grid-base-three;
+		margin-top: space(3);
 	}
 
 	@include from-large {
-		margin-top: $grid-base-six;
+		margin-top: space(6);
 	}
 
 	&__tabs {

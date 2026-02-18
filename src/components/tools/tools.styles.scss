@@ -13,7 +13,7 @@ $imprintHeight: 40px;
 	&__wrapper {
 		display: flex;
 		flex-direction: column;
-		background-color: $background-light;
+		background-color: $bg-light;
 		height: 100%;
 	}
 
@@ -23,11 +23,11 @@ $imprintHeight: 40px;
 		width: 100%;
 		display: flex;
 		flex-direction: column;
-		padding: $grid-base-three $grid-base-two;
+		padding: space(3) space(2);
 		z-index: 20;
 
 		@include from-medium {
-			padding: $grid-base-three;
+			padding: space(3);
 		}
 
 		@include from-large {
@@ -43,7 +43,7 @@ $imprintHeight: 40px;
 		height: 100%;
 		display: flex;
 		flex-direction: column;
-		margin: $grid-base-twelve 0 0 0;
+		margin: space(12) 0 0 0;
 		overflow-x: hidden;
 
 		@include from-large {
@@ -52,16 +52,16 @@ $imprintHeight: 40px;
 	}
 
 	&__content {
-		padding: 0 $grid-base-two $grid-base-ten;
+		padding: 0 space(2) space(10);
 		display: grid;
 		grid-template-columns: repeat(1fr);
 
 		@include from-medium {
-			padding: 0 $grid-base-three $grid-base-ten;
+			padding: 0 space(3) space(10);
 		}
 
 		@include from-large {
-			padding: 0 $grid-base-three $grid-base-eight;
+			padding: 0 space(3) space(8);
 			grid-template-columns: repeat(2, 1fr);
 			column-gap: 24px;
 		}

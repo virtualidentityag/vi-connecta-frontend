@@ -16,7 +16,7 @@ $profile-footer-justify-content: center !default;
 		flex-direction: column;
 		justify-content: stretch;
 		align-items: stretch;
-		background-color: $background-light;
+		background-color: $bg-light;
 		height: 100%;
 		width: 100vw;
 
@@ -32,16 +32,16 @@ $profile-footer-justify-content: center !default;
 		flex-direction: column;
 		align-items: center;
 		position: relative;
-		padding: $grid-base-three $grid-base-two;
-		background-color: $background-lighter;
+		padding: space(3) space(2);
+		background-color: $bg-lighter;
 
 		@include from-medium {
-			padding: $grid-base-three;
+			padding: space(3);
 		}
 
 		@include from-large {
 			align-items: flex-start;
-			background-color: $background-light;
+			background-color: $bg-light;
 		}
 
 		&__wrapper {
@@ -68,7 +68,7 @@ $profile-footer-justify-content: center !default;
 
 			&--withBackButton {
 				@include from-large {
-					margin-left: $grid-base-four;
+					margin-left: space(4);
 				}
 			}
 		}
@@ -110,17 +110,17 @@ $profile-footer-justify-content: center !default;
 		flex-direction: column;
 		overflow-x: hidden;
 		overflow-y: auto;
-		background-color: $background-light;
+		background-color: $bg-light;
 		margin-top: 0;
 	}
 
 	&__user {
 		text-align: center;
-		padding: 0 $grid-base-two $grid-base;
-		margin-top: $grid-base-three;
+		padding: 0 space(2) $grid-base;
+		margin-top: space(3);
 
 		@include from-medium {
-			padding: 0 $grid-base-three $grid-base;
+			padding: 0 space(3) $grid-base;
 		}
 	}
 
@@ -129,7 +129,7 @@ $profile-footer-justify-content: center !default;
 		border-radius: 50%;
 		width: 72px;
 		height: 72px;
-		margin: 0 auto $grid-base-two;
+		margin: 0 auto space(2);
 		position: relative;
 		display: flex;
 
@@ -144,7 +144,7 @@ $profile-footer-justify-content: center !default;
 	&__content {
 		display: flex;
 		flex-direction: column;
-		padding: 0 $grid-base-two $grid-base-ten;
+		padding: 0 space(2) space(10);
 		height: auto;
 		max-width: 600px;
 		width: 100%;
@@ -157,16 +157,16 @@ $profile-footer-justify-content: center !default;
 		}
 
 		@include from-medium {
-			padding: 0 $grid-base-three $grid-base-ten;
+			padding: 0 space(3) space(10);
 		}
 
 		@include from-large {
-			padding: 0 $grid-base-three $grid-base-eight;
+			padding: 0 space(3) $grid-base-eight;
 		}
 
 		& > div {
 			&:not(:first-of-type) {
-				margin-top: $grid-base-four;
+				margin-top: space(4);
 			}
 		}
 
@@ -180,7 +180,7 @@ $profile-footer-justify-content: center !default;
 
 		.text__divider {
 			text-align: $profile-divider-text-align;
-			margin-bottom: $grid-base-three;
+			margin-bottom: space(3);
 		}
 	}
 

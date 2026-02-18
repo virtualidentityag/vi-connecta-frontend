@@ -54,7 +54,7 @@ $profile-footer-justify-content: center !default;
 		flex-direction: column;
 		justify-content: stretch;
 		align-items: stretch;
-		background-color: $background-light;
+		background-color: $bg-light;
 		height: 100%;
 	}
 
@@ -64,10 +64,10 @@ $profile-footer-justify-content: center !default;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: $grid-base-three $grid-base-two;
+		padding: space(3) space(2);
 
 		@include from-medium {
-			padding: $grid-base-three;
+			padding: space(3);
 		}
 
 		@include from-large {
@@ -198,17 +198,17 @@ $profile-footer-justify-content: center !default;
 
 	&__user {
 		text-align: center;
-		padding: 0 $grid-base-two $grid-base;
-		margin-top: $grid-base-three;
+		padding: 0 space(2) $grid-base;
+		margin-top: space(3);
 
 		@include from-medium {
-			padding: 0 $grid-base-three $grid-base;
+			padding: 0 space(3) $grid-base;
 		}
 
 		&__personal_link {
 			& > span,
 			.generateQrCode {
-				margin-right: $grid-base-two;
+				margin-right: space(2);
 			}
 
 			& .button-as-link,
@@ -237,8 +237,8 @@ $profile-footer-justify-content: center !default;
 
 		&--active {
 			display: block;
-			width: $grid-base-two;
-			height: $grid-base-two;
+			width: space(2);
+			height: space(2);
 			border-radius: 50%;
 			background-color: $upload-progress;
 			position: absolute;
@@ -263,7 +263,7 @@ $profile-footer-justify-content: center !default;
 
 	&__content {
 		display: inline-block;
-		padding: 0 $grid-base-two $grid-base-ten;
+		padding: 0 space(2) space(10);
 		height: auto;
 		width: 100%;
 
@@ -285,21 +285,21 @@ $profile-footer-justify-content: center !default;
 		}
 
 		@include from-medium {
-			padding: 0 $grid-base-three $grid-base-ten;
+			padding: 0 space(3) space(10);
 		}
 
 		@include from-large {
-			padding: 0 $grid-base-three $grid-base-eight;
+			padding: 0 space(3) space(8);
 		}
 
 		.text__divider {
 			text-align: $profile-divider-text-align;
-			margin-bottom: $grid-base-three;
+			margin-bottom: space(3);
 		}
 
 		&__title {
 			position: relative;
-			margin-bottom: $grid-base-three;
+			margin-bottom: space(3);
 
 			@include from-large {
 				text-align: left;
@@ -328,8 +328,8 @@ $profile-footer-justify-content: center !default;
 		width: 100%;
 
 		@include from-large {
-			width: calc(50% - #{$grid-base-three});
-			margin: 0 calc($grid-base-three / 2);
+			width: calc(50% - #{space(3)});
+			margin: 0 calc(space(3) / 2);
 			float: left;
 
 			&.left {
@@ -348,25 +348,25 @@ $profile-footer-justify-content: center !default;
 		}
 
 		.inputField {
-			margin: 0 auto $grid-base-three;
+			margin: 0 auto space(3);
 
 			@include from-large {
 				max-width: $inputMaxWidth;
-				margin: 0 0 $grid-base-three;
+				margin: 0 0 space(3);
 			}
 		}
 
 		.title {
 			color: var(--skin-color-primary-contrast-safe, $primary);
-			margin-bottom: $grid-base-two;
+			margin-bottom: space(2);
 		}
 	}
 
 	&__security {
-		margin: $grid-base-five 0 0;
+		margin: space(5) 0 0;
 
 		&__title {
-			margin: 0 0 $grid-base-three;
+			margin: 0 0 space(3);
 		}
 
 		.button__wrapper {
@@ -386,7 +386,7 @@ $profile-footer-justify-content: center !default;
 	&__functions,
 	&__data {
 		> div:first-of-type {
-			margin-top: $grid-base-three;
+			margin-top: space(3);
 		}
 
 		> div:not(:first-of-type) {
@@ -413,7 +413,7 @@ $profile-footer-justify-content: center !default;
 
 			&Wrapper {
 				.text__divider {
-					margin: $grid-base-four 0 $grid-base-two;
+					margin: $grid-base-four 0 space(2);
 				}
 
 				&:first-child .text__divider {
@@ -445,7 +445,7 @@ $profile-footer-justify-content: center !default;
 
 			&--agencies {
 				border-bottom: 1px solid $line-grey;
-				padding-bottom: $grid-base-two;
+				padding-bottom: space(2);
 
 				&:last-child {
 					border: none;
@@ -486,12 +486,12 @@ $profile-footer-justify-content: center !default;
 		align-items: center;
 		justify-content: $profile-footer-justify-content;
 		margin-top: auto;
-		padding: $grid-base $grid-base-two;
+		padding: $grid-base space(2);
 		background-color: $profile-imprint-background-color;
 		width: 100%;
 
 		@include from-medium {
-			padding: 0 $grid-base-three;
+			padding: 0 space(3);
 		}
 
 		@include from-large {

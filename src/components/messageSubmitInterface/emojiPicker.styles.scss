@@ -6,7 +6,7 @@ $emoji-popover-height: 433px;
 	}
 	.emoji__selectButton,
 	.emoji__selectButton--pressed {
-		margin: 0 0 $grid-base-two 0;
+		margin: 0 0 space(2) 0;
 		padding: 0;
 		height: 24px;
 		box-sizing: border-box;
@@ -16,8 +16,8 @@ $emoji-popover-height: 433px;
 
 		svg {
 			cursor: pointer;
-			width: $grid-base-three;
-			height: $grid-base-three;
+			width: space(3);
+			height: space(3);
 			align-self: flex-end;
 
 			* {
@@ -106,8 +106,8 @@ $emoji-popover-height: 433px;
 		flex-wrap: wrap;
 	}
 	.emoji__selectPopover__groupItem {
-		width: $grid-base-five;
-		height: $grid-base-five;
+		width: space(5);
+		height: space(5);
 		font-size: 24px;
 	}
 	.emoji__selectPopover__toneSelect {

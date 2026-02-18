@@ -28,7 +28,7 @@ $headerHeight: 80px;
 		flex: 0;
 		align-items: center;
 		justify-content: space-between;
-		padding: $grid-base-three;
+		padding: space(3);
 
 		&--title {
 			margin-bottom: 0;
@@ -126,7 +126,7 @@ $headerHeight: 80px;
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		padding: 0 $grid-base-three;
+		padding: 0 space(3);
 		overflow-x: hidden;
 
 		&-event {

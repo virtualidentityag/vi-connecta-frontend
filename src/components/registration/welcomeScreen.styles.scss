@@ -3,7 +3,7 @@ $welcome-screen-button-text-align: center !default;
 .registrationWelcome {
 	margin: 0;
 	h2 {
-		margin-bottom: $grid-base-two;
+		margin-bottom: space(2);
 	}
 
 	h4 {
@@ -18,17 +18,17 @@ $welcome-screen-button-text-align: center !default;
 
 	&__explanation,
 	&__buttonsWrapper {
-		margin: $grid-base-five auto 0;
+		margin: space(5) auto 0;
 		max-width: 500px;
 		display: grid;
 		grid-template-columns: auto;
-		column-gap: $grid-base-three;
-		row-gap: $grid-base-three;
+		column-gap: space(3);
+		row-gap: space(3);
 
 		@include from-medium {
-			margin: $grid-base-six auto 0;
+			margin: space(6) auto 0;
 			grid-template-columns: auto auto;
-			row-gap: $grid-base-four;
+			row-gap: space(4);
 			width: 100%;
 		}
 	}
@@ -36,7 +36,7 @@ $welcome-screen-button-text-align: center !default;
 	&__buttonsWrapper {
 		border: 1px solid $border-default;
 		border-radius: $input-field-border-radius;
-		padding: $grid-base-four;
+		padding: space(4);
 
 		.text {
 			text-align: $welcome-screen-button-text-align;

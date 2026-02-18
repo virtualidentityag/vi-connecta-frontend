@@ -5,7 +5,7 @@
 
 	.select__wrapper {
 		padding: 0;
-		margin: $grid-base-three 0;
+		margin: space(3) 0;
 		max-width: none;
 
 		@include from-large {

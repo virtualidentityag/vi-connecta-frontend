@@ -235,9 +235,9 @@ $button-auto-close-color: $light-red;
 $button-border-radius: $grid-base-three;
 $button-box-shadow-default: 0 6px 0 0 rgba(0, 0, 0, 0.1);
 $button-box-shadow-grey: 0 3px 0 0 rgba(0, 0, 0, 0.1);
-$button-small-icon-background-color-default: $light-grey;
+$btn-icon-bg: $light-grey;
 $button-small-icon-border-radius: none;
-$button-small-icon-alternate-background-color: $light-grey;
+$btn-icon-alt-bg: $light-grey;
 
 // Calendar & Date Picker
 $calendar-width: 244px;
@@ -253,8 +253,8 @@ $message-background: color.mix(
 	$primary,
 	$message-background-rate
 );
-$message-submit-interface-textarea-background-color: $dark-grey;
-$message-submit-interface-textarea-background-color-yellow: $yellow-3;
+$textarea-bg: $dark-grey;
+$textarea-bg-yellow: $yellow-3;
 $message-submit-interface-textarea-placeholder-color: $light-grey;
 $message-wrapper-height: 109px;
 $sendInputHeight: 48px;
@@ -368,8 +368,8 @@ $session-header-background-color: $background-light;
 $session-header-background-color-large: $background-lighter;
 $session-list-item-background-active: $background-lighter;
 $session-list-item-border-radius: 4px;
-$sessions-list-background-color-primary: $background-lighter;
-$sessions-list-background-color-secondary: $background-light;
+$session-list-bg-primary: $background-lighter;
+$session-list-bg-secondary: $background-light;
 $session-menu-legal-links-color: white;
 
 // Statistics
@@ -421,17 +421,17 @@ $welcome-screen-icon-background: $primary;
 }
 
 // Textarea/Input Variables (simplified from $message-submit-interface-textarea-*)
-$textarea-bg: $message-submit-interface-textarea-background-color;
-$textarea-bg-yellow: $message-submit-interface-textarea-background-color-yellow;
+$textarea-bg: $textarea-bg;
+$textarea-bg-yellow: $textarea-bg-yellow;
 $textarea-placeholder: $message-submit-interface-textarea-placeholder-color;
 
 // Button Variables (simplified from $button-small-icon-*)
-$btn-icon-bg: $button-small-icon-background-color-default;
-$btn-icon-alt-bg: $button-small-icon-alternate-background-color;
+$btn-icon-bg: $btn-icon-bg;
+$btn-icon-alt-bg: $btn-icon-alt-bg;
 
 // Session List Variables (simplified from $sessions-list-background-color-*)
-$session-list-bg-primary: $sessions-list-background-color-primary;
-$session-list-bg-secondary: $sessions-list-background-color-secondary;
+$session-list-bg-primary: $session-list-bg-primary;
+$session-list-bg-secondary: $session-list-bg-secondary;
 
 // Common abbreviations for frequently used patterns
 $bg-light: $background-light;

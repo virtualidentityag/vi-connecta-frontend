@@ -27,11 +27,11 @@ $infoIconSize: 16px;
 	}
 
 	.inputField {
-		margin-top: $grid-base-three;
+		margin-top: space(3);
 	}
 
 	&__note {
-		margin-top: $grid-base-three;
+		margin-top: space(3);
 	}
 
 	&__proposedAgencies {
@@ -84,10 +84,10 @@ $infoIconSize: 16px;
 		font-size: $font-size-secondary;
 		line-height: 1.3333em;
 		max-width: $maxFormElementWidth;
-		margin: 0 auto $grid-base-four;
+		margin: 0 auto space(4);
 
 		@include from-large {
-			margin: 0 0 $grid-base-four;
+			margin: 0 0 space(4);
 			text-align: left;
 		}
 	}

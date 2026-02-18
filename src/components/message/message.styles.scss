@@ -4,7 +4,7 @@ $message-lineheight: 21px;
 $message-attachment-color: $secondary !default;
 
 .messageItem {
-	margin-bottom: $grid-base-two;
+	margin-bottom: space(2);
 	opacity: 0;
 	animation: appearMessageItem 500ms ease forwards;
 
@@ -125,7 +125,7 @@ $message-attachment-color: $secondary !default;
 		width: 100%;
 		max-width: 520px;
 		text-align: center;
-		margin: $grid-base-four auto $grid-base-two;
+		margin: space(4) auto space(2);
 
 		&::before,
 		&::after {
@@ -133,7 +133,7 @@ $message-attachment-color: $secondary !default;
 			display: inline-block;
 			border-top: 1px solid
 				var(--skin-color-secondary-contrast-safe, $text-divider-color);
-			width: $grid-base-three;
+			width: space(3);
 			vertical-align: middle;
 			margin: 0 $grid-base;
 			flex-grow: 1;
@@ -159,7 +159,7 @@ $message-attachment-color: $secondary !default;
 		background-color: $white;
 		border-radius: 0 12px 12px;
 		margin: 4px 0;
-		padding: $grid-base-two;
+		padding: space(2);
 		text-align: left;
 		white-space: pre-wrap;
 		position: relative;
@@ -219,7 +219,7 @@ $message-attachment-color: $secondary !default;
 			border-radius: $icon-size;
 			border: none;
 			color: $message-attachment-color;
-			padding: 6px $grid-base-three 5px 12px;
+			padding: 6px space(3) 5px 12px;
 			max-width: 350px;
 			cursor: pointer;
 
@@ -590,8 +590,8 @@ $message-attachment-color: $secondary !default;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			padding: $grid-base-three;
-			background-color: $background-light;
+			padding: space(3);
+			background-color: $bg-light;
 			border-radius: 8px;
 			min-height: 120px;
 			

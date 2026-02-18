@@ -75,8 +75,8 @@ $icon-size-small: 16px;
 	&__content {
 		overflow: auto;
 		width: 100%;
-		padding: $grid-base-two;
-		margin: 0 $grid-base-two;
+		padding: space(2);
+		margin: 0 space(2);
 		background-color: $white;
 		border-radius: $session-list-item-border-radius;
 		transition: all 0.6s ease;
@@ -84,7 +84,7 @@ $icon-size-small: 16px;
 		z-index: 10;
 
 		@include from-medium {
-			margin: 0 $grid-base-three;
+			margin: 0 space(3);
 		}
 
 		&:focus-visible {
@@ -309,7 +309,7 @@ $icon-size-small: 16px;
 		}
 
 		&__date {
-			margin-left: $grid-base-two;
+			margin-left: space(2);
 			min-width: unset;
 			width: 25%;
 		}

@@ -5,8 +5,8 @@ $indicator-height: 29px;
 	position: absolute;
 	top: -$indicator-height;
 	width: 100%;
-	padding: 4px $grid-base-three;
-	background-color: $background-light;
+	padding: 4px space(3);
+	background-color: $bg-light;
 	align-items: center;
 	z-index: 2;
 

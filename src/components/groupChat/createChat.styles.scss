@@ -5,7 +5,7 @@ $inputSpacing: 32px;
 	&__wrapper {
 		display: flex;
 		flex-direction: column;
-		background-color: $background-light;
+		background-color: $bg-light;
 		width: 100vw;
 		height: 100%;
 
@@ -18,15 +18,15 @@ $inputSpacing: 32px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		background-color: $background-lighter;
-		padding: $grid-base-three $grid-base-two;
+		background-color: $bg-lighter;
+		padding: space(3) space(2);
 
 		@include from-medium {
-			padding: $grid-base-three;
+			padding: space(3);
 		}
 
 		@include from-large {
-			background-color: $background-light;
+			background-color: $bg-light;
 			align-items: flex-start;
 		}
 
@@ -114,7 +114,7 @@ $inputSpacing: 32px;
 		flex-direction: column;
 		align-items: center;
 		height: 100%;
-		margin-top: $grid-base-three;
+		margin-top: space(3);
 		overflow-y: auto;
 
 		.inputField {
@@ -125,19 +125,19 @@ $inputSpacing: 32px;
 
 	&__buttonsWrapper {
 		.button__wrapper:first-child {
-			margin-bottom: $grid-base-two;
+			margin-bottom: space(2);
 		}
 
 		@include from-large {
 			display: flex;
 			.button__wrapper:first-child {
-				margin-right: $grid-base-two;
+				margin-right: space(2);
 			}
 		}
 	}
 
 	&__name__input {
-		padding-left: $grid-base-three;
+		padding-left: space(3);
 	}
 
 	&__textareaWrapper {

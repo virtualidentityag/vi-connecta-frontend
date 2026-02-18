@@ -7,10 +7,10 @@
 	&__header,
 	&__footer {
 		flex: 0;
-		padding: 0 $grid-base-two $grid-base-four;
+		padding: 0 space(2) space(4);
 
 		@include from-large {
-			padding: 0 $grid-base-three $grid-base-four;
+			padding: 0 space(3) space(4);
 		}
 	}
 
@@ -34,11 +34,11 @@
 		flex-basis: $header-height;
 		height: $header-height;
 		width: 100%;
-		padding: $grid-base-two $grid-base-three 0;
+		padding: space(2) space(3) 0;
 
 		&.mobile {
 			justify-content: space-between;
-			padding: $grid-base-two $grid-base-two 0;
+			padding: space(2) space(2) 0;
 		}
 	}
 

@@ -29,8 +29,8 @@ $background-light: #f9f6f2;
 $hover-select: $background-accent;
 
 // Session list backgrounds (used throughout session components)
-$sessions-list-background-color-primary: #f2efea;   // Slightly darker beige
-$sessions-list-background-color-secondary: #f9f6f2; // Lighter beige
+$session-list-bg-primary: #f2efea;   // Slightly darker beige
+$session-list-bg-secondary: #f9f6f2; // Lighter beige
 
 // ------------------------------------------------------------------------------
 // COMPONENT-SPECIFIC OVERRIDES
@@ -47,8 +47,8 @@ $button-auto-close-color: $hover-primary;
 $button-border-radius: 4px;
 $button-box-shadow-default: none;
 $button-box-shadow-grey: none;
-$button-small-icon-alternate-background-color: #212121;
-$button-small-icon-background-color-default: var(--skin-color-secondary, $secondary);
+$btn-icon-alt-bg: #212121;
+$btn-icon-bg: var(--skin-color-secondary, $secondary);
 $button-small-icon-border-radius: 50%;
 
 // Calendar & Inputs
@@ -129,8 +129,8 @@ $login-text-align: left;
 $message-attachment-color: $text-color-standard;
 $message-background: $primary;
 $message-name-user: $black;
-$message-submit-interface-textarea-background-color: #ece7df;
-$message-submit-interface-textarea-background-color-yellow: $dark-grey;
+$textarea-bg: #ece7df;
+$textarea-bg-yellow: $dark-grey;
 $message-submit-interface-textarea-box-shadow: none;
 $message-submit-interface-textarea-placeholder-color: $line-grey;
 $message-submit-interface-textarea-shadow-color: transparent;
@@ -138,7 +138,7 @@ $message-submit-interface-textarea-shadow-color: transparent;
 // Profile
 $profile-content-wrapper-detail-button-text-align: center;
 $profile-divider-text-align: left;
-$profile-imprint-background-color-desktop: $sessions-list-background-color-primary;
+$profile-imprint-background-color-desktop: $session-list-bg-primary;
 $profile-legal-link-color: $black;
 $profile-select-margin-left: 0;
 $profile-select-padding-left: 0;
@@ -158,15 +158,15 @@ $selection-focus-color: var(--skin-color-primary, $primary);
 
 // Session Components
 // These variables control the background colors of various session-related UI elements.
-// Note: The reassignment of $sessions-list-background-color-secondary at the end
+// Note: The reassignment of $session-list-bg-secondary at the end
 // is intentional for this tenant's specific design needs.
-$session-background-color: $sessions-list-background-color-secondary;
-$session-content-background-color: $sessions-list-background-color-secondary;
-$session-header-background-color-large: $sessions-list-background-color-secondary;
-$session-list-item-background-active: $sessions-list-background-color-secondary;
+$session-background-color: $session-list-bg-secondary;
+$session-content-background-color: $session-list-bg-secondary;
+$session-header-background-color-large: $session-list-bg-secondary;
+$session-list-item-background-active: $session-list-bg-secondary;
 
 // Swap secondary to match primary for specific tenant requirements
-$sessions-list-background-color-secondary: $sessions-list-background-color-primary;
+$session-list-bg-secondary: $session-list-bg-primary;
 $session-menu-border: none;
 $session-menu-legal-links-color: $black;
 

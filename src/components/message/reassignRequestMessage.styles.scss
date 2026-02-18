@@ -15,7 +15,7 @@
 		flex-direction: column;
 
 		h5 {
-			margin: $grid-base-two;
+			margin: space(2);
 		}
 
 		h5 + span.description {
@@ -24,7 +24,7 @@
 
 		.description {
 			font-size: $font-size-tertiary;
-			margin: $grid-base-two;
+			margin: space(2);
 		}
 
 		.buttons {

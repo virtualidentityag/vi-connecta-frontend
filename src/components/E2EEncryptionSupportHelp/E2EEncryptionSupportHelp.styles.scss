@@ -1,11 +1,11 @@
 .encryption-support {
 	&__info-box {
 		border: 1px solid $lighter-grey;
-		padding: $grid-base-four;
+		padding: space(4);
 		display: flex;
 		flex-direction: column-reverse;
 		align-items: center;
-		margin-bottom: $grid-base-four;
+		margin-bottom: space(4);
 		border-radius: 4px;
 
 		* {
@@ -13,7 +13,7 @@
 		}
 
 		&-headline {
-			margin: $grid-base-three 0;
+			margin: space(3) 0;
 		}
 
 		@include from-medium {
@@ -23,7 +23,7 @@
 				text-align: left;
 			}
 			&-headline {
-				margin: 0 0 $grid-base-three 0;
+				margin: 0 0 space(3) 0;
 			}
 		}
 	}
@@ -38,7 +38,7 @@
 		justify-content: center;
 
 		@include from-medium {
-			margin-left: $grid-base-three;
+			margin-left: space(3);
 		}
 
 		svg {
@@ -54,7 +54,7 @@
 	.browser-list {
 		max-width: unset;
 		width: 100%;
-		margin-top: $grid-base-two;
+		margin-top: space(2);
 
 		@include from-medium {
 			display: flex;
@@ -64,22 +64,22 @@
 
 		& > div {
 			display: block;
-			margin-top: $grid-base-two;
+			margin-top: space(2);
 
 			@include from-medium {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
-				margin: $grid-base $grid-base-two 0;
+				margin: $grid-base space(2) 0;
 			}
 
 			img {
-				width: $grid-base-six;
-				margin-right: $grid-base-two;
+				width: space(6);
+				margin-right: space(2);
 
 				@include from-medium {
 					margin: 0;
-					margin-bottom: $grid-base-two;
+					margin-bottom: space(2);
 				}
 			}
 
@@ -122,24 +122,24 @@
 	&__button-wrapper {
 		display: flex;
 		justify-content: center;
-		margin-top: $grid-base-four;
+		margin-top: space(4);
 	}
 
 	.notifications {
 		position: fixed;
 		display: flex;
 		flex-direction: column;
-		width: calc(100% - #{$grid-base-four});
+		width: calc(100% - #{space(4)});
 		z-index: 500;
-		left: $grid-base-two;
-		right: $grid-base-two;
-		top: $grid-base-two;
+		left: space(2);
+		right: space(2);
+		top: space(2);
 
 		@include from-medium {
 			width: 300px;
 			left: auto;
-			right: $grid-base-three;
-			top: $grid-base-three;
+			right: space(3);
+			top: space(3);
 		}
 
 		& > :not(:first-child) {

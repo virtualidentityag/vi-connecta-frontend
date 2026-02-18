@@ -2,17 +2,17 @@
 	position: fixed;
 	display: flex;
 	flex-direction: column;
-	width: calc(100% - #{$grid-base-four});
+	width: calc(100% - #{space(4)});
 	z-index: 500;
-	left: $grid-base-two;
-	right: $grid-base-two;
-	top: $grid-base-two;
+	left: space(2);
+	right: space(2);
+	top: space(2);
 
 	@include from-medium {
 		width: 300px;
 		left: auto;
-		right: $grid-base-three;
-		top: $grid-base-three;
+		right: space(3);
+		top: space(3);
 	}
 
 	& > :not(:first-child) {

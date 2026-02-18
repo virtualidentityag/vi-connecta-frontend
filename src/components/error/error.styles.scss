@@ -1,10 +1,10 @@
 $illustrationSize: 280px;
 $icon-size: 170px;
 $content-width: calc(
-	(100vw - (#{$grid-base-twelve} * 3) - #{$grid-base-six}) / 2
+	(100vw - (#{space(12)} * 3) - #{$grid-base-six}) / 2
 );
 $content-width-medium: calc(
-	(100vw - (#{$grid-base-twelve} * 3) - #{$grid-base-six}) / 2
+	(100vw - (#{space(12)} * 3) - #{$grid-base-six}) / 2
 );
 $content-width-small: calc((100vw) / 2);
 $illustrationWrapperMaxSize: 650px;
@@ -20,18 +20,18 @@ $error-page-background: rgba($form-medium, 0.08) !default;
 		flex-basis: $header-height;
 		height: $header-height;
 		width: 100%;
-		padding: 0 $grid-base-three;
+		padding: 0 space(3);
 
 		&.mobile {
 			justify-content: flex-start;
-			padding: 0 $grid-base-two;
+			padding: 0 space(2);
 		}
 	}
 
 	&__claim {
 		margin: auto 0 auto auto;
 		display: none;
-		margin-right: $grid-base-seven;
+		margin-right: space(7);
 
 		@media (min-width: $fromLarge) {
 			display: block;
@@ -39,14 +39,14 @@ $error-page-background: rgba($form-medium, 0.08) !default;
 	}
 
 	&__main {
-		padding: 0 $grid-base-three $grid-base-three;
+		padding: 0 space(3) space(3);
 		display: flex;
 		flex-direction: column;
 		height: 100%;
 
 		@media (min-width: $fromLarge) {
 			flex-direction: row;
-			padding: $grid-base-four $grid-base-three;
+			padding: space(4) space(3);
 			justify-content: center;
 			align-items: center;
 		}
@@ -81,7 +81,7 @@ $error-page-background: rgba($form-medium, 0.08) !default;
 			max-width: $illustrationWrapperMaxSize;
 			max-height: $illustrationWrapperMaxSize;
 			border-radius: calc(#{$illustrationSize} / 2);
-			margin: $grid-base-three;
+			margin: space(3);
 
 			animation: fadeIn linear 0.5s;
 
@@ -109,7 +109,7 @@ $error-page-background: rgba($form-medium, 0.08) !default;
 			}
 
 			@media (min-width: $fromXLarge) {
-				margin: $grid-base-twelve;
+				margin: space(12);
 				width: $content-width;
 				height: $content-width;
 				border-radius: calc(#{$content-width} / 2);

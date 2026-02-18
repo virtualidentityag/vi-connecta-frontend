@@ -45,7 +45,7 @@
 
 	.button {
 		&__wrapper {
-			margin-top: $grid-base-two;
+			margin-top: space(2);
 			width: 100%;
 
 			@include from-small {
@@ -53,7 +53,7 @@
 			}
 
 			&:last-child {
-				padding-bottom: $grid-base-three;
+				padding-bottom: space(3);
 				text-align: end;
 
 				@include from-large {

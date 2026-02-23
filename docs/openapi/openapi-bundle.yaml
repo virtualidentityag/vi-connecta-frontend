@@ -1,0 +1,3223 @@
+openapi: 3.0.3
+info:
+  title: VI SaaS Backend API
+  description: |
+    Vollständige OpenAPI-Spezifikation des VI SaaS Backends, reverse-engineered
+    aus dem React-Frontend. Diese Dokumentation dient als "Living Contract"
+    zwischen Frontend und Backend.
+
+    ## Authentifizierung
+    - **Keycloak Bearer Token**: Für alle /service/* Endpoints
+    - **Rocket.Chat Token**: Für alle /api/v1/* Endpoints und einige Service-Endpoints
+
+    ## Services
+    UserService, MessageService, VideoService, LiveService, AgencyService,
+    ConsultingTypeService, AppointmentService, UploadService, TopicService,
+    TenantService, ToolsService, StatisticsService, LogService
+  version: 1.0.0
+  contact:
+    name: VI SaaS Team
+servers:
+  - url: '{apiUrl}'
+    description: Dynamische API-URL (konfiguriert via VITE_API_URL)
+    variables:
+      apiUrl:
+        default: https://api.vi-saas.example.com
+tags:
+  - name: Authentication
+  - name: Users
+  - name: Consultants
+  - name: Sessions
+  - name: Messages
+  - name: GroupChat
+  - name: VideoCall
+  - name: Appointments
+  - name: Agencies
+  - name: ConsultingTypes
+  - name: Topics
+  - name: Tools
+  - name: Settings
+  - name: TwoFactorAuth
+  - name: Anonymous
+  - name: Upload
+  - name: Statistics
+  - name: Logging
+  - name: RocketChat
+  - name: Tenant
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Keycloak Access Token (Bearer)
+    rcTokenAuth:
+      type: apiKey
+      in: header
+      name: X-Auth-Token
+      description: Rocket.Chat Auth Token
+    rcUserIdAuth:
+      type: apiKey
+      in: header
+      name: X-User-Id
+      description: Rocket.Chat User ID
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+      description: CSRF-Token
+  schemas:
+    AbsenceDTO:
+      type: object
+      required: [absent]
+      properties:
+        absent:
+          type: boolean
+          example: true
+        message:
+          type: string
+          nullable: true
+          example: "Ich bin abwesend vom...bis."
+    AgencyDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 153918
+        name:
+          type: string
+          example: "Alkohol-Beratung"
+        postcode:
+          type: string
+          example: "53113"
+        city:
+          type: string
+          example: "Bonn"
+        description:
+          type: string
+        teamAgency:
+          type: boolean
+        offline:
+          type: boolean
+        consultingType:
+          type: integer
+    UserDTO:
+      type: object
+      required: [username, postcode, agencyId, password, termsAccepted, consultingType]
+      properties:
+        username:
+          type: string
+          example: "max94"
+        postcode:
+          type: string
+          example: "79098"
+        agencyId:
+          type: integer
+          format: int64
+        password:
+          type: string
+          format: password
+        termsAccepted:
+          type: string
+        consultingType:
+          type: string
+        age:
+          type: string
+        state:
+          type: string
+    UserDataResponseDTO:
+      type: object
+      properties:
+        userId:
+          type: string
+        userName:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+          format: email
+        isAbsent:
+          type: boolean
+        isFormalLanguage:
+          type: boolean
+        absenceMessage:
+          type: string
+        isInTeamAgency:
+          type: boolean
+        agencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/AgencyDTO'
+        userRoles:
+          type: array
+          items:
+            type: string
+        grantedAuthorities:
+          type: array
+          items:
+            type: string
+        consultingTypes:
+          type: object
+          additionalProperties: true
+        hasAnonymousConversations:
+          type: boolean
+        displayName:
+          type: string
+        encourage2fa:
+          type: boolean
+        walkThroughEnabled:
+          type: boolean
+        languages:
+          type: array
+          items:
+            type: string
+    UpdateConsultantDTO:
+      type: object
+      required: [firstname, lastname, email, languages]
+      properties:
+        firstname:
+          type: string
+        lastname:
+          type: string
+        email:
+          type: string
+          format: email
+        languages:
+          type: array
+          items:
+            type: string
+    PatchConsultantDTO:
+      type: object
+      properties:
+        encourage2fa:
+          type: boolean
+        displayName:
+          type: string
+        walkThroughEnabled:
+          type: boolean
+    PasswordDTO:
+      type: object
+      required: [oldPassword, newPassword]
+      properties:
+        oldPassword:
+          type: string
+        newPassword:
+          type: string
+    DeleteUserAccountDTO:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+    NewRegistrationDto:
+      type: object
+      required: [postcode, agencyId, consultingType]
+      properties:
+        postcode:
+          type: string
+        agencyId:
+          type: integer
+          format: int64
+        consultingType:
+          type: string
+        consultantId:
+          type: string
+        topicIds:
+          type: array
+          items:
+            type: integer
+    NewRegistrationResponseDto:
+      type: object
+      properties:
+        sessionId:
+          type: integer
+          format: int64
+        status:
+          type: object
+    SessionDTO:
+      type: object
+      required: [id, agencyId, consultingType, status, registrationType]
+      properties:
+        id:
+          type: integer
+          format: int64
+        agencyId:
+          type: integer
+          format: int64
+        consultingType:
+          type: integer
+        status:
+          type: integer
+          description: "0=INITIAL, 1=NEW, 2=IN_PROGRESS, 3=DONE"
+        postcode:
+          type: string
+        groupId:
+          type: string
+          description: Rocket.Chat Raum-ID
+        feedbackGroupId:
+          type: string
+        askerRcId:
+          type: string
+        lastMessage:
+          type: string
+        messageDate:
+          type: integer
+          format: int64
+        messagesRead:
+          type: boolean
+        feedbackRead:
+          type: boolean
+        isTeamSession:
+          type: boolean
+        monitoring:
+          type: boolean
+        registrationType:
+          type: string
+          enum: [REGISTERED, ANONYMOUS]
+        createDate:
+          type: string
+          format: date-time
+        attachment:
+          $ref: '#/components/schemas/SessionAttachmentDTO'
+        videoCallMessageDTO:
+          $ref: '#/components/schemas/VideoCallMessageDTO'
+    SessionAttachmentDTO:
+      type: object
+      properties:
+        fileType:
+          type: string
+        imagePreview:
+          type: string
+        fileReceived:
+          type: boolean
+    ConsultantSessionResponseDTO:
+      type: object
+      properties:
+        session:
+          $ref: '#/components/schemas/SessionDTO'
+        chat:
+          $ref: '#/components/schemas/UserChatDTO'
+        user:
+          $ref: '#/components/schemas/SessionUserDTO'
+        consultant:
+          $ref: '#/components/schemas/SessionConsultantForConsultantDTO'
+        latestMessage:
+          type: string
+          format: date-time
+    ConsultantSessionListResponseDTO:
+      type: object
+      required: [sessions, offset, count, total]
+      properties:
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConsultantSessionResponseDTO'
+        offset:
+          type: integer
+        count:
+          type: integer
+        total:
+          type: integer
+    UserSessionResponseDTO:
+      type: object
+      properties:
+        session:
+          $ref: '#/components/schemas/SessionDTO'
+        chat:
+          $ref: '#/components/schemas/UserChatDTO'
+        agency:
+          $ref: '#/components/schemas/AgencyDTO'
+        consultant:
+          $ref: '#/components/schemas/SessionConsultantForUserDTO'
+        latestMessage:
+          type: string
+          format: date-time
+    UserSessionListResponseDTO:
+      type: object
+      properties:
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserSessionResponseDTO'
+    SessionUserDTO:
+      type: object
+      properties:
+        username:
+          type: string
+        sessionData:
+          type: string
+    SessionConsultantForConsultantDTO:
+      type: object
+      properties:
+        id:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+    SessionConsultantForUserDTO:
+      type: object
+      properties:
+        username:
+          type: string
+        isAbsent:
+          type: boolean
+        absenceMessage:
+          type: string
+    ChatDTO:
+      type: object
+      required: [topic, startDate, startTime, duration, repetitive]
+      properties:
+        topic:
+          type: string
+        startDate:
+          type: string
+          format: date
+        startTime:
+          type: string
+        duration:
+          type: integer
+        repetitive:
+          type: boolean
+        agencyId:
+          type: integer
+        hintMessage:
+          type: string
+    ChatInfoResponseDTO:
+      type: object
+      required: [id, groupId, active]
+      properties:
+        id:
+          type: integer
+          format: int64
+        groupId:
+          type: string
+        active:
+          type: boolean
+        bannedUsers:
+          type: array
+          items:
+            type: string
+    CreateChatResponseDTO:
+      type: object
+      required: [groupId]
+      properties:
+        groupId:
+          type: string
+    UpdateChatResponseDTO:
+      type: object
+      required: [groupId]
+      properties:
+        groupId:
+          type: string
+    UserChatDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        topic:
+          type: string
+        startDate:
+          type: string
+          format: date
+        startTime:
+          type: string
+        duration:
+          type: integer
+        repetitive:
+          type: boolean
+        active:
+          type: boolean
+        consultingType:
+          type: integer
+        lastMessage:
+          type: string
+        messageDate:
+          type: integer
+          format: int64
+        messagesRead:
+          type: boolean
+        groupId:
+          type: string
+        attachment:
+          $ref: '#/components/schemas/SessionAttachmentDTO'
+        subscribed:
+          type: boolean
+        moderators:
+          type: array
+          items:
+            type: string
+        startDateWithTime:
+          type: string
+          format: date-time
+    MessageDTO:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        sendNotification:
+          type: boolean
+        t:
+          type: string
+          description: "'e2e' wenn verschlüsselt"
+    MessageStreamDTO:
+      type: object
+      required: [messages, count, offset, total, success]
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/MessagesDTO'
+        count:
+          type: integer
+        offset:
+          type: integer
+        total:
+          type: integer
+        success:
+          type: boolean
+        cleaned:
+          type: string
+          nullable: true
+    MessagesDTO:
+      type: object
+      properties:
+        _id:
+          type: string
+        alias:
+          $ref: '#/components/schemas/AliasMessageDTO'
+        rid:
+          type: string
+        msg:
+          type: string
+        ts:
+          type: string
+          format: date-time
+        u:
+          $ref: '#/components/schemas/RcUserDTO'
+        unread:
+          type: boolean
+        mentions:
+          type: array
+          items:
+            type: string
+        channels:
+          type: array
+          items:
+            type: string
+        _updatedAt:
+          type: string
+          format: date-time
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/RcAttachmentDTO'
+        file:
+          $ref: '#/components/schemas/RcFileDTO'
+    AliasMessageDTO:
+      type: object
+      properties:
+        forwardMessageDTO:
+          $ref: '#/components/schemas/ForwardMessageDTO'
+        videoCallMessageDTO:
+          $ref: '#/components/schemas/VideoCallMessageDTO'
+        messageType:
+          type: string
+          enum: [FINISHED_CONVERSATION, FORWARD, FURTHER_STEPS, UPDATE_SESSION_DATA, VIDEOCALL, APPOINTMENT_SET]
+    ForwardMessageDTO:
+      type: object
+      required: [message, timestamp, username, rcUserId]
+      properties:
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        username:
+          type: string
+        rcUserId:
+          type: string
+    DraftMessageDTO:
+      type: object
+      properties:
+        message:
+          type: string
+        t:
+          type: string
+    RcUserDTO:
+      type: object
+      properties:
+        _id:
+          type: string
+        username:
+          type: string
+        name:
+          type: string
+    RcAttachmentDTO:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        title_link:
+          type: string
+        title_link_download:
+          type: boolean
+        image_url:
+          type: string
+        image_type:
+          type: string
+        image_size:
+          type: integer
+    RcFileDTO:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+    CreateVideoCallDTO:
+      type: object
+      required: [sessionId]
+      properties:
+        sessionId:
+          type: integer
+          format: int64
+        groupChatId:
+          type: integer
+          format: int64
+        initiatorDisplayName:
+          type: string
+    CreateVideoCallResponseDTO:
+      type: object
+      required: [moderatorVideoCallUrl]
+      properties:
+        moderatorVideoCallUrl:
+          type: string
+    RejectVideoCallDTO:
+      type: object
+      required: [rcGroupId, initiatorRcUserId, initiatorUsername]
+      properties:
+        rcGroupId:
+          type: string
+        initiatorRcUserId:
+          type: string
+        initiatorUsername:
+          type: string
+    VideoCallMessageDTO:
+      type: object
+      properties:
+        eventType:
+          type: string
+          enum: [IGNORED_CALL]
+        initiatorUserName:
+          type: string
+        initiatorRcUserId:
+          type: string
+    ConsultantResponseDTO:
+      type: object
+      properties:
+        consultantId:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        displayName:
+          type: string
+        username:
+          type: string
+    ConsultantStatisticsDTO:
+      type: object
+      properties:
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        numberOfAssignedSessions:
+          type: integer
+        numberOfSentMessages:
+          type: integer
+        numberOfSessionsWhereConsultantWasActive:
+          type: integer
+        videoCallDuration:
+          type: integer
+        numberOfAppointments:
+          type: integer
+    AnonymousRegistrationRequest:
+      type: object
+      required: [consultingType]
+      properties:
+        consultingType:
+          type: integer
+    AnonymousRegistrationResponse:
+      type: object
+      properties:
+        userName:
+          type: string
+        sessionId:
+          type: integer
+        accessToken:
+          type: string
+        expiresIn:
+          type: integer
+        refreshToken:
+          type: string
+        rcUserId:
+          type: string
+        rcToken:
+          type: string
+        rcGroupId:
+          type: string
+        refreshExpiresIn:
+          type: integer
+    AnonymousConversationAvailability:
+      type: object
+      properties:
+        numAvailableConsultants:
+          type: integer
+        status:
+          type: string
+    AppointmentDTO:
+      type: object
+      properties:
+        id:
+          type: string
+        datetime:
+          type: string
+          format: date-time
+        description:
+          type: string
+        status:
+          type: string
+          enum: [CREATED, STARTED, PAUSED, FINISHED]
+    KeycloakTokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        expires_in:
+          type: integer
+        refresh_expires_in:
+          type: integer
+        refresh_token:
+          type: string
+        token_type:
+          type: string
+        session_state:
+          type: string
+        scope:
+          type: string
+    TwoFactorAuthAppDTO:
+      type: object
+      required: [secret, otp]
+      properties:
+        secret:
+          type: string
+        otp:
+          type: string
+    TwoFactorAuthEmailDTO:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+    LiveEventMessage:
+      type: object
+      required: [eventType, userIds]
+      properties:
+        eventType:
+          type: string
+          enum: [anonymousEnquiryAccepted, anonymousConversationFinished, directMessage, newAnonymousEnquiry, videoCallRequest, videoCallDeny]
+        userIds:
+          type: array
+          items:
+            type: string
+        eventContent:
+          type: object
+    ErrorLogRequest:
+      type: object
+      properties:
+        request:
+          type: object
+          properties:
+            correlationId:
+              type: string
+              format: uuid
+            timestamp:
+              type: string
+              format: date-time
+        serviceName:
+          type: string
+        error:
+          type: object
+          properties:
+            message:
+              type: string
+            stack:
+              type: string
+            name:
+              type: string
+            level:
+              type: string
+              enum: [FATAL, ERROR, WARN, INFO, DEBUG, TRACE]
+            url:
+              type: string
+        info:
+          type: object
+          additionalProperties: true
+    MessagePatchDTO:
+      type: object
+      properties:
+        toConsultantId:
+          type: string
+        status:
+          type: string
+    CalDavCredentials:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    BookingEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        description:
+          type: string
+        uid:
+          type: string
+        status:
+          type: string
+    ConsultingTypeBasic:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        titles:
+          type: object
+          properties:
+            default:
+              type: string
+            short:
+              type: string
+            long:
+              type: string
+            welcome:
+              type: string
+            registrationDropdown:
+              type: string
+    ConsultingTypeFull:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        titles:
+          type: object
+        registration:
+          type: object
+        groupChat:
+          type: object
+        welcomeMessage:
+          type: object
+        monitoring:
+          type: object
+        isAnonymousConversationAllowed:
+          type: boolean
+        voluntaryComponents:
+          type: array
+          items:
+            type: object
+    AgencyLanguagesResponse:
+      type: object
+      properties:
+        languages:
+          type: array
+          items:
+            type: string
+paths:
+  # ═══════ Authentication ═══════
+  /auth/realms/online-beratung/protocol/openid-connect/token:
+    post:
+      tags: [Authentication]
+      operationId: getKeycloakAccessToken
+      summary: Keycloak Login / Token abrufen
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [username, password, client_id, grant_type]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                otp:
+                  type: string
+                  description: Einmalpasswort für 2FA (optional)
+                client_id:
+                  type: string
+                  default: "app"
+                grant_type:
+                  type: string
+                  default: "password"
+      responses:
+        '200':
+          description: Erfolgreich authentifiziert
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeycloakTokenResponse'
+        '400':
+          description: Ungültige Anfrage
+        '401':
+          description: Ungültige Anmeldedaten
+
+  /auth/realms/online-beratung/protocol/openid-connect/logout:
+    post:
+      tags: [Authentication]
+      operationId: keycloakLogout
+      summary: Keycloak Logout
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [client_id, grant_type, refresh_token]
+              properties:
+                client_id:
+                  type: string
+                  default: "app"
+                grant_type:
+                  type: string
+                  default: "refresh_token"
+                refresh_token:
+                  type: string
+      responses:
+        '200':
+          description: Erfolgreich abgemeldet
+        '400':
+          description: Ungültige Anfrage
+
+  /api/v1/login:
+    post:
+      tags: [Authentication]
+      operationId: rocketchatLogin
+      summary: Rocket.Chat Login (LDAP)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ldap, username, ldapPass, ldapOptions]
+              properties:
+                ldap:
+                  type: boolean
+                  default: true
+                username:
+                  type: string
+                ldapPass:
+                  type: string
+                ldapOptions:
+                  type: object
+      responses:
+        '200':
+          description: Erfolgreich authentifiziert
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      userId:
+                        type: string
+                      authToken:
+                        type: string
+        '401':
+          description: Ungültige Anmeldedaten
+
+  /api/v1/logout:
+    post:
+      tags: [Authentication]
+      operationId: rocketchatLogout
+      summary: Rocket.Chat Logout
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      responses:
+        '200':
+          description: Erfolgreich abgemeldet
+
+  # ═══════ Users ═══════
+  /service/users/data:
+    get:
+      tags: [Users]
+      operationId: getUserData
+      summary: Benutzerdaten abrufen
+      responses:
+        '200':
+          description: Benutzerdaten
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDataResponseDTO'
+        '401':
+          description: Nicht authentifiziert
+        '500':
+          description: Interner Serverfehler
+    put:
+      tags: [Consultants]
+      operationId: putConsultantData
+      summary: Beraterdaten aktualisieren (vollständig)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateConsultantDTO'
+      responses:
+        '200':
+          description: Erfolgreich aktualisiert
+        '409':
+          description: Konflikt
+        '500':
+          description: Interner Serverfehler
+    patch:
+      tags: [Consultants]
+      operationId: patchConsultantData
+      summary: Beraterdaten teilweise aktualisieren
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchConsultantDTO'
+      responses:
+        '200':
+          description: Erfolgreich aktualisiert
+        '400':
+          description: Ungültige Anfrage
+        '500':
+          description: Interner Serverfehler
+
+  /service/users/email:
+    put:
+      tags: [Users]
+      operationId: putEmail
+      summary: E-Mail-Adresse aktualisieren
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: E-Mail aktualisiert
+        '409':
+          description: E-Mail bereits vergeben
+    delete:
+      tags: [Users]
+      operationId: deleteEmail
+      summary: E-Mail-Adresse löschen
+      responses:
+        '200':
+          description: E-Mail gelöscht
+
+  /service/users/password/change:
+    put:
+      tags: [Users]
+      operationId: updatePassword
+      summary: Passwort ändern
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordDTO'
+      responses:
+        '200':
+          description: Passwort geändert
+        '400':
+          description: Altes Passwort falsch
+
+  /service/users/account:
+    delete:
+      tags: [Users]
+      operationId: deleteAskerAccount
+      summary: Ratsuchenden-Account löschen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteUserAccountDTO'
+      responses:
+        '200':
+          description: Account zur Löschung markiert
+        '400':
+          description: Ungültiges Passwort
+
+  /service/users/chat/e2e:
+    put:
+      tags: [Users]
+      operationId: updateUserE2EKeys
+      summary: E2E-Keys aktualisieren
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [publicKey]
+              properties:
+                publicKey:
+                  type: string
+      responses:
+        '200':
+          description: Keys aktualisiert
+        '500':
+          description: Interner Serverfehler
+
+  /service/users/2fa:
+    delete:
+      tags: [TwoFactorAuth]
+      operationId: deleteTwoFactorAuth
+      summary: 2FA deaktivieren
+      responses:
+        '200':
+          description: 2FA deaktiviert
+
+  /service/users/2fa/app:
+    put:
+      tags: [TwoFactorAuth]
+      operationId: putTwoFactorAuthApp
+      summary: 2FA per App aktivieren
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TwoFactorAuthAppDTO'
+      responses:
+        '200':
+          description: 2FA aktiviert
+        '400':
+          description: Ungültiger OTP-Code
+
+  /service/users/2fa/email:
+    put:
+      tags: [TwoFactorAuth]
+      operationId: putTwoFactorAuthEmail
+      summary: 2FA per E-Mail aktivieren
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TwoFactorAuthEmailDTO'
+      responses:
+        '200':
+          description: Validierungscode gesendet
+        '400':
+          description: Ungültige E-Mail
+        '412':
+          description: Vorbedingung nicht erfüllt
+
+  /service/users/2fa/email/validate/{code}:
+    post:
+      tags: [TwoFactorAuth]
+      operationId: postTwoFactorAuthEmailValidate
+      summary: 2FA E-Mail-Code validieren
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Code validiert
+        '400':
+          description: Ungültiger Code
+
+  /service/users/askers/new:
+    post:
+      tags: [Users]
+      operationId: registerUser
+      summary: Neuen Ratsuchenden registrieren
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDTO'
+      responses:
+        '201':
+          description: Erfolgreich registriert
+        '409':
+          description: Benutzername/E-Mail vergeben
+          headers:
+            X-Reason:
+              schema:
+                type: string
+                enum: [EMAIL_NOT_AVAILABLE, USERNAME_NOT_AVAILABLE]
+
+  /service/users/askers/consultingType/new:
+    post:
+      tags: [Users]
+      operationId: registerNewConsultingType
+      summary: Für neuen Beratungstyp registrieren
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewRegistrationDto'
+      responses:
+        '201':
+          description: Erfolgreich registriert
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewRegistrationResponseDto'
+        '409':
+          description: Bereits registriert
+
+  /service/users/consultants/absences:
+    put:
+      tags: [Consultants]
+      operationId: setAbsence
+      summary: Abwesenheit setzen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AbsenceDTO'
+      responses:
+        '200':
+          description: Abwesenheit gesetzt
+
+  /service/users/consultants/languages:
+    get:
+      tags: [Consultants]
+      operationId: getAgencyLanguages
+      summary: Sprachen einer Beratungsstelle
+      parameters:
+        - name: agencyId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Sprachliste
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgencyLanguagesResponse'
+
+  /service/users/consultants:
+    get:
+      tags: [Consultants]
+      operationId: getAgencyConsultantList
+      summary: Beraterliste einer Agency
+      parameters:
+        - name: agencyId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Beraterliste
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConsultantResponseDTO'
+        '204':
+          description: Keine Berater gefunden
+
+  /service/users/consultants/{consultantId}:
+    get:
+      tags: [Consultants]
+      operationId: getConsultant
+      summary: Einzelnen Berater abrufen
+      parameters:
+        - name: consultantId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Beraterdaten
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantResponseDTO'
+
+  /service/users/consultants/sessions/{sessionId}:
+    get:
+      tags: [Consultants]
+      operationId: getUserDataBySessionId
+      summary: Session-Daten (Berater-Sicht)
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Session-Daten
+        '404':
+          description: Session nicht gefunden
+
+  /service/users/{rcUserId}/chat/{chatId}/ban:
+    post:
+      tags: [GroupChat]
+      operationId: postBanUser
+      summary: Benutzer aus Chat bannen
+      parameters:
+        - name: rcUserId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Benutzer gebannt
+
+  # ═══════ Sessions ═══════
+  /service/users/sessions/askers:
+    get:
+      tags: [Sessions]
+      operationId: getAskerSessionList
+      summary: Sessions des Ratsuchenden
+      responses:
+        '200':
+          description: Session-Liste
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSessionListResponseDTO'
+        '204':
+          description: Keine Sessions
+
+  /service/users/sessions/consultants:
+    get:
+      tags: [Sessions]
+      operationId: getConsultantSessionList
+      summary: Berater-Sessions
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: integer
+            default: 2
+        - name: offset
+          in: query
+          required: true
+          schema:
+            type: integer
+            default: 0
+        - name: count
+          in: query
+          required: true
+          schema:
+            type: integer
+            default: 15
+        - name: filter
+          in: query
+          schema:
+            type: string
+            enum: [all, feedback]
+            default: all
+      responses:
+        '200':
+          description: Session-Liste
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantSessionListResponseDTO'
+        '204':
+          description: Keine Sessions
+
+  /service/users/sessions/teams:
+    get:
+      tags: [Sessions]
+      operationId: getTeamSessionList
+      summary: Team-Sessions
+      parameters:
+        - name: offset
+          in: query
+          required: true
+          schema:
+            type: integer
+            default: 0
+        - name: count
+          in: query
+          required: true
+          schema:
+            type: integer
+            default: 15
+        - name: filter
+          in: query
+          schema:
+            type: string
+            default: all
+      responses:
+        '200':
+          description: Team-Session-Liste
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantSessionListResponseDTO'
+
+  /service/users/sessions/room:
+    get:
+      tags: [Sessions]
+      operationId: getSessionRoomsByGroupIds
+      summary: Session-Räume nach Gruppen-IDs
+      parameters:
+        - name: rcGroupIds
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Kommagetrennte RC-Gruppen-IDs
+      responses:
+        '200':
+          description: Session-Raum-Daten
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ConsultantSessionResponseDTO'
+
+  /service/users/sessions/room/{sessionId}:
+    get:
+      tags: [Sessions]
+      operationId: getSessionRoomBySessionId
+      summary: Session-Raum nach Session-ID
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Session-Raum-Daten
+
+  /service/users/sessions/{sessionId}/consultant/{consultantId}:
+    put:
+      tags: [Sessions]
+      operationId: sessionAssign
+      summary: Session zuweisen
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: consultantId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Zugewiesen
+        '409':
+          description: Bereits zugewiesen
+    delete:
+      tags: [Sessions]
+      operationId: deleteUserFromRoom
+      summary: Berater aus Session entfernen
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: consultantId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Entfernt
+
+  /service/users/sessions/new/{sessionId}:
+    put:
+      tags: [Sessions]
+      operationId: acceptEnquiry
+      summary: Erstanfrage annehmen
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Angenommen
+        '409':
+          description: Bereits angenommen
+
+  /service/users/sessions/{sessionId}/archive:
+    put:
+      tags: [Sessions]
+      operationId: archiveSession
+      summary: Session archivieren
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Archiviert
+
+  /service/users/sessions/{sessionId}/dearchive:
+    put:
+      tags: [Sessions]
+      operationId: dearchiveSession
+      summary: Session dearchivieren
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Dearchiviert
+
+  /service/users/sessions/{sessionId}:
+    delete:
+      tags: [Sessions]
+      operationId: deleteSession
+      summary: Session löschen
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Gelöscht
+
+  /service/users/sessions/{sessionId}/enquiry/new:
+    post:
+      tags: [Sessions]
+      operationId: sendEnquiry
+      summary: Erstanfrage senden
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                t:
+                  type: string
+                sendNotification:
+                  type: boolean
+                language:
+                  type: string
+      responses:
+        '201':
+          description: Gesendet
+        '409':
+          description: Bereits gesendet
+
+  /service/users/chat/room:
+    get:
+      tags: [Sessions]
+      operationId: getChatRoom
+      summary: Chat-Raum abrufen
+      responses:
+        '200':
+          description: Chat-Raum-Daten
+
+  /service/users/chat/room/{chatId}:
+    get:
+      tags: [Sessions]
+      operationId: getChatRoomById
+      summary: Chat-Raum nach ID
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Chat-Raum-Daten
+
+  # ═══════ Conversation Views ═══════
+  /service/conversations/consultants/enquiries/anonymous:
+    get:
+      tags: [Sessions]
+      operationId: getAnonymousEnquiries
+      summary: Anonyme Erstanfragen
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 15
+        - name: filter
+          in: query
+          schema:
+            type: string
+            default: all
+      responses:
+        '200':
+          description: Anonyme Erstanfragen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantSessionListResponseDTO'
+
+  /service/conversations/consultants/enquiries/registered:
+    get:
+      tags: [Sessions]
+      operationId: getRegisteredEnquiries
+      summary: Registrierte Erstanfragen
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 15
+        - name: filter
+          in: query
+          schema:
+            type: string
+            default: all
+      responses:
+        '200':
+          description: Registrierte Erstanfragen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantSessionListResponseDTO'
+
+  /service/conversations/consultants/mymessages:
+    get:
+      tags: [Sessions]
+      operationId: getMyMessages
+      summary: Eigene Nachrichten-Sessions
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 15
+      responses:
+        '200':
+          description: Sessions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantSessionListResponseDTO'
+
+  /service/conversations/consultants/teamsessions:
+    get:
+      tags: [Sessions]
+      operationId: getTeamSessions
+      summary: Team-Sessions (Conversations)
+      parameters:
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 15
+      responses:
+        '200':
+          description: Team-Sessions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantSessionListResponseDTO'
+  # ═══════ Anonymous ═══════
+  /service/conversations/askers/anonymous/new:
+    post:
+      tags: [Anonymous]
+      operationId: postAnonymousRegistration
+      summary: Anonyme Beratung starten
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnonymousRegistrationRequest'
+      responses:
+        '201':
+          description: Anonyme Session erstellt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnonymousRegistrationResponse'
+
+  /service/conversations/askers/anonymous/{sessionId}/accept:
+    put:
+      tags: [Anonymous]
+      operationId: acceptAnonymousEnquiry
+      summary: Anonyme Anfrage annehmen
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Angenommen
+
+  /service/conversations/anonymous/{sessionId}:
+    get:
+      tags: [Anonymous]
+      operationId: getAnonymousConversationAvailability
+      summary: Verfügbarkeit prüfen
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Verfügbarkeitsstatus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnonymousConversationAvailability'
+
+  /service/conversations/anonymous/{sessionId}/finish:
+    put:
+      tags: [Anonymous]
+      operationId: finishAnonymousConversation
+      summary: Anonyme Konversation beenden
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Beendet
+
+  # ═══════ Messages ═══════
+  /service/messages:
+    get:
+      tags: [Messages]
+      operationId: getMessages
+      summary: Nachrichten abrufen
+      parameters:
+        - name: rcGroupId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Nachrichten-Stream
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageStreamDTO'
+        '204':
+          description: Keine Nachrichten
+
+  /service/messages/new:
+    post:
+      tags: [Messages]
+      operationId: sendMessage
+      summary: Nachricht senden
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcGroupId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageDTO'
+      responses:
+        '201':
+          description: Nachricht gesendet
+
+  /service/messages/feedback/new:
+    post:
+      tags: [Messages]
+      operationId: sendFeedbackMessage
+      summary: Feedback-Nachricht senden
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcFeedbackGroupId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageDTO'
+      responses:
+        '201':
+          description: Feedback gesendet
+
+  /service/messages/forward:
+    post:
+      tags: [Messages]
+      operationId: forwardMessage
+      summary: Nachricht weiterleiten
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcGroupId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForwardMessageDTO'
+      responses:
+        '201':
+          description: Weitergeleitet
+
+  /service/messages/aliasonly/new:
+    post:
+      tags: [Messages]
+      operationId: sendAliasMessage
+      summary: System-/Alias-Nachricht senden
+      parameters:
+        - name: rcGroupId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [messageType]
+              properties:
+                messageType:
+                  type: string
+                  enum: [FURTHER_STEPS, UPDATE_SESSION_DATA, FORWARD, VIDEOCALL, FINISHED_CONVERSATION]
+                args:
+                  type: object
+      responses:
+        '201':
+          description: Alias-Nachricht gesendet
+
+  /service/messages/aliasWithContent/new:
+    post:
+      tags: [Messages]
+      operationId: sendAliasMessageWithContent
+      summary: Alias-Nachricht mit Inhalt (z.B. Termin)
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                messageType:
+                  type: string
+                content:
+                  type: object
+      responses:
+        '201':
+          description: Nachricht gesendet
+
+  /service/messages/draft:
+    get:
+      tags: [Messages]
+      operationId: getDraftMessage
+      summary: Entwurf abrufen
+      parameters:
+        - name: rcGroupId
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Entwurf
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftMessageDTO'
+        '204':
+          description: Kein Entwurf
+    post:
+      tags: [Messages]
+      operationId: saveDraftMessage
+      summary: Entwurf speichern
+      parameters:
+        - name: rcGroupId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                t:
+                  type: string
+      responses:
+        '201':
+          description: Entwurf gespeichert
+
+  /service/messages/{messageId}:
+    patch:
+      tags: [Messages]
+      operationId: patchMessage
+      summary: Nachricht aktualisieren (Reassign)
+      parameters:
+        - name: messageId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessagePatchDTO'
+      responses:
+        '200':
+          description: Aktualisiert
+    delete:
+      tags: [Messages]
+      operationId: deleteMessage
+      summary: Nachricht löschen
+      parameters:
+        - name: messageId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Gelöscht
+
+  # ═══════ GroupChat ═══════
+  /service/users/chat:
+    post:
+      tags: [GroupChat]
+      operationId: createGroupChat
+      summary: Gruppenchat erstellen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatDTO'
+      responses:
+        '201':
+          description: Erstellt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateChatResponseDTO'
+        '409':
+          description: Konflikt
+
+  /service/users/chat/{chatId}:
+    get:
+      tags: [GroupChat]
+      operationId: getGroupChatInfo
+      summary: Gruppenchat-Info
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Chat-Info
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatInfoResponseDTO'
+    put:
+      tags: [GroupChat]
+      operationId: updateGroupChat
+      summary: Gruppenchat aktualisieren
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatDTO'
+      responses:
+        '200':
+          description: Aktualisiert
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateChatResponseDTO'
+
+  /service/users/chat/{chatId}/join:
+    put:
+      tags: [GroupChat]
+      operationId: joinGroupChat
+      summary: Gruppenchat beitreten
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Beigetreten
+
+  /service/users/chat/{chatId}/start:
+    put:
+      tags: [GroupChat]
+      operationId: startGroupChat
+      summary: Gruppenchat starten
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Gestartet
+
+  /service/users/chat/{chatId}/stop:
+    put:
+      tags: [GroupChat]
+      operationId: stopGroupChat
+      summary: Gruppenchat stoppen
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Gestoppt
+
+  /service/users/chat/{chatId}/leave:
+    put:
+      tags: [GroupChat]
+      operationId: leaveGroupChat
+      summary: Gruppenchat verlassen
+      parameters:
+        - name: chatId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Verlassen
+
+  # ═══════ VideoCall ═══════
+  /service/videocalls/new:
+    post:
+      tags: [VideoCall]
+      operationId: startVideoCall
+      summary: Videoanruf starten
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVideoCallDTO'
+      responses:
+        '201':
+          description: Gestartet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateVideoCallResponseDTO'
+
+  /service/videocalls/reject:
+    post:
+      tags: [VideoCall]
+      operationId: rejectVideoCall
+      summary: Videoanruf ablehnen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectVideoCallDTO'
+      responses:
+        '200':
+          description: Abgelehnt
+
+  /service/videocalls/join/{roomId}:
+    post:
+      tags: [VideoCall]
+      operationId: joinVideoCall
+      summary: Videoanruf beitreten
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Beigetreten
+
+  /service/videocalls/{appointmentId}/jwt:
+    get:
+      tags: [VideoCall]
+      operationId: getVideoCallJwt
+      summary: Video-JWT abrufen
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: JWT-Token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jwt:
+                    type: string
+
+  # ═══════ Appointments ═══════
+  /service/appointments:
+    get:
+      tags: [Appointments]
+      operationId: getAppointments
+      summary: Alle Termine abrufen
+      responses:
+        '200':
+          description: Termin-Liste
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppointmentDTO'
+    post:
+      tags: [Appointments]
+      operationId: postAppointment
+      summary: Neuen Termin erstellen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentDTO'
+      responses:
+        '201':
+          description: Erstellt
+
+  /service/appointments/{appointmentId}:
+    get:
+      tags: [Appointments]
+      operationId: getAppointment
+      summary: Termin abrufen
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Termin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentDTO'
+    put:
+      tags: [Appointments]
+      operationId: putAppointment
+      summary: Termin aktualisieren
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentDTO'
+      responses:
+        '200':
+          description: Aktualisiert
+    delete:
+      tags: [Appointments]
+      operationId: deleteAppointment
+      summary: Termin löschen
+      parameters:
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Gelöscht
+
+  /service/appointments/sessions/{sessionId}/enquiry/new:
+    post:
+      tags: [Appointments]
+      operationId: appointmentServiceSet
+      summary: Termin-Nachricht an Session
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Gesendet
+
+  /service/appointservice/caldav:
+    post:
+      tags: [Appointments]
+      operationId: updatePasswordAppointments
+      summary: CalDAV-Zugangsdaten setzen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalDavCredentials'
+      responses:
+        '200':
+          description: Aktualisiert
+        '400':
+          description: Ungültig
+
+  /service/appointservice/caldav/hasAccount:
+    get:
+      tags: [Appointments]
+      operationId: hasCalDavAccount
+      summary: CalDAV-Account prüfen
+      responses:
+        '200':
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hasAccount:
+                    type: boolean
+
+  /service/appointservice/agencies/{agencyId}/initialMeetingSlug:
+    get:
+      tags: [Appointments]
+      operationId: getTeamAppointmentLink
+      summary: Team-Meeting-Link
+      parameters:
+        - name: agencyId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Meeting-Slug
+
+  /service/appointservice/consultants/{userId}/meetingSlug:
+    get:
+      tags: [Appointments]
+      operationId: getCounselorAppointmentLink
+      summary: Berater-Meeting-Link
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Meeting-Slug
+
+  /service/appointservice/consultants/token:
+    get:
+      tags: [Appointments]
+      operationId: getCounselorToken
+      summary: Cal.com Token
+      responses:
+        '200':
+          description: Token
+
+  /service/appointservice/askers/{userId}/bookings:
+    get:
+      tags: [Appointments]
+      operationId: getAskerBookings
+      summary: Buchungen eines Ratsuchenden
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Buchungsliste
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingEvent'
+
+  /service/appointservice/consultants/{userId}/bookings:
+    get:
+      tags: [Appointments]
+      operationId: getConsultantBookings
+      summary: Buchungen eines Beraters
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [upcoming, past, cancelled]
+      responses:
+        '200':
+          description: Buchungsliste
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingEvent'
+  # ═══════ Agencies ═══════
+  /service/agencies:
+    get:
+      tags: [Agencies]
+      operationId: getAgencies
+      summary: Beratungsstellen suchen
+      security: []
+      parameters:
+        - name: postcode
+          in: query
+          schema:
+            type: string
+        - name: consultingType
+          in: query
+          schema:
+            type: integer
+        - name: topicId
+          in: query
+          schema:
+            type: integer
+        - name: age
+          in: query
+          schema:
+            type: integer
+        - name: gender
+          in: query
+          schema:
+            type: string
+        - name: counsellingRelation
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Beratungsstellen
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AgencyDTO'
+        '204':
+          description: Keine gefunden
+
+  /service/agencies/{agencyId}:
+    get:
+      tags: [Agencies]
+      operationId: getAgencyById
+      summary: Beratungsstelle nach ID
+      parameters:
+        - name: agencyId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Beratungsstelle
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgencyDTO'
+
+  # ═══════ ConsultingTypes ═══════
+  /service/consultingtypes/basic:
+    get:
+      tags: [ConsultingTypes]
+      operationId: getConsultingTypes
+      summary: Alle Beratungstypen (Basis)
+      security: []
+      responses:
+        '200':
+          description: Beratungstypen
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConsultingTypeBasic'
+
+  /service/consultingtypes/{consultingTypeId}/full:
+    get:
+      tags: [ConsultingTypes]
+      operationId: getConsultingTypeById
+      summary: Beratungstyp nach ID (vollständig)
+      parameters:
+        - name: consultingTypeId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Beratungstyp
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultingTypeFull'
+
+  /service/consultingtypes/byslug/{slug}/full:
+    get:
+      tags: [ConsultingTypes]
+      operationId: getConsultingTypeBySlug
+      summary: Beratungstyp nach Slug (vollständig)
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Beratungstyp
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultingTypeFull'
+
+  # ═══════ Topics ═══════
+  /service/topic/public:
+    get:
+      tags: [Topics]
+      operationId: getTopicsData
+      summary: Öffentliche Themen
+      parameters:
+        - name: rcToken
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: rcUserId
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Themenliste
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    status:
+                      type: string
+        '204':
+          description: Keine Themen
+
+  # ═══════ Tools (Budibase) ═══════
+  /service/counselingtoolsservice/tools/{userId}:
+    get:
+      tags: [Tools]
+      operationId: getTools
+      summary: Budibase-Tools abrufen
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Tool-Liste
+    put:
+      tags: [Tools]
+      operationId: putTools
+      summary: Tools aktualisieren
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+      responses:
+        '200':
+          description: Aktualisiert
+
+  # ═══════ Statistics ═══════
+  /service/statistics/consultant:
+    get:
+      tags: [Statistics]
+      operationId: getConsultantStatistics
+      summary: Berater-Statistiken
+      parameters:
+        - name: startDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Statistiken
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultantStatisticsDTO'
+
+  # ═══════ Settings ═══════
+  /service/settings:
+    get:
+      tags: [Settings]
+      operationId: getServiceSettings
+      summary: Backend-Einstellungen
+      security: []
+      responses:
+        '200':
+          description: Einstellungen
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+
+  /p/api/settings:
+    get:
+      tags: [Settings]
+      operationId: getFrontendSettings
+      summary: Frontend-Einstellungen
+      security: []
+      responses:
+        '200':
+          description: Frontend-Konfiguration
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+
+  # ═══════ Tenant ═══════
+  /service/tenant/public:
+    get:
+      tags: [Tenant]
+      operationId: getTenantTheming
+      summary: Mandanten-Theming
+      security: []
+      responses:
+        '200':
+          description: Theming-Daten
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  theming:
+                    type: object
+                    additionalProperties: true
+
+  # ═══════ Upload ═══════
+  /service/uploads/new/{rcGroupId}:
+    post:
+      tags: [Upload]
+      operationId: uploadAttachment
+      summary: Dateianhang hochladen
+      parameters:
+        - name: rcGroupId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, sendNotification]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                sendNotification:
+                  type: string
+                t:
+                  type: string
+                  enum: ["e2e"]
+                fileHeader:
+                  type: string
+      responses:
+        '201':
+          description: Hochgeladen
+
+  /service/uploads/feedback/new/{rcGroupId}:
+    post:
+      tags: [Upload]
+      operationId: uploadFeedbackAttachment
+      summary: Feedback-Anhang hochladen
+      parameters:
+        - name: rcGroupId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, sendNotification]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                sendNotification:
+                  type: string
+                t:
+                  type: string
+                fileHeader:
+                  type: string
+      responses:
+        '201':
+          description: Hochgeladen
+
+  # ═══════ Logging ═══════
+  /service/logstash:
+    post:
+      tags: [Logging]
+      operationId: postError
+      summary: Frontend-Fehler loggen
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorLogRequest'
+      responses:
+        '200':
+          description: Geloggt
+
+  # ═══════ Live Service ═══════
+  /service/live:
+    get:
+      tags: [Settings]
+      operationId: getLiveServiceInfo
+      summary: Live-Service (WebSocket) Info
+      description: |
+        Events: anonymousEnquiryAccepted, anonymousConversationFinished,
+        directMessage, newAnonymousEnquiry, videoCallRequest, videoCallDeny
+      responses:
+        '200':
+          description: Live-Service Status
+
+  # ═══════ Rocket.Chat E2E ═══════
+  /api/v1/e2e.fetchMyKeys:
+    get:
+      tags: [RocketChat]
+      operationId: rcFetchMyKeys
+      summary: Eigene E2E-Schlüssel
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      responses:
+        '200':
+          description: E2E-Schlüssel
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  public_key:
+                    type: string
+                  private_key:
+                    type: string
+
+  /api/v1/e2e.getUsersOfRoomWithoutKey:
+    get:
+      tags: [RocketChat]
+      operationId: rcGetUsersOfRoomWithoutKey
+      summary: Benutzer ohne E2E-Key
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: rid
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Benutzerliste
+
+  /api/v1/e2e.setRoomKeyID:
+    post:
+      tags: [RocketChat]
+      operationId: rcSetRoomKeyID
+      summary: E2E Room-Key-ID setzen
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rid, keyID]
+              properties:
+                rid:
+                  type: string
+                keyID:
+                  type: string
+      responses:
+        '200':
+          description: Gesetzt
+
+  /api/v1/e2e.setUserPublicAndPrivateKeys:
+    post:
+      tags: [RocketChat]
+      operationId: rcSetUserKeys
+      summary: E2E Public/Private Keys setzen
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [public_key, private_key]
+              properties:
+                public_key:
+                  type: string
+                private_key:
+                  type: string
+      responses:
+        '200':
+          description: Gesetzt
+
+  /api/v1/e2e.updateGroupKey:
+    post:
+      tags: [RocketChat]
+      operationId: rcUpdateGroupKey
+      summary: E2E Gruppen-Schlüssel aktualisieren
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [uid, rid, key]
+              properties:
+                uid:
+                  type: string
+                rid:
+                  type: string
+                key:
+                  type: string
+      responses:
+        '200':
+          description: Aktualisiert
+
+  # ═══════ Rocket.Chat Groups/Rooms ═══════
+  /api/v1/groups.members:
+    get:
+      tags: [RocketChat]
+      operationId: rcGetGroupMembers
+      summary: Gruppen-Mitglieder
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: roomId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: Mitglieder
+
+  /api/v1/rooms.get:
+    get:
+      tags: [RocketChat]
+      operationId: rcRoomsGet
+      summary: Alle Räume
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      responses:
+        '200':
+          description: Raum-Liste
+
+  /api/v1/rooms.info:
+    get:
+      tags: [RocketChat]
+      operationId: rcRoomsInfo
+      summary: Raum-Info
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: roomId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Raum-Informationen
+
+  /api/v1/settings.public:
+    get:
+      tags: [RocketChat]
+      operationId: rcSettingsPublic
+      summary: Öffentliche RC-Einstellungen
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: query
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Settings
+
+  # ═══════ Rocket.Chat Subscriptions ═══════
+  /api/v1/subscriptions.get:
+    get:
+      tags: [RocketChat]
+      operationId: rcSubscriptionsGet
+      summary: Alle Abonnements
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      responses:
+        '200':
+          description: Abonnements
+
+  /api/v1/subscriptions.getOne:
+    get:
+      tags: [RocketChat]
+      operationId: rcSubscriptionsGetOne
+      summary: Einzelnes Abonnement
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: roomId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Abonnement
+
+  /api/v1/subscriptions.read:
+    post:
+      tags: [RocketChat]
+      operationId: rcSubscriptionsRead
+      summary: Als gelesen markieren
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rid]
+              properties:
+                rid:
+                  type: string
+      responses:
+        '200':
+          description: Gelesen
+
+  # ═══════ Rocket.Chat Users ═══════
+  /api/v1/users.getStatus:
+    get:
+      tags: [RocketChat]
+      operationId: rcUsersGetStatus
+      summary: Benutzer-Status
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [online, away, busy, offline]
+
+  /api/v1/users.info:
+    get:
+      tags: [RocketChat]
+      operationId: rcUsersInfo
+      summary: Benutzer-Info
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Benutzer-Informationen
+
+  /api/v1/users.resetE2EKey:
+    post:
+      tags: [RocketChat]
+      operationId: rcResetE2EKey
+      summary: E2E-Schlüssel zurücksetzen
+      security:
+        - rcTokenAuth: []
+          rcUserIdAuth: []
+      responses:
+        '200':
+          description: Zurückgesetzt

@@ -1,0 +1,90 @@
+uploads-new:
+  post:
+    tags: [Upload]
+    operationId: uploadAttachment
+    summary: Dateianhang hochladen
+    description: |
+      Lädt einen Dateianhang in eine Session hoch.
+      Unterstützt E2E-Verschlüsselung und Fortschritts-Tracking.
+      Sendet optional eine E-Mail-Benachrichtigung.
+    parameters:
+      - name: rcGroupId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat Gruppen-ID oder Session-ID
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required: [file, sendNotification]
+            properties:
+              file:
+                type: string
+                format: binary
+                description: Die hochzuladende Datei
+              sendNotification:
+                type: string
+                enum: ["true", "false"]
+                description: E-Mail-Benachrichtigung senden
+              t:
+                type: string
+                enum: ["e2e"]
+                description: Verschlüsselungstyp (nur bei E2E)
+              fileHeader:
+                type: string
+                description: E2E-Signatur als Int8Array-String
+    responses:
+      '201':
+        description: Datei erfolgreich hochgeladen
+      '400':
+        description: Ungültige Datei
+      '413':
+        description: Datei zu groß
+      '500':
+        description: Interner Serverfehler
+
+uploads-feedback-new:
+  post:
+    tags: [Upload]
+    operationId: uploadFeedbackAttachment
+    summary: Dateianhang in Feedback-Raum hochladen
+    description: |
+      Lädt einen Dateianhang in den Feedback-Raum einer Session hoch.
+      Identisch zum regulären Upload, aber Ziel ist der Feedback-Raum.
+    parameters:
+      - name: rcGroupId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat Gruppen-ID des Feedback-Raums
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required: [file, sendNotification]
+            properties:
+              file:
+                type: string
+                format: binary
+              sendNotification:
+                type: string
+                enum: ["true", "false"]
+              t:
+                type: string
+                enum: ["e2e"]
+              fileHeader:
+                type: string
+    responses:
+      '201':
+        description: Datei erfolgreich hochgeladen
+      '400':
+        description: Ungültige Datei
+      '500':
+        description: Interner Serverfehler

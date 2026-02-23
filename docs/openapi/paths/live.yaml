@@ -1,0 +1,26 @@
+live:
+  get:
+    tags: [Settings]
+    operationId: getLiveServiceInfo
+    summary: Live-Service Informationen
+    description: |
+      Gibt Informationen über den Live-Service (WebSocket) zurück.
+      Der eigentliche Live-Service nutzt WebSocket-Verbindungen für Echtzeit-Events.
+
+      ## WebSocket Events (über /service/live)
+      Der Live-Service unterstützt folgende Event-Typen:
+      - `anonymousEnquiryAccepted` - Anonyme Anfrage wurde angenommen
+      - `anonymousConversationFinished` - Anonyme Konversation beendet
+      - `directMessage` - Neue Direktnachricht
+      - `newAnonymousEnquiry` - Neue anonyme Anfrage
+      - `videoCallRequest` - Eingehender Videoanruf
+      - `videoCallDeny` - Videoanruf abgelehnt
+    responses:
+      '200':
+        description: Live-Service Status
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/LiveEventMessage'
+      '500':
+        description: Service nicht verfügbar

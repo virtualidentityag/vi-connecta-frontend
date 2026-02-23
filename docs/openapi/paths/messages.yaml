@@ -1,0 +1,331 @@
+messages-get:
+  get:
+    tags: [Messages]
+    operationId: getMessages
+    summary: Nachrichten einer Session abrufen
+    description: |
+      Gibt den Nachrichten-Stream einer Rocket.Chat-Gruppe zurück.
+      Enthält alle Nachrichten mit Metadaten, Anhängen und Alias-Informationen.
+    parameters:
+      - name: rcGroupId
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat Gruppen-ID
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Nachrichten-Stream
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/MessageStreamDTO'
+      '204':
+        description: Keine Nachrichten vorhanden
+      '400':
+        description: Ungültige Anfrage
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+messages-new:
+  post:
+    tags: [Messages]
+    operationId: sendMessage
+    summary: Nachricht senden
+    description: |
+      Sendet eine neue Nachricht in eine Session (Rocket.Chat-Gruppe).
+      Unterstützt E2E-Verschlüsselung und Mail-Benachrichtigungen.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcGroupId
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat Gruppen-ID der Ziel-Session
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/MessageDTO'
+    responses:
+      '201':
+        description: Nachricht erfolgreich gesendet
+      '400':
+        description: Ungültige Anfrage
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+messages-feedback-new:
+  post:
+    tags: [Messages]
+    operationId: sendFeedbackMessage
+    summary: Feedback-Nachricht senden
+    description: |
+      Sendet eine Nachricht in den Feedback-Raum einer Session.
+      Feedback-Räume sind nur für Berater sichtbar.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcFeedbackGroupId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/MessageDTO'
+    responses:
+      '201':
+        description: Feedback-Nachricht gesendet
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+messages-forward:
+  post:
+    tags: [Messages]
+    operationId: forwardMessage
+    summary: Nachricht weiterleiten
+    description: Leitet eine Nachricht an eine andere Gruppe weiter (z.B. Peer-to-Peer-Beratung).
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcGroupId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/ForwardMessageDTO'
+    responses:
+      '201':
+        description: Nachricht erfolgreich weitergeleitet
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+messages-alias-new:
+  post:
+    tags: [Messages]
+    operationId: sendAliasMessage
+    summary: Alias-Nachricht senden (System-Nachricht)
+    description: |
+      Sendet eine System-/Alias-Nachricht (z.B. FURTHER_STEPS, REASSIGN).
+      Diese Nachrichten werden nicht als Benutzer-Nachrichten angezeigt.
+    parameters:
+      - name: rcGroupId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [messageType]
+            properties:
+              messageType:
+                type: string
+                enum: [FURTHER_STEPS, UPDATE_SESSION_DATA, FORWARD, VIDEOCALL, FINISHED_CONVERSATION]
+              args:
+                type: object
+                description: Zusätzliche Argumente je nach messageType
+    responses:
+      '201':
+        description: Alias-Nachricht gesendet
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+messages-alias-content-new:
+  post:
+    tags: [Messages]
+    operationId: sendAliasMessageWithContent
+    summary: Alias-Nachricht mit Inhalt senden
+    description: |
+      Sendet eine Alias-Nachricht mit zusätzlichem Inhalt, z.B. Termin-Bestätigung.
+      Verwendet für APPOINTMENT_SET Messages.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              messageType:
+                type: string
+                example: "APPOINTMENT_SET"
+              content:
+                type: object
+                description: Inhalt der Nachricht (variiert je nach messageType)
+    responses:
+      '201':
+        description: Nachricht gesendet
+      '500':
+        description: Interner Serverfehler
+
+messages-draft:
+  get:
+    tags: [Messages]
+    operationId: getDraftMessage
+    summary: Entwurfsnachricht abrufen
+    description: Gibt die gespeicherte Entwurfsnachricht für eine bestimmte Gruppe zurück.
+    parameters:
+      - name: rcGroupId
+        in: header
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Entwurfsnachricht
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/DraftMessageDTO'
+      '204':
+        description: Kein Entwurf vorhanden
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+  post:
+    tags: [Messages]
+    operationId: saveDraftMessage
+    summary: Entwurfsnachricht speichern
+    description: Speichert oder aktualisiert eine Entwurfsnachricht für eine Gruppe.
+    parameters:
+      - name: rcGroupId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              t:
+                type: string
+    responses:
+      '200':
+        description: Entwurf aktualisiert
+      '201':
+        description: Entwurf erstellt
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+messages-by-id:
+  patch:
+    tags: [Messages]
+    operationId: patchMessage
+    summary: Nachricht aktualisieren (Reassign)
+    description: |
+      Aktualisiert eine Nachricht, z.B. um eine Reassignment-Anfrage zu bearbeiten.
+      Setzt den Ziel-Berater und Status.
+    parameters:
+      - name: messageId
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/MessagePatchDTO'
+    responses:
+      '200':
+        description: Nachricht aktualisiert
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+  delete:
+    tags: [Messages]
+    operationId: deleteMessage
+    summary: Nachricht löschen
+    parameters:
+      - name: messageId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Nachricht gelöscht
+      '404':
+        description: Nachricht nicht gefunden
+      '500':
+        description: Interner Serverfehler

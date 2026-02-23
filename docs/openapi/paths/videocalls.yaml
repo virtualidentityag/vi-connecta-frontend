@@ -1,0 +1,106 @@
+videocalls-new:
+  post:
+    tags: [VideoCall]
+    operationId: startVideoCall
+    summary: Videoanruf starten
+    description: |
+      Startet einen neuen Videoanruf für eine Session oder einen Gruppenchat.
+      Gibt die Moderator-URL mit JWT-Token zurück.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/CreateVideoCallDTO'
+    responses:
+      '201':
+        description: Videoanruf gestartet
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/CreateVideoCallResponseDTO'
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+videocalls-reject:
+  post:
+    tags: [VideoCall]
+    operationId: rejectVideoCall
+    summary: Videoanruf ablehnen
+    description: Lehnt einen eingehenden Videoanruf ab und benachrichtigt den Initiator.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/RejectVideoCallDTO'
+    responses:
+      '200':
+        description: Videoanruf abgelehnt
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+videocalls-join:
+  post:
+    tags: [VideoCall]
+    operationId: joinVideoCall
+    summary: Videoanruf beitreten
+    description: Tritt einem laufenden Videoanruf bei.
+    parameters:
+      - name: roomId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat Raum-ID
+    responses:
+      '200':
+        description: Erfolgreich beigetreten
+      '404':
+        description: Videoanruf nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+videocalls-jwt:
+  get:
+    tags: [VideoCall]
+    operationId: getVideoCallJwt
+    summary: Video-JWT abrufen
+    description: |
+      Gibt ein JWT-Token für den Zugang zu einem Videoanruf zurück.
+      Wird für die Jitsi-Integration benötigt.
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: JWT-Token
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                jwt:
+                  type: string
+      '404':
+        description: Termin nicht gefunden
+      '500':
+        description: Interner Serverfehler

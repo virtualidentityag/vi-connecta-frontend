@@ -1,0 +1,313 @@
+appointments:
+  get:
+    tags: [Appointments]
+    operationId: getAppointments
+    summary: Alle Termine abrufen
+    description: Gibt alle Termine des authentifizierten Benutzers zurück.
+    responses:
+      '200':
+        description: Termin-Liste
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/_index.yaml#/AppointmentDTO'
+      '500':
+        description: Interner Serverfehler
+  post:
+    tags: [Appointments]
+    operationId: postAppointment
+    summary: Neuen Termin erstellen
+    description: Erstellt einen neuen Termin mit Status CREATED.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../schemas/_index.yaml#/AppointmentDTO'
+              - type: object
+                properties:
+                  status:
+                    type: string
+                    default: "CREATED"
+    responses:
+      '201':
+        description: Termin erstellt
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/AppointmentDTO'
+      '400':
+        description: Ungültige Daten
+      '500':
+        description: Interner Serverfehler
+
+appointments-by-id:
+  get:
+    tags: [Appointments]
+    operationId: getAppointment
+    summary: Einzelnen Termin abrufen
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Termin-Daten
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/AppointmentDTO'
+      '404':
+        description: Termin nicht gefunden
+      '500':
+        description: Interner Serverfehler
+  put:
+    tags: [Appointments]
+    operationId: putAppointment
+    summary: Termin aktualisieren
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/AppointmentDTO'
+    responses:
+      '200':
+        description: Termin aktualisiert
+      '400':
+        description: Ungültige Daten
+      '500':
+        description: Interner Serverfehler
+  delete:
+    tags: [Appointments]
+    operationId: deleteAppointment
+    summary: Termin löschen
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Termin gelöscht
+      '404':
+        description: Termin nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+appointments-session-enquiry:
+  post:
+    tags: [Appointments]
+    operationId: appointmentServiceSet
+    summary: Termin-Nachricht an Session senden
+    description: Sendet eine Termin-Bestätigung als Nachricht in eine Session.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              messageType:
+                type: string
+                default: "APPOINTMENT_SET"
+    responses:
+      '201':
+        description: Termin-Nachricht gesendet
+      '500':
+        description: Interner Serverfehler
+
+appointservice-caldav:
+  post:
+    tags: [Appointments]
+    operationId: updatePasswordAppointments
+    summary: CalDAV-Zugangsdaten setzen
+    description: Setzt oder aktualisiert die CalDAV-Zugangsdaten für den Kalender-Service.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/CalDavCredentials'
+    responses:
+      '200':
+        description: Zugangsdaten aktualisiert
+      '400':
+        description: Ungültige Zugangsdaten
+      '500':
+        description: Interner Serverfehler
+
+appointservice-caldav-hasaccount:
+  get:
+    tags: [Appointments]
+    operationId: hasCalDavAccount
+    summary: CalDAV-Account-Status prüfen
+    description: Prüft, ob der Benutzer einen CalDAV-Account konfiguriert hat.
+    responses:
+      '200':
+        description: Account-Status
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                hasAccount:
+                  type: boolean
+      '500':
+        description: Interner Serverfehler
+
+appointservice-agency-meeting:
+  get:
+    tags: [Appointments]
+    operationId: getTeamAppointmentLink
+    summary: Team-Termin-Link einer Agency abrufen
+    description: Gibt den initialen Meeting-Slug für eine Beratungsstelle zurück.
+    parameters:
+      - name: agencyId
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Meeting-Slug
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slug:
+                  type: string
+      '404':
+        description: Kein Meeting-Link konfiguriert
+      '500':
+        description: Interner Serverfehler
+
+appointservice-consultant-meeting:
+  get:
+    tags: [Appointments]
+    operationId: getCounselorAppointmentLink
+    summary: Berater-Termin-Link abrufen
+    description: Gibt den Meeting-Slug eines bestimmten Beraters zurück.
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Meeting-Slug
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slug:
+                  type: string
+      '404':
+        description: Berater nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+appointservice-consultant-token:
+  get:
+    tags: [Appointments]
+    operationId: getCounselorToken
+    summary: Berater Cal.com Token abrufen
+    description: Gibt das Cal.com Token des Beraters für die Kalender-Integration zurück.
+    responses:
+      '200':
+        description: Token
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+      '500':
+        description: Interner Serverfehler
+
+appointservice-asker-bookings:
+  get:
+    tags: [Appointments]
+    operationId: getAskerBookings
+    summary: Buchungen eines Ratsuchenden abrufen
+    description: Gibt alle Buchungen/Termine eines bestimmten Ratsuchenden zurück.
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Buchungsliste
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/_index.yaml#/BookingEvent'
+      '500':
+        description: Interner Serverfehler
+
+appointservice-consultant-bookings:
+  get:
+    tags: [Appointments]
+    operationId: getConsultantBookings
+    summary: Buchungen eines Beraters abrufen
+    description: Gibt die Buchungen eines Beraters gefiltert nach Status zurück.
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: string
+          enum: [upcoming, past, cancelled]
+    responses:
+      '200':
+        description: Buchungsliste
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/_index.yaml#/BookingEvent'
+      '500':
+        description: Interner Serverfehler

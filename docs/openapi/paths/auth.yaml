@@ -1,0 +1,132 @@
+keycloak-token:
+  post:
+    tags: [Authentication]
+    operationId: getKeycloakAccessToken
+    summary: Keycloak Login / Token abrufen
+    description: |
+      Authentifiziert einen Benutzer über Keycloak (OpenID Connect).
+      Gibt ein Access-Token und Refresh-Token zurück.
+      Unterstützt optionalen OTP-Parameter für 2FA.
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            required: [username, password, client_id, grant_type]
+            properties:
+              username:
+                type: string
+              password:
+                type: string
+              otp:
+                type: string
+                description: Einmalpasswort für 2FA (optional)
+              client_id:
+                type: string
+                default: "app"
+              grant_type:
+                type: string
+                default: "password"
+    responses:
+      '200':
+        description: Erfolgreich authentifiziert
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/KeycloakTokenResponse'
+      '400':
+        description: Ungültige Anfrage (z.B. fehlender OTP bei aktivierter 2FA)
+      '401':
+        description: Ungültige Anmeldedaten
+
+keycloak-logout:
+  post:
+    tags: [Authentication]
+    operationId: keycloakLogout
+    summary: Keycloak Logout
+    description: Beendet die Keycloak-Session und invalidiert das Refresh-Token.
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            required: [client_id, grant_type, refresh_token]
+            properties:
+              client_id:
+                type: string
+                default: "app"
+              grant_type:
+                type: string
+                default: "refresh_token"
+              refresh_token:
+                type: string
+    responses:
+      '200':
+        description: Erfolgreich abgemeldet
+      '400':
+        description: Ungültige Anfrage
+
+rc-login:
+  post:
+    tags: [Authentication]
+    operationId: rocketchatLogin
+    summary: Rocket.Chat Login (LDAP)
+    description: |
+      Authentifiziert einen Benutzer bei Rocket.Chat über LDAP.
+      Gibt ein Auth-Token und User-ID zurück.
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ldap, username, ldapPass, ldapOptions]
+            properties:
+              ldap:
+                type: boolean
+                default: true
+              username:
+                type: string
+              ldapPass:
+                type: string
+              ldapOptions:
+                type: object
+    responses:
+      '200':
+        description: Erfolgreich authentifiziert
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                data:
+                  type: object
+                  properties:
+                    userId:
+                      type: string
+                    authToken:
+                      type: string
+                    me:
+                      type: object
+      '401':
+        description: Ungültige Anmeldedaten
+
+rc-logout:
+  post:
+    tags: [Authentication]
+    operationId: rocketchatLogout
+    summary: Rocket.Chat Logout
+    description: Beendet die Rocket.Chat-Session.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    responses:
+      '200':
+        description: Erfolgreich abgemeldet

@@ -1,0 +1,43 @@
+topics-public:
+  get:
+    tags: [Topics]
+    operationId: getTopicsData
+    summary: Öffentliche Themen abrufen
+    description: |
+      Gibt alle öffentlich verfügbaren Beratungsthemen zurück.
+      Wird für die Themenauswahl bei der Registrierung und Suche verwendet.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Themenliste
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  status:
+                    type: string
+                  internalIdentifier:
+                    type: string
+      '204':
+        description: Keine Themen vorhanden
+      '500':
+        description: Interner Serverfehler

@@ -1,0 +1,42 @@
+service-settings:
+  get:
+    tags: [Settings]
+    operationId: getServiceSettings
+    summary: Backend-Service-Einstellungen abrufen
+    description: |
+      Gibt die Server-seitigen Konfigurationseinstellungen zurück.
+      Enthält Feature-Flags und Service-Konfigurationen.
+    security: []
+    responses:
+      '200':
+        description: Service-Einstellungen
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Key-Value-Map der Einstellungen
+              additionalProperties: true
+      '500':
+        description: Interner Serverfehler
+
+frontend-settings:
+  get:
+    tags: [Settings]
+    operationId: getFrontendSettings
+    summary: Frontend-Einstellungen abrufen
+    description: |
+      Gibt die Frontend-spezifischen Konfigurationseinstellungen zurück.
+      Wird beim App-Start geladen und enthält Feature-Flags, URLs und UI-Konfigurationen.
+      Dieser Endpoint wird über den Node.js-Proxy bereitgestellt.
+    security: []
+    responses:
+      '200':
+        description: Frontend-Einstellungen
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Frontend-Konfiguration
+              additionalProperties: true
+      '500':
+        description: Interner Serverfehler

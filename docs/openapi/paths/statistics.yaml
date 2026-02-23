@@ -1,0 +1,35 @@
+statistics-consultant:
+  get:
+    tags: [Statistics]
+    operationId: getConsultantStatistics
+    summary: Berater-Statistiken abrufen
+    description: |
+      Gibt Statistiken eines Beraters für einen bestimmten Zeitraum zurück.
+      Enthält Informationen zu zugewiesenen Sessions, gesendeten Nachrichten,
+      Aktivität, Videoanruf-Dauer und Terminen.
+    parameters:
+      - name: startDate
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: Startdatum des Zeitraums (YYYY-MM-DD)
+      - name: endDate
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: Enddatum des Zeitraums (YYYY-MM-DD)
+    responses:
+      '200':
+        description: Berater-Statistiken
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantStatisticsDTO'
+      '400':
+        description: Ungültige Datumsparameter
+      '500':
+        description: Interner Serverfehler

@@ -1,0 +1,187 @@
+groupchat-create:
+  post:
+    tags: [GroupChat]
+    operationId: createGroupChat
+    summary: Gruppenchat erstellen
+    description: |
+      Erstellt einen neuen Gruppenchat für eine Beratungsstelle.
+      Unterstützt optionale V2-Gruppenchats.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../schemas/_index.yaml#/ChatDTO'
+              - type: object
+                properties:
+                  agencyId:
+                    type: integer
+                  hintMessage:
+                    type: string
+    responses:
+      '201':
+        description: Gruppenchat erstellt
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/CreateChatResponseDTO'
+      '400':
+        description: Ungültige Anfrage
+      '403':
+        description: Keine Berechtigung
+      '409':
+        description: Konflikt
+      '500':
+        description: Interner Serverfehler
+
+groupchat-by-id:
+  get:
+    tags: [GroupChat]
+    operationId: getGroupChatInfo
+    summary: Gruppenchat-Info abrufen
+    description: Gibt Informationen zu einem bestimmten Gruppenchat zurück.
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Gruppenchat-Info
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ChatInfoResponseDTO'
+      '404':
+        description: Gruppenchat nicht gefunden
+      '500':
+        description: Interner Serverfehler
+  put:
+    tags: [GroupChat]
+    operationId: updateGroupChat
+    summary: Gruppenchat aktualisieren
+    description: Aktualisiert die Einstellungen eines bestehenden Gruppenchats.
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../schemas/_index.yaml#/ChatDTO'
+              - type: object
+                properties:
+                  agencyId:
+                    type: integer
+                  hintMessage:
+                    type: string
+    responses:
+      '200':
+        description: Gruppenchat aktualisiert
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/UpdateChatResponseDTO'
+      '400':
+        description: Ungültige Anfrage
+      '409':
+        description: Konflikt
+      '500':
+        description: Interner Serverfehler
+
+groupchat-join:
+  put:
+    tags: [GroupChat]
+    operationId: joinGroupChat
+    summary: Gruppenchat beitreten
+    description: Der authentifizierte Benutzer tritt dem Gruppenchat bei.
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Erfolgreich beigetreten
+      '400':
+        description: Ungültige Anfrage
+      '404':
+        description: Chat nicht gefunden
+      '409':
+        description: Bereits beigetreten
+      '500':
+        description: Interner Serverfehler
+
+groupchat-start:
+  put:
+    tags: [GroupChat]
+    operationId: startGroupChat
+    summary: Gruppenchat starten
+    description: Startet einen geplanten Gruppenchat (setzt ihn auf aktiv).
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Chat gestartet
+      '409':
+        description: Chat bereits gestartet
+      '500':
+        description: Interner Serverfehler
+
+groupchat-stop:
+  put:
+    tags: [GroupChat]
+    operationId: stopGroupChat
+    summary: Gruppenchat stoppen
+    description: Stoppt einen aktiven Gruppenchat.
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Chat gestoppt
+      '409':
+        description: Chat nicht aktiv
+      '500':
+        description: Interner Serverfehler
+
+groupchat-leave:
+  put:
+    tags: [GroupChat]
+    operationId: leaveGroupChat
+    summary: Gruppenchat verlassen
+    description: Der authentifizierte Benutzer verlässt den Gruppenchat.
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Chat verlassen
+      '404':
+        description: Chat nicht gefunden
+      '500':
+        description: Interner Serverfehler

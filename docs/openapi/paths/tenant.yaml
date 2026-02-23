@@ -1,0 +1,35 @@
+tenant-public:
+  get:
+    tags: [Tenant]
+    operationId: getTenantTheming
+    summary: Mandanten-Theming abrufen
+    description: |
+      Gibt die öffentlichen Theming-Daten des aktuellen Mandanten zurück.
+      Enthält Farben, Logos und UI-Anpassungen.
+      Kein Authentifizierung erforderlich.
+    security: []
+    responses:
+      '200':
+        description: Theming-Daten
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Name des Mandanten
+                theming:
+                  type: object
+                  properties:
+                    primaryColor:
+                      type: string
+                    secondaryColor:
+                      type: string
+                    logo:
+                      type: string
+                      description: URL des Logos
+                  additionalProperties: true
+              additionalProperties: true
+      '500':
+        description: Interner Serverfehler

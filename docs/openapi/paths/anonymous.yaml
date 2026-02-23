@@ -1,0 +1,95 @@
+anonymous-new:
+  post:
+    tags: [Anonymous]
+    operationId: postAnonymousRegistration
+    summary: Anonyme Beratung starten
+    description: |
+      Registriert einen anonymen Ratsuchenden und erstellt eine neue anonyme Session.
+      Gibt alle notwendigen Tokens und IDs für die sofortige Kommunikation zurück.
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/AnonymousRegistrationRequest'
+    responses:
+      '201':
+        description: Anonyme Session erstellt
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/AnonymousRegistrationResponse'
+      '400':
+        description: Ungültiger Beratungstyp
+      '500':
+        description: Interner Serverfehler
+
+anonymous-accept:
+  put:
+    tags: [Anonymous]
+    operationId: acceptAnonymousEnquiry
+    summary: Anonyme Erstanfrage annehmen
+    description: |
+      Ein Berater nimmt eine anonyme Erstanfrage an.
+      Die anonyme Session wechselt in den Status IN_PROGRESS.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Anfrage angenommen
+      '400':
+        description: Ungültige Anfrage
+      '409':
+        description: Bereits angenommen
+      '500':
+        description: Interner Serverfehler
+
+anonymous-availability:
+  get:
+    tags: [Anonymous]
+    operationId: getAnonymousConversationAvailability
+    summary: Verfügbarkeit anonymer Beratung prüfen
+    description: |
+      Prüft, ob Berater für eine anonyme Konversation verfügbar sind.
+      Gibt die Anzahl verfügbarer Berater und den Status zurück.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Verfügbarkeitsstatus
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/AnonymousConversationAvailability'
+      '500':
+        description: Interner Serverfehler
+
+anonymous-finish:
+  put:
+    tags: [Anonymous]
+    operationId: finishAnonymousConversation
+    summary: Anonyme Konversation beenden
+    description: Beendet eine anonyme Beratungs-Session dauerhaft.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Konversation beendet
+      '500':
+        description: Interner Serverfehler

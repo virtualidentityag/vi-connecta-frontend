@@ -1,0 +1,23 @@
+logstash:
+  post:
+    tags: [Logging]
+    operationId: postError
+    summary: Frontend-Fehler loggen
+    description: |
+      Sendet einen Frontend-Fehler an den Logstash-Service.
+      Wird für zentrales Error-Tracking und Monitoring verwendet.
+      Enthält Korrelations-ID, Timestamp, Stack-Trace und Kontext-Informationen.
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/ErrorLogRequest'
+    responses:
+      '200':
+        description: Fehler erfolgreich geloggt
+      '400':
+        description: Ungültiges Log-Format
+      '500':
+        description: Interner Serverfehler

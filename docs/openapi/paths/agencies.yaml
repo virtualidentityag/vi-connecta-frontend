@@ -1,0 +1,82 @@
+agencies:
+  get:
+    tags: [Agencies]
+    operationId: getAgencies
+    summary: Beratungsstellen suchen
+    description: |
+      Sucht Beratungsstellen anhand verschiedener Kriterien.
+      Unterstützt Filterung nach PLZ, Beratungstyp, Thema, Alter, Geschlecht und Beziehungsstatus.
+    security: []
+    parameters:
+      - name: postcode
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Postleitzahl für die Suche
+      - name: consultingType
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: ID des Beratungstyps
+      - name: topicId
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Themen-ID
+      - name: age
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: gender
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: counsellingRelation
+        in: query
+        required: false
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Liste von Beratungsstellen
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/_index.yaml#/AgencyDTO'
+      '204':
+        description: Keine passenden Beratungsstellen gefunden
+      '400':
+        description: Ungültige Parameter
+      '500':
+        description: Interner Serverfehler
+
+agencies-by-id:
+  get:
+    tags: [Agencies]
+    operationId: getAgencyById
+    summary: Beratungsstelle nach ID abrufen
+    description: Gibt die Daten einer bestimmten Beratungsstelle zurück.
+    parameters:
+      - name: agencyId
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Beratungsstellen-Daten
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/AgencyDTO'
+      '404':
+        description: Beratungsstelle nicht gefunden
+      '500':
+        description: Interner Serverfehler

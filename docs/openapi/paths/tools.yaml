@@ -1,0 +1,61 @@
+tools-by-user:
+  get:
+    tags: [Tools]
+    operationId: getTools
+    summary: Budibase-Tools eines Benutzers abrufen
+    description: |
+      Gibt die konfigurierten Budibase Counseling-Tools eines bestimmten Benutzers zurück.
+      Wird auch verwendet, um zu prüfen, ob ein Benutzer überhaupt Tools hat.
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Tool-Liste
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  toolId:
+                    type: string
+                  title:
+                    type: string
+                  url:
+                    type: string
+                  description:
+                    type: string
+      '500':
+        description: Interner Serverfehler
+  put:
+    tags: [Tools]
+    operationId: putTools
+    summary: Budibase-Tools aktualisieren
+    description: Setzt die Tool-Zuweisungen für einen bestimmten Benutzer.
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: string
+            description: Liste von Tool-IDs
+    responses:
+      '200':
+        description: Tools aktualisiert
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler

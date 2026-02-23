@@ -1,0 +1,68 @@
+consultingtypes-basic:
+  get:
+    tags: [ConsultingTypes]
+    operationId: getConsultingTypes
+    summary: Alle Beratungstypen (Basis) abrufen
+    description: |
+      Gibt eine Liste aller verfügbaren Beratungstypen mit Basis-Informationen zurück.
+      Enthält ID, Slug und Titel in verschiedenen Varianten.
+    security: []
+    responses:
+      '200':
+        description: Liste der Beratungstypen
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/_index.yaml#/ConsultingTypeBasic'
+      '500':
+        description: Interner Serverfehler
+
+consultingtypes-full-by-id:
+  get:
+    tags: [ConsultingTypes]
+    operationId: getConsultingTypeById
+    summary: Vollständigen Beratungstyp nach ID abrufen
+    description: Gibt die vollständige Konfiguration eines Beratungstyps zurück.
+    parameters:
+      - name: consultingTypeId
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Vollständige Beratungstyp-Konfiguration
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultingTypeFull'
+      '404':
+        description: Beratungstyp nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+consultingtypes-full-by-slug:
+  get:
+    tags: [ConsultingTypes]
+    operationId: getConsultingTypeBySlug
+    summary: Vollständigen Beratungstyp nach Slug abrufen
+    description: Gibt die vollständige Konfiguration eines Beratungstyps anhand seines URL-Slugs zurück.
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Vollständige Beratungstyp-Konfiguration
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultingTypeFull'
+      '404':
+        description: Beratungstyp nicht gefunden
+      '500':
+        description: Interner Serverfehler

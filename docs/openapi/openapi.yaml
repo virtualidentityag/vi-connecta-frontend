@@ -1,0 +1,469 @@
+openapi: 3.0.3
+info:
+  title: VI SaaS Backend API
+  description: |
+    Vollständige OpenAPI-Spezifikation des VI SaaS Backends, reverse-engineered
+    aus dem React-Frontend. Diese Dokumentation dient als "Living Contract"
+    zwischen Frontend und Backend.
+
+    ## Authentifizierung
+    Die API verwendet zwei Authentifizierungsmechanismen:
+    - **Keycloak Bearer Token**: Für alle `/service/*` Endpoints
+    - **Rocket.Chat Token**: Für alle `/api/v1/*` Endpoints und einige Service-Endpoints
+
+    ## Services
+    - **UserService**: Benutzer-, Berater- und Sessionverwaltung
+    - **MessageService**: Nachrichten, Entwürfe, Weiterleitung
+    - **VideoService**: Videoanrufe starten/ablehnen
+    - **LiveService**: WebSocket-basierte Live-Events
+    - **AgencyService**: Beratungsstellen-Verwaltung
+    - **ConsultingTypeService**: Beratungstypen
+    - **AppointmentService**: Terminverwaltung (Cal.com Integration)
+    - **UploadService**: Datei-Uploads
+    - **TopicService**: Themen-Verwaltung
+    - **TenantService**: Mandanten-Theming
+    - **ToolsService**: Budibase Counseling-Tools
+    - **StatisticsService**: Berater-Statistiken
+    - **LogService**: Fehler-Logging (Logstash)
+  version: 1.0.0
+  contact:
+    name: VI SaaS Team
+
+servers:
+  - url: '{apiUrl}'
+    description: Dynamische API-URL (konfiguriert via VITE_API_URL)
+    variables:
+      apiUrl:
+        default: https://api.vi-saas.example.com
+
+tags:
+  - name: Authentication
+    description: Keycloak & Rocket.Chat Authentifizierung
+  - name: Users
+    description: Benutzerdaten und Profilverwaltung
+  - name: Consultants
+    description: Beraterverwaltung und -daten
+  - name: Sessions
+    description: Beratungssitzungen
+  - name: Messages
+    description: Nachrichten senden, empfangen, weiterleiten
+  - name: GroupChat
+    description: Gruppenchat-Verwaltung
+  - name: VideoCall
+    description: Videoanrufe
+  - name: Appointments
+    description: Terminverwaltung
+  - name: Agencies
+    description: Beratungsstellen
+  - name: ConsultingTypes
+    description: Beratungstypen
+  - name: Topics
+    description: Themenverwaltung
+  - name: Tools
+    description: Budibase Counseling-Tools
+  - name: Settings
+    description: Anwendungs-Einstellungen
+  - name: TwoFactorAuth
+    description: Zwei-Faktor-Authentifizierung
+  - name: Anonymous
+    description: Anonyme Beratung
+  - name: Upload
+    description: Datei-Upload
+  - name: Statistics
+    description: Statistiken
+  - name: Logging
+    description: Fehler-Logging
+  - name: RocketChat
+    description: Rocket.Chat API Proxy-Endpoints
+  - name: Tenant
+    description: Mandanten-Verwaltung
+
+security:
+  - bearerAuth: []
+
+paths:
+  # ──────────────────────────────────────────────
+  # Authentication
+  # ──────────────────────────────────────────────
+  /auth/realms/online-beratung/protocol/openid-connect/token:
+    $ref: './paths/auth.yaml#/keycloak-token'
+
+  /auth/realms/online-beratung/protocol/openid-connect/logout:
+    $ref: './paths/auth.yaml#/keycloak-logout'
+
+  /api/v1/login:
+    $ref: './paths/auth.yaml#/rc-login'
+
+  /api/v1/logout:
+    $ref: './paths/auth.yaml#/rc-logout'
+
+  # ──────────────────────────────────────────────
+  # Users
+  # ──────────────────────────────────────────────
+  /service/users/data:
+    $ref: './paths/users.yaml#/users-data'
+
+  /service/users/email:
+    $ref: './paths/users.yaml#/users-email'
+
+  /service/users/password/change:
+    $ref: './paths/users.yaml#/users-password-change'
+
+  /service/users/account:
+    $ref: './paths/users.yaml#/users-account'
+
+  /service/users/chat/e2e:
+    $ref: './paths/users.yaml#/users-chat-e2e'
+
+  /service/users/2fa:
+    $ref: './paths/users.yaml#/users-2fa'
+
+  /service/users/2fa/app:
+    $ref: './paths/users.yaml#/users-2fa-app'
+
+  /service/users/2fa/email:
+    $ref: './paths/users.yaml#/users-2fa-email'
+
+  /service/users/2fa/email/validate/{code}:
+    $ref: './paths/users.yaml#/users-2fa-email-validate'
+
+  /service/users/askers/new:
+    $ref: './paths/users.yaml#/users-askers-new'
+
+  /service/users/askers/consultingType/new:
+    $ref: './paths/users.yaml#/users-askers-consultingtype-new'
+
+  /service/users/consultants/absences:
+    $ref: './paths/users.yaml#/users-consultants-absences'
+
+  /service/users/consultants/languages:
+    $ref: './paths/users.yaml#/users-consultants-languages'
+
+  /service/users/consultants:
+    $ref: './paths/users.yaml#/users-consultants'
+
+  /service/users/consultants/{consultantId}:
+    $ref: './paths/users.yaml#/users-consultants-by-id'
+
+  /service/users/consultants/sessions/{sessionId}:
+    $ref: './paths/users.yaml#/users-consultants-sessions-by-id'
+
+  /service/users/{rcUserId}/chat/{chatId}/ban:
+    $ref: './paths/users.yaml#/users-ban'
+
+  # ──────────────────────────────────────────────
+  # Sessions
+  # ──────────────────────────────────────────────
+  /service/users/sessions/askers:
+    $ref: './paths/sessions.yaml#/sessions-askers'
+
+  /service/users/sessions/consultants:
+    $ref: './paths/sessions.yaml#/sessions-consultants'
+
+  /service/users/sessions/teams:
+    $ref: './paths/sessions.yaml#/sessions-teams'
+
+  /service/users/sessions/room:
+    $ref: './paths/sessions.yaml#/sessions-room'
+
+  /service/users/sessions/room/{sessionId}:
+    $ref: './paths/sessions.yaml#/sessions-room-by-id'
+
+  /service/users/sessions/{sessionId}/consultant/{consultantId}:
+    $ref: './paths/sessions.yaml#/sessions-assign'
+
+  /service/users/sessions/new/{sessionId}:
+    $ref: './paths/sessions.yaml#/sessions-accept-enquiry'
+
+  /service/users/sessions/{sessionId}/archive:
+    $ref: './paths/sessions.yaml#/sessions-archive'
+
+  /service/users/sessions/{sessionId}/dearchive:
+    $ref: './paths/sessions.yaml#/sessions-dearchive'
+
+  /service/users/sessions/{sessionId}:
+    $ref: './paths/sessions.yaml#/sessions-delete'
+
+  /service/users/sessions/{sessionId}/enquiry/new:
+    $ref: './paths/sessions.yaml#/sessions-enquiry-new'
+
+  /service/users/chat/room:
+    $ref: './paths/sessions.yaml#/chat-room'
+
+  /service/users/chat/room/{chatId}:
+    $ref: './paths/sessions.yaml#/chat-room-by-id'
+
+  # ──────────────────────────────────────────────
+  # Conversations (Consultant Views)
+  # ──────────────────────────────────────────────
+  /service/conversations/consultants/enquiries/anonymous:
+    $ref: './paths/sessions.yaml#/conversations-enquiries-anonymous'
+
+  /service/conversations/consultants/enquiries/registered:
+    $ref: './paths/sessions.yaml#/conversations-enquiries-registered'
+
+  /service/conversations/consultants/mymessages:
+    $ref: './paths/sessions.yaml#/conversations-mymessages'
+
+  /service/conversations/consultants/teamsessions:
+    $ref: './paths/sessions.yaml#/conversations-teamsessions'
+
+  # ──────────────────────────────────────────────
+  # Anonymous Conversations
+  # ──────────────────────────────────────────────
+  /service/conversations/askers/anonymous/new:
+    $ref: './paths/anonymous.yaml#/anonymous-new'
+
+  /service/conversations/askers/anonymous/{sessionId}/accept:
+    $ref: './paths/anonymous.yaml#/anonymous-accept'
+
+  /service/conversations/anonymous/{sessionId}:
+    $ref: './paths/anonymous.yaml#/anonymous-availability'
+
+  /service/conversations/anonymous/{sessionId}/finish:
+    $ref: './paths/anonymous.yaml#/anonymous-finish'
+
+  # ──────────────────────────────────────────────
+  # Messages
+  # ──────────────────────────────────────────────
+  /service/messages:
+    $ref: './paths/messages.yaml#/messages-get'
+
+  /service/messages/new:
+    $ref: './paths/messages.yaml#/messages-new'
+
+  /service/messages/feedback/new:
+    $ref: './paths/messages.yaml#/messages-feedback-new'
+
+  /service/messages/forward:
+    $ref: './paths/messages.yaml#/messages-forward'
+
+  /service/messages/aliasonly/new:
+    $ref: './paths/messages.yaml#/messages-alias-new'
+
+  /service/messages/aliasWithContent/new:
+    $ref: './paths/messages.yaml#/messages-alias-content-new'
+
+  /service/messages/draft:
+    $ref: './paths/messages.yaml#/messages-draft'
+
+  /service/messages/{messageId}:
+    $ref: './paths/messages.yaml#/messages-by-id'
+
+  # ──────────────────────────────────────────────
+  # Group Chat
+  # ──────────────────────────────────────────────
+  /service/users/chat:
+    $ref: './paths/groupchat.yaml#/groupchat-create'
+
+  /service/users/chat/{chatId}:
+    $ref: './paths/groupchat.yaml#/groupchat-by-id'
+
+  /service/users/chat/{chatId}/join:
+    $ref: './paths/groupchat.yaml#/groupchat-join'
+
+  /service/users/chat/{chatId}/start:
+    $ref: './paths/groupchat.yaml#/groupchat-start'
+
+  /service/users/chat/{chatId}/stop:
+    $ref: './paths/groupchat.yaml#/groupchat-stop'
+
+  /service/users/chat/{chatId}/leave:
+    $ref: './paths/groupchat.yaml#/groupchat-leave'
+
+  # ──────────────────────────────────────────────
+  # Video Calls
+  # ──────────────────────────────────────────────
+  /service/videocalls/new:
+    $ref: './paths/videocalls.yaml#/videocalls-new'
+
+  /service/videocalls/reject:
+    $ref: './paths/videocalls.yaml#/videocalls-reject'
+
+  /service/videocalls/join/{roomId}:
+    $ref: './paths/videocalls.yaml#/videocalls-join'
+
+  /service/videocalls/{appointmentId}/jwt:
+    $ref: './paths/videocalls.yaml#/videocalls-jwt'
+
+  # ──────────────────────────────────────────────
+  # Agencies
+  # ──────────────────────────────────────────────
+  /service/agencies:
+    $ref: './paths/agencies.yaml#/agencies'
+
+  /service/agencies/{agencyId}:
+    $ref: './paths/agencies.yaml#/agencies-by-id'
+
+  # ──────────────────────────────────────────────
+  # Consulting Types
+  # ──────────────────────────────────────────────
+  /service/consultingtypes/basic:
+    $ref: './paths/consultingtypes.yaml#/consultingtypes-basic'
+
+  /service/consultingtypes/{consultingTypeId}/full:
+    $ref: './paths/consultingtypes.yaml#/consultingtypes-full-by-id'
+
+  /service/consultingtypes/byslug/{slug}/full:
+    $ref: './paths/consultingtypes.yaml#/consultingtypes-full-by-slug'
+
+  # ──────────────────────────────────────────────
+  # Appointments
+  # ──────────────────────────────────────────────
+  /service/appointments:
+    $ref: './paths/appointments.yaml#/appointments'
+
+  /service/appointments/{appointmentId}:
+    $ref: './paths/appointments.yaml#/appointments-by-id'
+
+  /service/appointments/sessions/{sessionId}/enquiry/new:
+    $ref: './paths/appointments.yaml#/appointments-session-enquiry'
+
+  /service/appointservice/caldav:
+    $ref: './paths/appointments.yaml#/appointservice-caldav'
+
+  /service/appointservice/caldav/hasAccount:
+    $ref: './paths/appointments.yaml#/appointservice-caldav-hasaccount'
+
+  /service/appointservice/agencies/{agencyId}/initialMeetingSlug:
+    $ref: './paths/appointments.yaml#/appointservice-agency-meeting'
+
+  /service/appointservice/consultants/{userId}/meetingSlug:
+    $ref: './paths/appointments.yaml#/appointservice-consultant-meeting'
+
+  /service/appointservice/consultants/token:
+    $ref: './paths/appointments.yaml#/appointservice-consultant-token'
+
+  /service/appointservice/askers/{userId}/bookings:
+    $ref: './paths/appointments.yaml#/appointservice-asker-bookings'
+
+  /service/appointservice/consultants/{userId}/bookings:
+    $ref: './paths/appointments.yaml#/appointservice-consultant-bookings'
+
+  # ──────────────────────────────────────────────
+  # Topics
+  # ──────────────────────────────────────────────
+  /service/topic/public:
+    $ref: './paths/topics.yaml#/topics-public'
+
+  # ──────────────────────────────────────────────
+  # Tools (Budibase)
+  # ──────────────────────────────────────────────
+  /service/counselingtoolsservice/tools/{userId}:
+    $ref: './paths/tools.yaml#/tools-by-user'
+
+  # ──────────────────────────────────────────────
+  # Statistics
+  # ──────────────────────────────────────────────
+  /service/statistics/consultant:
+    $ref: './paths/statistics.yaml#/statistics-consultant'
+
+  # ──────────────────────────────────────────────
+  # Settings
+  # ──────────────────────────────────────────────
+  /service/settings:
+    $ref: './paths/settings.yaml#/service-settings'
+
+  /p/api/settings:
+    $ref: './paths/settings.yaml#/frontend-settings'
+
+  # ──────────────────────────────────────────────
+  # Tenant
+  # ──────────────────────────────────────────────
+  /service/tenant/public:
+    $ref: './paths/tenant.yaml#/tenant-public'
+
+  # ──────────────────────────────────────────────
+  # Upload
+  # ──────────────────────────────────────────────
+  /service/uploads/new/{rcGroupId}:
+    $ref: './paths/uploads.yaml#/uploads-new'
+
+  /service/uploads/feedback/new/{rcGroupId}:
+    $ref: './paths/uploads.yaml#/uploads-feedback-new'
+
+  # ──────────────────────────────────────────────
+  # Logging
+  # ──────────────────────────────────────────────
+  /service/logstash:
+    $ref: './paths/logging.yaml#/logstash'
+
+  # ──────────────────────────────────────────────
+  # Live Service (WebSocket Info)
+  # ──────────────────────────────────────────────
+  /service/live:
+    $ref: './paths/live.yaml#/live'
+
+  # ──────────────────────────────────────────────
+  # Rocket.Chat Proxy Endpoints
+  # ──────────────────────────────────────────────
+  /api/v1/e2e.fetchMyKeys:
+    $ref: './paths/rocketchat.yaml#/e2e-fetchMyKeys'
+
+  /api/v1/e2e.getUsersOfRoomWithoutKey:
+    $ref: './paths/rocketchat.yaml#/e2e-getUsersOfRoomWithoutKey'
+
+  /api/v1/e2e.setRoomKeyID:
+    $ref: './paths/rocketchat.yaml#/e2e-setRoomKeyID'
+
+  /api/v1/e2e.setUserPublicAndPrivateKeys:
+    $ref: './paths/rocketchat.yaml#/e2e-setUserPublicAndPrivateKeys'
+
+  /api/v1/e2e.updateGroupKey:
+    $ref: './paths/rocketchat.yaml#/e2e-updateGroupKey'
+
+  /api/v1/groups.members:
+    $ref: './paths/rocketchat.yaml#/groups-members'
+
+  /api/v1/rooms.get:
+    $ref: './paths/rocketchat.yaml#/rooms-get'
+
+  /api/v1/rooms.info:
+    $ref: './paths/rocketchat.yaml#/rooms-info'
+
+  /api/v1/settings.public:
+    $ref: './paths/rocketchat.yaml#/settings-public'
+
+  /api/v1/subscriptions.get:
+    $ref: './paths/rocketchat.yaml#/subscriptions-get'
+
+  /api/v1/subscriptions.getOne:
+    $ref: './paths/rocketchat.yaml#/subscriptions-getOne'
+
+  /api/v1/subscriptions.read:
+    $ref: './paths/rocketchat.yaml#/subscriptions-read'
+
+  /api/v1/users.getStatus:
+    $ref: './paths/rocketchat.yaml#/users-getStatus'
+
+  /api/v1/users.info:
+    $ref: './paths/rocketchat.yaml#/users-info'
+
+  /api/v1/users.resetE2EKey:
+    $ref: './paths/rocketchat.yaml#/users-resetE2EKey'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Keycloak Access Token (Bearer)
+    rcTokenAuth:
+      type: apiKey
+      in: header
+      name: X-Auth-Token
+      description: Rocket.Chat Auth Token
+    rcUserIdAuth:
+      type: apiKey
+      in: header
+      name: X-User-Id
+      description: Rocket.Chat User ID
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+      description: CSRF-Token für Schreiboperationen
+
+  schemas:
+    $ref: './schemas/_index.yaml'

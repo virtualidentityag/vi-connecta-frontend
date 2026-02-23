@@ -1,0 +1,505 @@
+# ──────────────────────────────────────────────
+# Rocket.Chat E2E Encryption Endpoints
+# ──────────────────────────────────────────────
+e2e-fetchMyKeys:
+  get:
+    tags: [RocketChat]
+    operationId: rcFetchMyKeys
+    summary: Eigene E2E-Schlüssel abrufen
+    description: Gibt die eigenen öffentlichen und privaten E2E-Verschlüsselungs-Schlüssel zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    responses:
+      '200':
+        description: E2E-Schlüssel
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                public_key:
+                  type: string
+                private_key:
+                  type: string
+      '500':
+        description: Interner Serverfehler
+
+e2e-getUsersOfRoomWithoutKey:
+  get:
+    tags: [RocketChat]
+    operationId: rcGetUsersOfRoomWithoutKey
+    summary: Benutzer ohne E2E-Key in Raum abrufen
+    description: Gibt die Benutzer eines Raums zurück, die noch keinen E2E-Gruppen-Schlüssel haben.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: rid
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat Raum-ID
+    responses:
+      '200':
+        description: Benutzerliste
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                users:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                      e2e:
+                        type: object
+      '500':
+        description: Interner Serverfehler
+
+e2e-setRoomKeyID:
+  post:
+    tags: [RocketChat]
+    operationId: rcSetRoomKeyID
+    summary: E2E Room-Key-ID setzen
+    description: Setzt die Key-ID für die E2E-Verschlüsselung eines Raums.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rid, keyID]
+            properties:
+              rid:
+                type: string
+                description: Rocket.Chat Raum-ID
+              keyID:
+                type: string
+                description: Schlüssel-ID
+    responses:
+      '200':
+        description: Key-ID gesetzt
+      '500':
+        description: Interner Serverfehler
+
+e2e-setUserPublicAndPrivateKeys:
+  post:
+    tags: [RocketChat]
+    operationId: rcSetUserKeys
+    summary: E2E Public/Private Keys setzen
+    description: Setzt die öffentlichen und privaten E2E-Schlüssel des Benutzers in Rocket.Chat.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [public_key, private_key]
+            properties:
+              public_key:
+                type: string
+              private_key:
+                type: string
+    responses:
+      '200':
+        description: Schlüssel gesetzt
+      '500':
+        description: Interner Serverfehler
+
+e2e-updateGroupKey:
+  post:
+    tags: [RocketChat]
+    operationId: rcUpdateGroupKey
+    summary: E2E Gruppen-Schlüssel aktualisieren
+    description: Aktualisiert den E2E-Gruppen-Schlüssel für einen bestimmten Benutzer in einem Raum.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [uid, rid, key]
+            properties:
+              uid:
+                type: string
+                description: Rocket.Chat User-ID des Empfängers
+              rid:
+                type: string
+                description: Rocket.Chat Raum-ID
+              key:
+                type: string
+                description: Verschlüsselter Gruppen-Schlüssel
+    responses:
+      '200':
+        description: Gruppen-Schlüssel aktualisiert
+      '500':
+        description: Interner Serverfehler
+
+# ──────────────────────────────────────────────
+# Rocket.Chat Groups Endpoints
+# ──────────────────────────────────────────────
+groups-members:
+  get:
+    tags: [RocketChat]
+    operationId: rcGetGroupMembers
+    summary: Gruppen-Mitglieder abrufen
+    description: Gibt alle Mitglieder einer Rocket.Chat-Gruppe zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: roomId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: count
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+        description: "0 = alle Mitglieder"
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+    responses:
+      '200':
+        description: Mitglieder-Liste
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                members:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                      username:
+                        type: string
+                      name:
+                        type: string
+                      status:
+                        type: string
+                count:
+                  type: integer
+                offset:
+                  type: integer
+                total:
+                  type: integer
+      '500':
+        description: Interner Serverfehler
+
+# ──────────────────────────────────────────────
+# Rocket.Chat Rooms Endpoints
+# ──────────────────────────────────────────────
+rooms-get:
+  get:
+    tags: [RocketChat]
+    operationId: rcRoomsGet
+    summary: Alle Räume abrufen
+    description: Gibt alle Rocket.Chat-Räume des authentifizierten Benutzers zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    responses:
+      '200':
+        description: Raum-Liste
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                update:
+                  type: array
+                  items:
+                    type: object
+                remove:
+                  type: array
+                  items:
+                    type: object
+      '500':
+        description: Interner Serverfehler
+
+rooms-info:
+  get:
+    tags: [RocketChat]
+    operationId: rcRoomsInfo
+    summary: Raum-Informationen abrufen
+    description: Gibt detaillierte Informationen zu einem bestimmten Rocket.Chat-Raum zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: roomId
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Raum-Informationen
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                room:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                    t:
+                      type: string
+                      description: "Raum-Typ (p=privat, c=channel)"
+                    name:
+                      type: string
+                    e2eKeyId:
+                      type: string
+      '404':
+        description: Raum nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+# ──────────────────────────────────────────────
+# Rocket.Chat Settings Endpoints
+# ──────────────────────────────────────────────
+settings-public:
+  get:
+    tags: [RocketChat]
+    operationId: rcSettingsPublic
+    summary: Öffentliche RC-Einstellungen abrufen
+    description: |
+      Gibt öffentliche Rocket.Chat-Einstellungen zurück.
+      Kann optional nach spezifischen Settings gefiltert werden.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: query
+        in: query
+        required: false
+        schema:
+          type: string
+        description: JSON-kodierter Filter für spezifische Settings
+    responses:
+      '200':
+        description: Settings
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                settings:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                      value:
+                        type: string
+      '500':
+        description: Interner Serverfehler
+
+# ──────────────────────────────────────────────
+# Rocket.Chat Subscriptions Endpoints
+# ──────────────────────────────────────────────
+subscriptions-get:
+  get:
+    tags: [RocketChat]
+    operationId: rcSubscriptionsGet
+    summary: Alle Abonnements abrufen
+    description: Gibt alle Kanal-Abonnements des authentifizierten Benutzers zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    responses:
+      '200':
+        description: Abonnement-Liste
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                update:
+                  type: array
+                  items:
+                    type: object
+                remove:
+                  type: array
+                  items:
+                    type: object
+      '500':
+        description: Interner Serverfehler
+
+subscriptions-getOne:
+  get:
+    tags: [RocketChat]
+    operationId: rcSubscriptionsGetOne
+    summary: Einzelnes Abonnement abrufen
+    description: Gibt das Abonnement für einen bestimmten Raum zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: roomId
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Abonnement-Daten
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                subscription:
+                  type: object
+      '404':
+        description: Abonnement nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+subscriptions-read:
+  post:
+    tags: [RocketChat]
+    operationId: rcSubscriptionsRead
+    summary: Abonnement als gelesen markieren
+    description: Markiert alle Nachrichten eines Raums als gelesen.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rid]
+            properties:
+              rid:
+                type: string
+                description: Rocket.Chat Raum-ID
+    responses:
+      '200':
+        description: Als gelesen markiert
+      '500':
+        description: Interner Serverfehler
+
+# ──────────────────────────────────────────────
+# Rocket.Chat Users Endpoints
+# ──────────────────────────────────────────────
+users-getStatus:
+  get:
+    tags: [RocketChat]
+    operationId: rcUsersGetStatus
+    summary: Benutzer-Status abrufen
+    description: Gibt den Online-Status eines bestimmten Rocket.Chat-Benutzers zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Benutzer-Status
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                _id:
+                  type: string
+                status:
+                  type: string
+                  enum: [online, away, busy, offline]
+      '500':
+        description: Interner Serverfehler
+
+users-info:
+  get:
+    tags: [RocketChat]
+    operationId: rcUsersInfo
+    summary: Benutzer-Informationen abrufen
+    description: Gibt detaillierte Informationen zu einem Rocket.Chat-Benutzer zurück.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Benutzer-Informationen
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                    username:
+                      type: string
+                    name:
+                      type: string
+                    status:
+                      type: string
+                    e2e:
+                      type: object
+                      properties:
+                        public_key:
+                          type: string
+      '404':
+        description: Benutzer nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+users-resetE2EKey:
+  post:
+    tags: [RocketChat]
+    operationId: rcResetE2EKey
+    summary: E2E-Schlüssel zurücksetzen
+    description: |
+      Setzt die E2E-Verschlüsselungs-Schlüssel des authentifizierten Benutzers zurück.
+      Nach dem Reset müssen neue Schlüssel generiert und verteilt werden.
+    security:
+      - rcTokenAuth: []
+        rcUserIdAuth: []
+    responses:
+      '200':
+        description: Schlüssel zurückgesetzt
+      '500':
+        description: Interner Serverfehler

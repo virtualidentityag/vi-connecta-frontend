@@ -1,0 +1,472 @@
+users-data:
+  get:
+    tags: [Users]
+    operationId: getUserData
+    summary: Benutzerdaten abrufen
+    description: Gibt die vollständigen Benutzerdaten des authentifizierten Benutzers zurück.
+    responses:
+      '200':
+        description: Benutzerdaten
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/UserDataResponseDTO'
+      '400':
+        description: Ungültige Anfrage
+      '401':
+        description: Nicht authentifiziert
+      '403':
+        description: Zugriff verweigert
+      '500':
+        description: Interner Serverfehler
+  put:
+    tags: [Consultants]
+    operationId: putConsultantData
+    summary: Beraterdaten aktualisieren (vollständig)
+    description: Aktualisiert alle Beraterdaten (Vorname, Nachname, E-Mail, Sprachen).
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/UpdateConsultantDTO'
+    responses:
+      '200':
+        description: Erfolgreich aktualisiert
+      '400':
+        description: Ungültige Anfrage
+      '401':
+        description: Nicht authentifiziert
+      '409':
+        description: Konflikt (z.B. E-Mail bereits vergeben)
+      '500':
+        description: Interner Serverfehler
+  patch:
+    tags: [Consultants]
+    operationId: patchConsultantData
+    summary: Beraterdaten teilweise aktualisieren
+    description: |
+      Aktualisiert einzelne Felder der Beraterdaten.
+      Unterstützt encourage2fa, displayName, walkThroughEnabled.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/PatchConsultantDTO'
+    responses:
+      '200':
+        description: Erfolgreich aktualisiert
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+users-email:
+  put:
+    tags: [Users]
+    operationId: putEmail
+    summary: E-Mail-Adresse aktualisieren
+    description: Setzt eine neue E-Mail-Adresse für den authentifizierten Benutzer.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [email]
+            properties:
+              email:
+                type: string
+                format: email
+    responses:
+      '200':
+        description: E-Mail erfolgreich aktualisiert
+      '409':
+        description: E-Mail-Adresse bereits vergeben
+      '500':
+        description: Interner Serverfehler
+  delete:
+    tags: [Users]
+    operationId: deleteEmail
+    summary: E-Mail-Adresse löschen
+    description: Entfernt die E-Mail-Adresse des authentifizierten Benutzers.
+    responses:
+      '200':
+        description: E-Mail erfolgreich gelöscht
+      '500':
+        description: Interner Serverfehler
+
+users-password-change:
+  put:
+    tags: [Users]
+    operationId: updatePassword
+    summary: Passwort ändern
+    description: Ändert das Passwort des authentifizierten Benutzers.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/PasswordDTO'
+    responses:
+      '200':
+        description: Passwort erfolgreich geändert
+      '400':
+        description: Ungültiges Passwort (z.B. altes Passwort falsch)
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+users-account:
+  delete:
+    tags: [Users]
+    operationId: deleteAskerAccount
+    summary: Ratsuchenden-Account löschen
+    description: |
+      Deaktiviert den Account des Ratsuchenden und markiert ihn zur Löschung.
+      Erfordert das aktuelle Passwort zur Bestätigung.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/DeleteUserAccountDTO'
+    responses:
+      '200':
+        description: Account erfolgreich zur Löschung markiert
+      '400':
+        description: Ungültiges Passwort
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+users-chat-e2e:
+  put:
+    tags: [Users]
+    operationId: updateUserE2EKeys
+    summary: E2E-Verschlüsselungs-Keys aktualisieren
+    description: Aktualisiert den öffentlichen E2E-Schlüssel des Benutzers im UserService.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [publicKey]
+            properties:
+              publicKey:
+                type: string
+    responses:
+      '200':
+        description: Keys erfolgreich aktualisiert
+      '500':
+        description: Interner Serverfehler
+
+users-2fa:
+  delete:
+    tags: [TwoFactorAuth]
+    operationId: deleteTwoFactorAuth
+    summary: 2FA deaktivieren
+    description: Deaktiviert die Zwei-Faktor-Authentifizierung für den Benutzer.
+    responses:
+      '200':
+        description: 2FA erfolgreich deaktiviert
+      '500':
+        description: Interner Serverfehler
+
+users-2fa-app:
+  put:
+    tags: [TwoFactorAuth]
+    operationId: putTwoFactorAuthApp
+    summary: 2FA per App aktivieren
+    description: Aktiviert die Zwei-Faktor-Authentifizierung per Authenticator-App.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/TwoFactorAuthAppDTO'
+    responses:
+      '200':
+        description: 2FA per App aktiviert
+      '400':
+        description: Ungültiger OTP-Code
+      '500':
+        description: Interner Serverfehler
+
+users-2fa-email:
+  put:
+    tags: [TwoFactorAuth]
+    operationId: putTwoFactorAuthEmail
+    summary: 2FA per E-Mail aktivieren
+    description: Aktiviert die Zwei-Faktor-Authentifizierung per E-Mail. Sendet einen Validierungscode an die angegebene E-Mail.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/TwoFactorAuthEmailDTO'
+    responses:
+      '200':
+        description: Validierungscode gesendet
+      '400':
+        description: Ungültige E-Mail
+      '412':
+        description: Vorbedingung nicht erfüllt (z.B. E-Mail bereits für 2FA genutzt)
+      '500':
+        description: Interner Serverfehler
+
+users-2fa-email-validate:
+  post:
+    tags: [TwoFactorAuth]
+    operationId: postTwoFactorAuthEmailValidate
+    summary: 2FA E-Mail-Code validieren
+    description: Validiert den per E-Mail gesendeten 2FA-Code.
+    parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Der per E-Mail erhaltene Validierungscode
+    responses:
+      '200':
+        description: Code erfolgreich validiert, 2FA per E-Mail aktiviert
+      '400':
+        description: Ungültiger Code
+      '500':
+        description: Interner Serverfehler
+
+users-askers-new:
+  post:
+    tags: [Users]
+    operationId: registerUser
+    summary: Neuen Ratsuchenden registrieren
+    description: |
+      Registriert einen neuen Ratsuchenden (Asker).
+      Bei Erfolg kann automatisch ein Login durchgeführt werden.
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/UserDTO'
+    responses:
+      '201':
+        description: Erfolgreich registriert
+      '400':
+        description: Ungültige Eingabedaten
+      '409':
+        description: Benutzername oder E-Mail bereits vergeben
+        headers:
+          X-Reason:
+            schema:
+              type: string
+              enum: [EMAIL_NOT_AVAILABLE, USERNAME_NOT_AVAILABLE]
+      '500':
+        description: Interner Serverfehler
+
+users-askers-consultingtype-new:
+  post:
+    tags: [Users]
+    operationId: registerNewConsultingType
+    summary: Ratsuchenden für neuen Beratungstyp registrieren
+    description: |
+      Registriert einen bereits existierenden Ratsuchenden für einen neuen Beratungstyp.
+      Erstellt eine neue Session für den zusätzlichen Beratungstyp.
+    parameters:
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/NewRegistrationDto'
+    responses:
+      '201':
+        description: Erfolgreich registriert
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/NewRegistrationResponseDto'
+      '400':
+        description: Ungültige Daten
+      '409':
+        description: Bereits für diesen Beratungstyp registriert
+      '500':
+        description: Interner Serverfehler
+
+users-consultants-absences:
+  put:
+    tags: [Consultants]
+    operationId: setAbsence
+    summary: Abwesenheit setzen
+    description: Setzt oder entfernt die Abwesenheitsnachricht eines Beraters.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/_index.yaml#/AbsenceDTO'
+    responses:
+      '200':
+        description: Abwesenheit erfolgreich gesetzt
+      '400':
+        description: Ungültige Anfrage
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+users-consultants-languages:
+  get:
+    tags: [Consultants]
+    operationId: getAgencyLanguages
+    summary: Verfügbare Sprachen einer Beratungsstelle
+    description: Gibt die verfügbaren Beratungssprachen einer bestimmten Agency zurück.
+    parameters:
+      - name: agencyId
+        in: query
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Sprachliste
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/AgencyLanguagesResponse'
+      '500':
+        description: Interner Serverfehler
+
+users-consultants:
+  get:
+    tags: [Consultants]
+    operationId: getAgencyConsultantList
+    summary: Beraterliste einer Agency abrufen
+    description: Gibt alle Berater einer bestimmten Beratungsstelle zurück.
+    parameters:
+      - name: agencyId
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Beraterliste
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/_index.yaml#/ConsultantResponseDTO'
+      '204':
+        description: Keine Berater gefunden
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler
+
+users-consultants-by-id:
+  get:
+    tags: [Consultants]
+    operationId: getConsultant
+    summary: Einzelnen Berater abrufen
+    description: Gibt die Daten eines bestimmten Beraters zurück.
+    parameters:
+      - name: consultantId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Beraterdaten
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantResponseDTO'
+      '404':
+        description: Berater nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+users-consultants-sessions-by-id:
+  get:
+    tags: [Consultants]
+    operationId: getUserDataBySessionId
+    summary: Benutzerdaten einer Session abrufen (Berater-Sicht)
+    description: |
+      Gibt die Beratungs-Session-Daten zurück, die ein Berater
+      zu einer bestimmten Session benötigt.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Session-Daten
+        content:
+          application/json:
+            schema:
+              type: object
+              description: ConsultingSessionDataInterface
+      '404':
+        description: Session nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+users-ban:
+  post:
+    tags: [GroupChat]
+    operationId: postBanUser
+    summary: Benutzer aus Chat bannen
+    description: Bannt einen Benutzer (RC-User) aus einem bestimmten Chat.
+    parameters:
+      - name: rcUserId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Rocket.Chat User-ID des zu bannenden Benutzers
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: Chat-ID
+    responses:
+      '200':
+        description: Benutzer erfolgreich gebannt
+      '400':
+        description: Ungültige Anfrage
+      '500':
+        description: Interner Serverfehler

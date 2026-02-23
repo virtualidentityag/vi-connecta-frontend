@@ -1,0 +1,533 @@
+sessions-askers:
+  get:
+    tags: [Sessions]
+    operationId: getAskerSessionList
+    summary: Sessions des Ratsuchenden abrufen
+    description: Gibt alle Sessions des authentifizierten Ratsuchenden zurück.
+    responses:
+      '200':
+        description: Session-Liste
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/UserSessionListResponseDTO'
+      '204':
+        description: Keine Sessions vorhanden
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+sessions-consultants:
+  get:
+    tags: [Sessions]
+    operationId: getConsultantSessionList
+    summary: Berater-Sessions abrufen
+    description: |
+      Gibt die Sessions des authentifizierten Beraters zurück.
+      Unterstützt Paginierung und Filterung.
+    parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 2
+        description: "Session-Status: 0=INITIAL, 1=NEW, 2=IN_PROGRESS, 3=DONE"
+      - name: offset
+        in: query
+        required: true
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: true
+        schema:
+          type: integer
+          default: 15
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [all, feedback]
+          default: all
+    responses:
+      '200':
+        description: Session-Liste
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantSessionListResponseDTO'
+      '204':
+        description: Keine Sessions vorhanden
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+sessions-teams:
+  get:
+    tags: [Sessions]
+    operationId: getTeamSessionList
+    summary: Team-Sessions abrufen
+    description: |
+      Gibt die Team-Sessions des authentifizierten Beraters zurück.
+      Unterstützt Paginierung und Filterung.
+    parameters:
+      - name: offset
+        in: query
+        required: true
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: true
+        schema:
+          type: integer
+          default: 15
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [all, feedback]
+          default: all
+    responses:
+      '200':
+        description: Team-Session-Liste
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantSessionListResponseDTO'
+      '204':
+        description: Keine Team-Sessions
+      '401':
+        description: Nicht authentifiziert
+      '500':
+        description: Interner Serverfehler
+
+sessions-room:
+  get:
+    tags: [Sessions]
+    operationId: getSessionRoomsByGroupIds
+    summary: Session-Räume nach Gruppen-IDs abrufen
+    description: Gibt Session-Daten für die angegebenen Rocket.Chat Gruppen-IDs zurück.
+    parameters:
+      - name: rcGroupIds
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Kommagetrennte Liste von RC-Gruppen-IDs
+    responses:
+      '200':
+        description: Session-Raum-Daten
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessions:
+                  type: array
+                  items:
+                    $ref: '../schemas/_index.yaml#/ConsultantSessionResponseDTO'
+      '500':
+        description: Interner Serverfehler
+
+sessions-room-by-id:
+  get:
+    tags: [Sessions]
+    operationId: getSessionRoomBySessionId
+    summary: Session-Raum nach Session-ID abrufen
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Session-Raum-Daten
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessions:
+                  type: array
+                  items:
+                    $ref: '../schemas/_index.yaml#/ConsultantSessionResponseDTO'
+      '404':
+        description: Session nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+sessions-assign:
+  put:
+    tags: [Sessions]
+    operationId: sessionAssign
+    summary: Session einem Berater zuweisen
+    description: Weist eine Session einem bestimmten Berater zu.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: consultantId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Session erfolgreich zugewiesen
+      '400':
+        description: Ungültige Anfrage
+      '409':
+        description: Konflikt (Session bereits zugewiesen)
+      '500':
+        description: Interner Serverfehler
+  delete:
+    tags: [Sessions]
+    operationId: deleteUserFromRoom
+    summary: Berater aus Session entfernen
+    description: Entfernt einen Berater aus einer bestimmten Session.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: consultantId
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Berater erfolgreich entfernt
+      '500':
+        description: Interner Serverfehler
+
+sessions-accept-enquiry:
+  put:
+    tags: [Sessions]
+    operationId: acceptEnquiry
+    summary: Erstanfrage annehmen
+    description: |
+      Der Berater nimmt eine Erstanfrage (Enquiry) an.
+      Die Session wechselt vom Status NEW auf IN_PROGRESS.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Anfrage erfolgreich angenommen
+      '400':
+        description: Ungültige Anfrage
+      '409':
+        description: Session bereits angenommen
+      '500':
+        description: Interner Serverfehler
+
+sessions-archive:
+  put:
+    tags: [Sessions]
+    operationId: archiveSession
+    summary: Session archivieren
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Session archiviert
+      '500':
+        description: Interner Serverfehler
+
+sessions-dearchive:
+  put:
+    tags: [Sessions]
+    operationId: dearchiveSession
+    summary: Session dearchivieren
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Session dearchiviert
+      '500':
+        description: Interner Serverfehler
+
+sessions-delete:
+  delete:
+    tags: [Sessions]
+    operationId: deleteSession
+    summary: Session löschen
+    description: Löscht eine Session dauerhaft.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Session gelöscht
+      '500':
+        description: Interner Serverfehler
+
+sessions-enquiry-new:
+  post:
+    tags: [Sessions]
+    operationId: sendEnquiry
+    summary: Erstanfrage senden
+    description: |
+      Sendet die erste Nachricht (Erstanfrage/Enquiry) einer Session.
+      Erstellt die Session und sendet die Nachricht gleichzeitig.
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: rcToken
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: rcUserId
+        in: header
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [message]
+            properties:
+              message:
+                type: string
+              t:
+                type: string
+                description: "'e2e' für verschlüsselte Nachrichten"
+              sendNotification:
+                type: boolean
+              language:
+                type: string
+                description: Sprache der Beratung
+    responses:
+      '201':
+        description: Erstanfrage erfolgreich gesendet
+        content:
+          application/json:
+            schema:
+              type: object
+      '400':
+        description: Ungültige Anfrage
+      '409':
+        description: Erstanfrage bereits gesendet
+      '500':
+        description: Interner Serverfehler
+
+chat-room:
+  get:
+    tags: [Sessions]
+    operationId: getChatRoom
+    summary: Chat-Raum abrufen
+    description: Gibt den Chat-Raum des authentifizierten Benutzers zurück.
+    responses:
+      '200':
+        description: Chat-Raum-Daten
+      '500':
+        description: Interner Serverfehler
+
+chat-room-by-id:
+  get:
+    tags: [Sessions]
+    operationId: getChatRoomById
+    summary: Chat-Raum nach ID abrufen
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      '200':
+        description: Chat-Raum-Daten
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessions:
+                  type: array
+                  items:
+                    $ref: '../schemas/_index.yaml#/ConsultantSessionResponseDTO'
+      '404':
+        description: Chat-Raum nicht gefunden
+      '500':
+        description: Interner Serverfehler
+
+# ──────────────────────────────────────────────
+# Conversation View Endpoints (Consultant)
+# ──────────────────────────────────────────────
+conversations-enquiries-anonymous:
+  get:
+    tags: [Sessions]
+    operationId: getAnonymousEnquiries
+    summary: Anonyme Erstanfragen abrufen
+    description: Gibt anonyme Erstanfragen für den Berater zurück.
+    parameters:
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        schema:
+          type: integer
+          default: 15
+      - name: filter
+        in: query
+        schema:
+          type: string
+          default: all
+    responses:
+      '200':
+        description: Anonyme Erstanfragen
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantSessionListResponseDTO'
+      '204':
+        description: Keine Anfragen vorhanden
+      '500':
+        description: Interner Serverfehler
+
+conversations-enquiries-registered:
+  get:
+    tags: [Sessions]
+    operationId: getRegisteredEnquiries
+    summary: Registrierte Erstanfragen abrufen
+    description: Gibt registrierte Erstanfragen für den Berater zurück.
+    parameters:
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        schema:
+          type: integer
+          default: 15
+      - name: filter
+        in: query
+        schema:
+          type: string
+          default: all
+    responses:
+      '200':
+        description: Registrierte Erstanfragen
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantSessionListResponseDTO'
+      '204':
+        description: Keine Anfragen
+      '500':
+        description: Interner Serverfehler
+
+conversations-mymessages:
+  get:
+    tags: [Sessions]
+    operationId: getMyMessages
+    summary: Eigene Nachrichten-Sessions abrufen
+    description: Gibt die Sessions zurück, in denen der Berater aktiv Nachrichten gesendet hat.
+    parameters:
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        schema:
+          type: integer
+          default: 15
+      - name: filter
+        in: query
+        schema:
+          type: string
+          default: all
+    responses:
+      '200':
+        description: Nachrichten-Sessions
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantSessionListResponseDTO'
+      '204':
+        description: Keine Nachrichten
+      '500':
+        description: Interner Serverfehler
+
+conversations-teamsessions:
+  get:
+    tags: [Sessions]
+    operationId: getTeamSessions
+    summary: Team-Sessions (Conversations View) abrufen
+    parameters:
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        schema:
+          type: integer
+          default: 15
+      - name: filter
+        in: query
+        schema:
+          type: string
+          default: all
+    responses:
+      '200':
+        description: Team-Sessions
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/_index.yaml#/ConsultantSessionListResponseDTO'
+      '204':
+        description: Keine Team-Sessions
+      '500':
+        description: Interner Serverfehler
